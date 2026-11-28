@@ -6,6 +6,7 @@
  * PUT   — send a push notification to all subscriptions of a user (internal use)
  */
 
+import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { pousserA } from "@/lib/pushServeur";
 import { createAdminClient } from "@/lib/supabase-admin";
@@ -77,9 +78,13 @@ export async function DELETE(req: NextRequest) {
 export async function PUT(req: NextRequest) {
   try {
     // Require service-role authorization for internal calls
-    const authHeader = req.headers.get("Authorization");
-    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
-    if (!authHeader || authHeader !== `Bearer ${serviceKey}`) {
+    // ⚠️ Sans clé configurée, on refuse tout : sinon l'en-tête « Bearer »
+    // seul suffirait à envoyer un push à n'importe quel compte.
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY ?? "").trim();
+    const attendu = Buffer.from(`Bearer ${serviceKey}`);
+    const recu = Buffer.from(authHeader);
+    if (!serviceKey || recu.length !== attendu.length || !timingSafeEqual(recu, attendu)) {
       return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
     }
 
