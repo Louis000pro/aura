@@ -56,6 +56,28 @@ fonctionnalités ; ce document est la source de vérité de ce qu'on en dit deho
 - **Auth = Supabase, et rien d'autre.** Google passe par `supabase.auth.signInWithOAuth({ provider: "google" })` dans `AuthContext`, et les codes de confirmation par `/api/auth/send-otp` + `/api/auth/verify-otp` (envoi Resend, jeton scellé en HMAC avec `AUTH_SECRET`). `next-auth` figurait dans `package.json` sans être importé nulle part : retiré le 2026-08-11, **ne pas le réinstaller** en croyant réparer quelque chose. Plus Stripe et web-push. **L'app est auth-gated : non testable en local.** Vérification standard = `npx tsc --noEmit` + build qui passe ; la validation visuelle, c'est Louis sur Vercel.
 - Secrets : `.env.local` (`AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `COACH_AURA_KEY`) — à demander à Louis, jamais commité.
 
+## Le point du matin et les clubs, EN MAQUETTE — 2026-11-29
+
+Louis : le booster sort de l’univers de Vaiiya (« ça marche sur des jeux
+vidéo »), et la messagerie « rajoute du vide » (on parle déjà sur
+WhatsApp). Mesuré sur 14 jours : 193 boosters ouverts pour 17 séances,
+3 personnes ouvrent des boosters sans séance ni repas, 10 messages par
+5 personnes. Maquette guidée, 20 diapositives et neuf décisions avec
+recommandation (https://claude.ai/artifact/PCXp52XRrebxC9s8D3LCjX).
+**Rien n’est codé, en attente du GO.** Proposé : **le point du matin**
+remplace le booster sur l’accueil et dans les notifications (Sasha ou
+Nora pose trois questions : sommeil, corps, énergie ; verdict « Pleine /
+Moyenne / Petite forme » ; propose d’alléger la séance avec les
+situations existantes, jamais sans un toucher ; « une gêne » ouvre la
+silhouette ; +5 EXP ; réponses privées ; le mot du jour s’ouvre après) ;
+**la case du jour** en fin de séance (page de l’année) ; **les clubs**
+à la place de la messagerie : jusqu’à cinq clubs de 2 à 12 membres
+(potes, famille…), chacun ne voit que son club, une séance compte dans
+tous, un rendez-vous hebdomadaire, un tableau d’épingles avec réponses,
+un coup de main, aucun classement. ⚠️ **Abandonné par Louis : les
+« mouvements maîtrisés »** (paliers de collection par mouvement), ne pas
+reproposer. Les cartes déjà gagnées resteraient dans le profil.
+
 ## Le catalogue ouvert — 2026-11-28
 
 Louis : le Catalogue d'Entraînement « trop peu présent », et une deuxième
