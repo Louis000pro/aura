@@ -22,6 +22,13 @@ import { slugify } from "@/lib/recipeBank";
 type Regle = [RegExp, string];
 
 const INGREDIENTS: Regle[] = [
+  [/^celeri-branche$/, "celeri-branche"],
+  [/^focaccia(-|$)/, "focaccia"],
+  [/^maquereau(-|$)/, "maquereau"],
+  [/^orge-perle$/, "orge"],
+  [/^pistache(-|$)/, "pistache"],
+  [/^graines-de-courge$/, "graines-de-courge"],
+  [/^pain-de-seigle$/, "pain"],
   [/^baguette$/, "baguette"],
   [/^sumac$/, "sumac"],
   [/^pate-filo$/, "pate-filo"],
