@@ -133,7 +133,7 @@ boosters », progressivement). Où ça vit :
 - `components/progres/TesJours.tsx` : Progrès › Tes jours, treize semaines
   en deux vues (séances, forme du matin), un jour se rouvre. « Ce que tes
   matins disent » dans `FeuilleBilan`.
-- ⚠️ **SQL À APPLIQUER : `20261129_point_du_matin.sql`** (table
+- ✅ **SQL APPLIQUÉ LE 2026-11-29 par le connecteur, avec l’accord de Louis, et vérifié** (RLS active, une policy propriétaire, fermée à `anon`) : `20261129_point_du_matin.sql` (table
   `cases_du_jour`, `point_du_matin_aura()`, mode `remplacer`). Tant qu’il
   n’est pas appliqué : les cases vivent sur l’appareil et remontent en base
   à la première lecture après coup, pas d’EXP, et « Remplacer » retombe sur
