@@ -291,6 +291,7 @@ const INGREDIENTS: Regle[] = [
   [/boeuf|paleron|steak/, "boeuf"],
   [/saumon-fume/, "saumon-fume"],
   [/saumon/, "saumon"],
+  [/\btruite\b/, "truite"],
   [/cabillaud|colin|merlu|poisson-blanc/, "poisson-blanc"],
   [/poisson/, "poisson"],
   [/crevette|gambas/, "crevette"],

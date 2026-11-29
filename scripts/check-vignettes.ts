@@ -72,7 +72,7 @@ const fichierPublic = (chemin: string) => existsSync(new URL("../public" + chemi
     ["Noix de Saint-Jacques", "saint-jacques"], ["Cerneaux de noix", "noix"], ["Citronnelle", "citronnelle"],
     ["Jus de citron vert", "citron-vert"], ["Citron", "citron"], ["Oignon nouveau", "oignon-nouveau"], ["Épaule de veau", "porc"],
     ["Pousses de soja", "pousses-soja"], ["Sauce soja", "sauce-soja"], ["Poivre noir", "poivre"], ["Poivron rouge", "poivron-rouge"],
-    ["Glaçons", "glacons"], ["Glace vanille", "glace"], ["Bouillon de volaille", "bouillon"], ["Saumon fumé", "saumon-fume"],
+    ["Glaçons", "glacons"], ["Glace vanille", "glace"], ["Bouillon de volaille", "bouillon"], ["Saumon fumé", "saumon-fume"], ["Filet de truite", "truite"],
     ["Fécule de maïs", "fecule"], ["Épi de maïs", "mais"],
     ["Maïs à pop-corn", "mais-popcorn"], ["Petit-beurre", "petit-beurre"], ["Beurre", "beurre"],
   ];

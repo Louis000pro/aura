@@ -510,6 +510,26 @@ export const NATURE: Record<string, NatureRecette> = {
   "tuiles-de-parmesan-au-poivre": "encas",
   "frites-de-carotte-au-sesame": "encas",
   "triangles-de-riz-grilles-au-sesame": "encas",
+  "truite-meuniere-aux-amandes": "plat",
+  "tacos-de-colin-au-chou-croquant": "plat",
+  "cabillaud-en-croute-de-noisettes-et-puree-de-carottes": "plat",
+  "croquettes-de-thon-et-pommes-de-terre": "plat",
+  "ragout-de-sardines-haricots-blancs-et-tomate": "plat",
+  "salade-de-lentilles-au-maquereau-et-aux-cornichons": "plat",
+  "gratin-de-colin-a-la-tomate-et-a-la-mozzarella": "plat",
+  "chaudree-de-cabillaud-mais-et-pommes-de-terre": "plat",
+  "truite-poelee-et-salade-tiede-de-pommes-et-fenouil": "plat",
+  "maquereau-chaud-aux-epinards-et-a-la-moutarde": "plat",
+  "saumon-roti-a-la-laque-d-orange-et-de-miso": "plat",
+  "colin-poche-et-sauce-au-persil": "plat",
+  "sardines-ecrasees-au-citron-et-aux-capres": "entree",
+  "boulgour-tiede-au-thon-et-aux-courgettes-grillees": "plat",
+  "parmentier-de-colin-aux-petits-pois": "plat",
+  "truite-au-four-et-ecrase-de-pois-chiches-au-citron": "plat",
+  "nouilles-de-riz-aux-sardines-et-au-gingembre": "plat",
+  "cabillaud-facon-basquaise": "plat",
+  "pates-au-maquereau-et-au-brocoli-chapelure-citronnee": "plat",
+  "salade-de-chou-saumon-cuit-et-pommes-de-terre": "plat",
 };
 
 /** La nature d'une recette. Sans entrée écrite (une recette toute neuve),
@@ -663,6 +683,8 @@ export const REPOS: Record<string, { min: number; texte?: string }> = {
   "palets-de-sarrasin-aux-olives-noires": { min: 10 },
   "tuiles-de-parmesan-au-poivre": { min: 5 },
   "triangles-de-riz-grilles-au-sesame": { min: 5 },
+  "boulgour-tiede-au-thon-et-aux-courgettes-grillees": { min: 3 },
+  "salade-de-chou-saumon-cuit-et-pommes-de-terre": { min: 10 },
 };
 
 /** Le temps que la recette demande vraiment, repos compris. */
@@ -835,7 +857,7 @@ export const ENVIES: Envie[] = [
       "harira-aux-lentilles-et-pois-chiches", "pho-au-boeuf", "poulet-tikka-masala", "curry-thai-de-legumes-au-tofu",
       "soupe-thaie-au-poulet-et-au-lait-de-coco", "curry-de-pois-chiches-et-patate-douce", "poulet-au-citron-et-aux-olives",
       "bowl-coreen-au-boeuf-facon-bibimbap", "fajitas-de-poulet-aux-poivrons", "falafels-au-four-et-sauce-tahini",
-      "veloute-de-chou-fleur-au-curry-et-lait-de-coco", "semoule-au-poulet-carotte-et-paprika", "pitas-aux-haricots-rouges-et-au-mais", "oeufs-au-curry-et-semoule", "riz-saute-a-l-ananas-et-aux-cacahuetes", "riz-cremeux-au-thon-et-au-curry", "riz-au-boeuf-mais-et-paprika", "emince-de-porc-au-cumin-et-semoule", "rougail-saucisses-et-riz", "couscous-au-poulet-et-aux-legumes", "mapo-tofu-au-boeuf-et-au-piment", "larb-de-poulet-au-citron-vert", "palak-paneer-au-fromage-poele", "chana-masala-a-la-tomate", "poisson-tandoori-au-yaourt-et-au-citron", "zaalouk-d-aubergine-a-la-tomate", "riz-jollof-a-la-tomate-et-au-poivron", "poelee-d-oeufs-tomate-et-plantain", "tostadas-au-poulet-tinga", "soupe-azteque-a-la-tortilla-et-a-l-avocat", "pide-turc-au-boeuf-et-aux-poivrons", "salade-de-chou-croquant-edamame-et-sesame", "porridge-sale-aux-carottes-et-au-cumin", "edamame-tiedes-au-citron-et-au-sesame") },
+      "veloute-de-chou-fleur-au-curry-et-lait-de-coco", "semoule-au-poulet-carotte-et-paprika", "pitas-aux-haricots-rouges-et-au-mais", "oeufs-au-curry-et-semoule", "riz-saute-a-l-ananas-et-aux-cacahuetes", "riz-cremeux-au-thon-et-au-curry", "riz-au-boeuf-mais-et-paprika", "emince-de-porc-au-cumin-et-semoule", "rougail-saucisses-et-riz", "couscous-au-poulet-et-aux-legumes", "mapo-tofu-au-boeuf-et-au-piment", "larb-de-poulet-au-citron-vert", "palak-paneer-au-fromage-poele", "chana-masala-a-la-tomate", "poisson-tandoori-au-yaourt-et-au-citron", "zaalouk-d-aubergine-a-la-tomate", "riz-jollof-a-la-tomate-et-au-poivron", "poelee-d-oeufs-tomate-et-plantain", "tostadas-au-poulet-tinga", "soupe-azteque-a-la-tortilla-et-a-l-avocat", "pide-turc-au-boeuf-et-aux-poivrons", "salade-de-chou-croquant-edamame-et-sesame", "porridge-sale-aux-carottes-et-au-cumin", "edamame-tiedes-au-citron-et-au-sesame", "tacos-de-colin-au-chou-croquant") },
 
   /* Une humeur */
   { id: "reconfort", label: "Réconfort", famille: "humeur", tuile: "veloute-de-potimarron-et-chataignes", demande: "réconfortante",
@@ -863,7 +885,7 @@ export const ENVIES: Envie[] = [
       "bowl-de-tofu-croustillant-nouilles-de-riz-et-edamame", "falafels-au-four-et-sauce-tahini", "bruschetta-tomate-basilic",
       "galettes-de-riz-au-beurre-de-cacahuete-et-banane", "cookies-proteines-aux-pepites-de-chocolat", "tarte-fine-aux-pommes",
       "croque-monsieur-poulet-pesto-revisite", "galettes-de-sarrasin-completes",
-      "feuilletes-aux-champignons-et-aux-noix", "tatins-d-echalotes-au-vinaigre-balsamique", "wellington-vegetal-aux-lentilles-et-aux-champignons", "couronne-feuilletee-aux-epinards-et-a-la-feta", "sables-a-l-orange-et-a-la-cannelle", "tarte-aux-noix-et-au-caramel", "champignons-farcis-a-l-ail-et-au-persil", "samoussas-aux-legumes-et-au-curry", "croquettes-de-mais-a-la-feta", "patatas-bravas-et-sauce-tomate-fumee", "arancini-au-four-tomate-et-mozzarella", "poisson-pane-a-la-noix-de-coco-et-salade-de-mangue", "granola-a-la-poele-miel-et-sesame", "petits-palmiers-au-sucre", "chaussons-faciles-a-la-compote", "tortillas-roulees-a-la-cannelle", "biscuits-a-la-cacahuete-trois-ingredients", "carres-d-avoine-a-la-confiture", "pop-corn-au-caramel", "crumble-de-banane-a-la-poele-et-a-la-coco", "spaghetti-a-l-ail-au-citron-et-a-la-chapelure", "tortillas-a-l-omelette-epinards-et-fromage", "croque-madame-a-la-poele", "tartines-chaudes-a-la-tomate-et-a-la-mozzarella", "tartines-aux-sardines-et-a-la-tomate", "cordons-bleus-maison", "pissaladiere", "tarte-tatin", "creme-brulee-a-la-vanille", "katsu-de-porc-et-chou-emince", "dumplings-poeles-au-porc-et-au-chou", "banh-mi-au-porc-grille", "bricks-tunisiennes-a-l-oeuf-et-au-thon", "msemmen-feuilletes-a-la-poele", "empanadas-argentines-au-boeuf-et-aux-olives", "lomo-saltado-au-boeuf-et-aux-pommes-de-terre", "tostadas-au-poulet-tinga", "salade-fattouche-au-pain-pita-croustillant", "borek-aux-epinards-et-a-la-feta", "crumble-sale-de-pois-chiches-et-epinards-au-citron", "chaussons-au-chou-rouge-pomme-et-chevre", "pommes-de-terre-ecrasees-aux-oeufs-et-au-paprika", "crepes-de-pois-chiches-aux-oignons-nouveaux", "crackers-aux-graines-de-courge-et-au-sesame", "triangles-de-pita-grilles-au-sumac", "radis-farcis-au-chevre-et-a-la-ciboulette", "palets-de-sarrasin-aux-olives-noires", "tuiles-de-parmesan-au-poivre", "frites-de-carotte-au-sesame", "triangles-de-riz-grilles-au-sesame") },
+      "feuilletes-aux-champignons-et-aux-noix", "tatins-d-echalotes-au-vinaigre-balsamique", "wellington-vegetal-aux-lentilles-et-aux-champignons", "couronne-feuilletee-aux-epinards-et-a-la-feta", "sables-a-l-orange-et-a-la-cannelle", "tarte-aux-noix-et-au-caramel", "champignons-farcis-a-l-ail-et-au-persil", "samoussas-aux-legumes-et-au-curry", "croquettes-de-mais-a-la-feta", "patatas-bravas-et-sauce-tomate-fumee", "arancini-au-four-tomate-et-mozzarella", "poisson-pane-a-la-noix-de-coco-et-salade-de-mangue", "granola-a-la-poele-miel-et-sesame", "petits-palmiers-au-sucre", "chaussons-faciles-a-la-compote", "tortillas-roulees-a-la-cannelle", "biscuits-a-la-cacahuete-trois-ingredients", "carres-d-avoine-a-la-confiture", "pop-corn-au-caramel", "crumble-de-banane-a-la-poele-et-a-la-coco", "spaghetti-a-l-ail-au-citron-et-a-la-chapelure", "tortillas-a-l-omelette-epinards-et-fromage", "croque-madame-a-la-poele", "tartines-chaudes-a-la-tomate-et-a-la-mozzarella", "tartines-aux-sardines-et-a-la-tomate", "cordons-bleus-maison", "pissaladiere", "tarte-tatin", "creme-brulee-a-la-vanille", "katsu-de-porc-et-chou-emince", "dumplings-poeles-au-porc-et-au-chou", "banh-mi-au-porc-grille", "bricks-tunisiennes-a-l-oeuf-et-au-thon", "msemmen-feuilletes-a-la-poele", "empanadas-argentines-au-boeuf-et-aux-olives", "lomo-saltado-au-boeuf-et-aux-pommes-de-terre", "tostadas-au-poulet-tinga", "salade-fattouche-au-pain-pita-croustillant", "borek-aux-epinards-et-a-la-feta", "crumble-sale-de-pois-chiches-et-epinards-au-citron", "chaussons-au-chou-rouge-pomme-et-chevre", "pommes-de-terre-ecrasees-aux-oeufs-et-au-paprika", "crepes-de-pois-chiches-aux-oignons-nouveaux", "crackers-aux-graines-de-courge-et-au-sesame", "triangles-de-pita-grilles-au-sumac", "radis-farcis-au-chevre-et-a-la-ciboulette", "palets-de-sarrasin-aux-olives-noires", "tuiles-de-parmesan-au-poivre", "frites-de-carotte-au-sesame", "triangles-de-riz-grilles-au-sesame", "cabillaud-en-croute-de-noisettes-et-puree-de-carottes", "croquettes-de-thon-et-pommes-de-terre", "pates-au-maquereau-et-au-brocoli-chapelure-citronnee") },
 
   /* Un plat */
   { id: "pates", label: "Pâtes", famille: "plat", tuile: "spaghetti-aux-boulettes-de-dinde", demande: "de pâtes",
@@ -875,7 +897,7 @@ export const ENVIES: Envie[] = [
       || ingredients(r).some((i) => /\briz\b/.test(i) && !/(nouilles|vermicelles|galettes?|feuilles?|farine) de riz/.test(i))) },
   { id: "soupe", label: "Soupe", famille: "plat", tuile: "ramen-au-poulet-et-oeuf-mollet", demande: "de soupe",
     sousTitre: "Des soupes, des veloutés et des bouillons.",
-    garde: (r) => /soupe|veloute|ramen|\bpho\b|harira|minestrone|pot-au-feu|gaspacho andalou/.test(nom(r)) },
+    garde: (r) => /soupe|veloute|ramen|\bpho\b|harira|minestrone|pot-au-feu|gaspacho andalou|chaudree de cabillaud/.test(nom(r)) },
   { id: "gratin", label: "Gratin", famille: "plat", tuile: "gratin-dauphinois-leger", demande: "de gratin",
     sousTitre: "Des plats gratinés au four.",
     garde: (r) => natureDe(r) !== "entree" && /gratin|lasagne|cannelloni|enchilada|parmentier|tartiflette|brandade|moussaka|parmigiana/.test(nom(r)) },
@@ -884,7 +906,7 @@ export const ENVIES: Envie[] = [
     garde: (r) => (natureDe(r) === "plat" || natureDe(r) === "entree") && /salade|bowl|poke|panzanella|taboule|larb de poulet/.test(nom(r)) },
   { id: "mains", label: "Avec les mains", famille: "plat", tuile: "quesadillas-jambon-fromage", demande: "à manger avec les mains",
     sousTitre: "Des recettes qui se mangent avec les doigts.",
-    garde: (r) => /burger|pizza|samoussa|wrap|quesadilla|croque|fajita|nuggets|fish|galette-saucisse|rouleaux frais au poulet|banh mi|bricks tunisiennes|arepas|empanadas|tostadas|pide turc|larb de poulet|sandwich|focaccia au jambon|pain pita au boeuf|petits cakes sales|chaussons au chou rouge|petits pains poeles au yaourt|crackers aux graines|coques de concombre|triangles de pita|radis farcis|mini brochettes de tomate|palets de sarrasin|tuiles de parmesan|frites de carotte|triangles de riz grilles/.test(nom(r)) },
+    garde: (r) => /burger|pizza|samoussa|wrap|quesadilla|croque|fajita|nuggets|fish|galette-saucisse|rouleaux frais au poulet|banh mi|bricks tunisiennes|arepas|empanadas|tostadas|pide turc|larb de poulet|sandwich|focaccia au jambon|pain pita au boeuf|petits cakes sales|chaussons au chou rouge|petits pains poeles au yaourt|crackers aux graines|coques de concombre|triangles de pita|radis farcis|mini brochettes de tomate|palets de sarrasin|tuiles de parmesan|frites de carotte|triangles de riz grilles|tacos de colin|croquettes de thon/.test(nom(r)) },
 
   /* Un ingrédient */
   { id: "legumes", label: "Légumes", famille: "ingredient", tuile: "buddha-bowl-pois-chiches-rotis-houmous", demande: "sans viande ni poisson",
@@ -930,7 +952,7 @@ export const ENVIES: Envie[] = [
       "financiers-amande", "pain-d-epices", "gateau-au-yaourt-moelleux", "riz-au-lait-vanille", "tarte-fine-aux-pommes",
       "tarte-au-citron-meringuee", "galette-des-rois-frangipane", "buche-roulee-au-chocolat", "croque-monsieur-poulet-pesto-revisite",
       "soupe-poireaux-pommes-de-terre", "magret-de-canard-a-l-orange", "filet-mignon-aux-deux-pommes", "crumble-pomme-poire-a-l-avoine",
-      "gougeres-au-comte", "vol-au-vent-au-poulet-et-aux-champignons", "gratin-de-cardons-au-parmesan", "navarin-d-agneau-aux-legumes-de-printemps", "quiche-aux-poireaux-et-au-saumon", "poulet-basquaise-et-riz", "croque-madame-a-la-poele", "quiche-lorraine", "tomates-farcies-et-riz", "saucisses-et-puree-maison", "cordons-bleus-maison", "steak-au-poivre-et-pommes-de-terre-sautees", "escalopes-de-veau-a-la-creme-et-tagliatelles", "veau-marengo-et-riz", "oeufs-mimosa", "poireaux-vinaigrette", "salade-piemontaise", "celeri-remoulade", "chou-farci-a-la-viande", "poulet-chasseur-et-riz", "pissaladiere", "clafoutis-aux-cerises", "tarte-tatin", "creme-brulee-a-la-vanille", "iles-flottantes", "gateau-marbre-vanille-chocolat", "far-breton-aux-pruneaux") },
+      "gougeres-au-comte", "vol-au-vent-au-poulet-et-aux-champignons", "gratin-de-cardons-au-parmesan", "navarin-d-agneau-aux-legumes-de-printemps", "quiche-aux-poireaux-et-au-saumon", "poulet-basquaise-et-riz", "croque-madame-a-la-poele", "quiche-lorraine", "tomates-farcies-et-riz", "saucisses-et-puree-maison", "cordons-bleus-maison", "steak-au-poivre-et-pommes-de-terre-sautees", "escalopes-de-veau-a-la-creme-et-tagliatelles", "veau-marengo-et-riz", "oeufs-mimosa", "poireaux-vinaigrette", "salade-piemontaise", "celeri-remoulade", "chou-farci-a-la-viande", "poulet-chasseur-et-riz", "pissaladiere", "clafoutis-aux-cerises", "tarte-tatin", "creme-brulee-a-la-vanille", "iles-flottantes", "gateau-marbre-vanille-chocolat", "far-breton-aux-pruneaux", "truite-meuniere-aux-amandes", "colin-poche-et-sauce-au-persil") },
 
   /* Le temps qu'on a */
   { id: "vite", label: "Faire vite", famille: "temps", tuile: "wrap-poulet-crudites-sauce-yaourt", demande: `prête en ${MINUTES_RAPIDE} minutes ou moins`,
@@ -963,7 +985,7 @@ export const ENVIES: Envie[] = [
       "verrines-avocat-crevettes", "houmous-de-betterave", "caviar-d-aubergine", "tartare-de-saumon-aux-agrumes",
       "epis-de-mais-grilles-au-beurre-et-au-paprika", "salade-de-pasteque-feta-et-menthe", "muffins-sales-epinards-feta-tomates-sechees",
       "aubergines-grillees-au-yaourt-et-a-la-menthe", "mais-poele-au-paprika-et-au-citron-vert",
-      "feuilletes-aux-champignons-et-aux-noix", "gougeres-au-comte", "rillettes-de-saumon-au-citron-et-a-la-ciboulette", "verrines-de-betterave-pomme-et-chevre", "couronne-feuilletee-aux-epinards-et-a-la-feta", "scones-au-cheddar-et-a-la-ciboulette", "champignons-farcis-a-l-ail-et-au-persil", "samoussas-aux-legumes-et-au-curry", "croquettes-de-mais-a-la-feta", "patatas-bravas-et-sauce-tomate-fumee", "aubergines-vapeur-au-gingembre-et-au-sesame", "zaalouk-d-aubergine-a-la-tomate", "crackers-aux-graines-de-courge-et-au-sesame", "coques-de-concombre-au-thon-et-a-la-moutarde", "triangles-de-pita-grilles-au-sumac", "radis-farcis-au-chevre-et-a-la-ciboulette", "edamame-tiedes-au-citron-et-au-sesame", "mini-brochettes-de-tomate-et-mozzarella", "palets-de-sarrasin-aux-olives-noires", "tuiles-de-parmesan-au-poivre", "frites-de-carotte-au-sesame", "triangles-de-riz-grilles-au-sesame") },
+      "feuilletes-aux-champignons-et-aux-noix", "gougeres-au-comte", "rillettes-de-saumon-au-citron-et-a-la-ciboulette", "verrines-de-betterave-pomme-et-chevre", "couronne-feuilletee-aux-epinards-et-a-la-feta", "scones-au-cheddar-et-a-la-ciboulette", "champignons-farcis-a-l-ail-et-au-persil", "samoussas-aux-legumes-et-au-curry", "croquettes-de-mais-a-la-feta", "patatas-bravas-et-sauce-tomate-fumee", "aubergines-vapeur-au-gingembre-et-au-sesame", "zaalouk-d-aubergine-a-la-tomate", "crackers-aux-graines-de-courge-et-au-sesame", "coques-de-concombre-au-thon-et-a-la-moutarde", "triangles-de-pita-grilles-au-sumac", "radis-farcis-au-chevre-et-a-la-ciboulette", "edamame-tiedes-au-citron-et-au-sesame", "mini-brochettes-de-tomate-et-mozzarella", "palets-de-sarrasin-aux-olives-noires", "tuiles-de-parmesan-au-poivre", "frites-de-carotte-au-sesame", "triangles-de-riz-grilles-au-sesame", "sardines-ecrasees-au-citron-et-aux-capres") },
   { id: "recevoir", label: "Recevoir", famille: "moment", tuile: "magret-de-canard-a-l-orange", demande: "pour recevoir",
     sousTitre: "Des recettes pour les fêtes et les invités.", garde: (r) => aTag(r, "festif") },
   { id: "sport", label: "Après le sport", famille: "moment", tuile: "steak-hache-patate-douce-rotie-et-haricots-verts",
