@@ -36,6 +36,7 @@ import type { VueParcours } from "@/components/parcours/ParcoursEcrans";
 import ChoixJour from "./ChoixJour";
 import TodayHero from "./TodayHero";
 import VersionCourteSheet from "./VersionCourteSheet";
+import PointDuMatin from "@/components/matin/PointDuMatin";
 
 /* Les écrans d'un programme (semaine, test, fin, fiche) ne se téléchargent
    que quand on en ouvre un : l'accueil reste léger. */
@@ -85,6 +86,10 @@ export default function HeroJournee({ onPret }: {
 
   return (
     <section>
+      {/* Le point du matin (GO du 2026-11-29) : trois questions avant la
+          séance, puis le verdict. Il s'ajoute aux boosters, il ne les
+          remplace pas encore. */}
+      <PointDuMatin j={j} onCourt={j.aLancer ? () => setCourt(true) : undefined} />
       <TodayHero
         state={j.etat}
         day={j.jour}

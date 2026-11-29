@@ -25,6 +25,7 @@ import CourbePoids from "@/components/profil/CourbePoids";
 import WeighInPrompt from "@/components/WeighInPrompt";
 import HistoriqueMasque from "@/components/historique/HistoriqueMasque";
 import FeuilleBilan from "@/components/progres/FeuilleBilan";
+import TesJours from "@/components/progres/TesJours";
 import { lireRecords, valeurRecord, type RecordMouvement } from "@/lib/records";
 import { lireProgres, type DonneesProgres } from "@/lib/progres";
 import {
@@ -211,6 +212,9 @@ export default function VueProgres({ userId, aujourdhui, guide, nomDuGuide, jour
         <CourbePoids userId={userId} onPeser={() => setPesee(true)} debut={debutHisto} onMasques={setPoidsMasque} />
       </section>
       {poidsMasque && <HistoriqueMasque className="mt-3" />}
+
+      {/* ── Tes jours : les séances et la forme du matin (2026-11-29) ── */}
+      {d && <TesJours userId={userId} aujourdhui={aujourdhui} seances={d.seances} />}
 
       {/* ── Tes semaines ── */}
       {bilanVisible && (

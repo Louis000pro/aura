@@ -71,6 +71,9 @@ import {
 import { localDateStr } from "@/lib/dates";
 import { recapDuJour, recapPourCoach } from "@/lib/recapJour";
 import { parisDateStr } from "@/lib/dates";
+import { decaler as decalerJours } from "@/lib/projection";
+import { matinsPourCoach } from "@/lib/pointDuMatin";
+import { lireCases } from "@/lib/pointDuMatinBase";
 
 type MemoryAction =
   | { type: "save"; category?: string; fact?: string }
@@ -2365,6 +2368,8 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
             const r = recapDuJour(user.id, parisDateStr());
             return r ? recapPourCoach(r) : null;
           })(),
+          // Le point du matin : les sept derniers matins (jamais la note).
+          matins: user?.id ? await lireCases(user.id, decalerJours(parisDateStr(), -6)).then((c) => (c ? matinsPourCoach(c) : null)).catch(() => null) : null,
           // Lieu connu → le chat ne redemande pas « salle ou maison ? »
           lieu: user?.id ? (localStorage.getItem(`vaiiya_lieu_${user.id}`) || null) : null,
           lieu_equip: user?.id ? (localStorage.getItem(`vaiiya_lieu_equip_${user.id}`) || null) : null,

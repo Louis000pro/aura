@@ -100,6 +100,48 @@ privé en fin de séance ; page de l’année en deux vues (séances, forme) ;
 du dimanche. L’IA n’est qu’une passerelle : une phrase posée dans la
 conversation, et les sept derniers matins dans le contexte du coach.
 
+**⭐ CODÉ LE 2026-11-29 (GO de Louis : « tu peux coder ça dans Vaiiya »).**
+⚠️ **Les boosters RESTENT pour l’instant** : le point du matin s’ajoute, il
+ne remplace rien encore (Louis : « on va bientôt enlever totalement les
+boosters », progressivement). Où ça vit :
+- `lib/pointDuMatin.ts` (pur) : la règle des points, la forme, le choix
+  d’une phrase (jamais la même deux matins de suite), le suivi d’une gêne
+  (deux « mieux » proposent de reprendre, cinq matins sans mieux
+  conseillent de consulter), la phrase du soir, la découverte du dimanche,
+  et `matinsPourCoach` (les sept derniers matins pour le coach, **jamais
+  la note**). Les phrases : `POINT_MATIN` dans `guides.ts`.
+- `lib/remplacementGene.ts` (pur) : un mouvement gêné est remplacé par un
+  mouvement de même fonction qui ne sollicite pas la zone, sinon par un
+  mouvement des mêmes muscles (score : muscles en commun, région, muscles
+  en plus), sinon retiré. Toujours praticable au lieu, même mesure, jamais
+  un mouvement déjà dans la séance. Mode de gêne `remplacer` dans
+  `situations.ts` : appliqué au lancement (`useJournee`, `avecNom` ; un
+  remplaçant de prescription devient `complementaire`, sans cible) et
+  compté par la règle des pauses (`effetGene` reçoit le lieu).
+- `components/matin/PointDuMatin.tsx` : la carte des trois questions en
+  tête du héros de l’accueil (`HeroJournee`), puis la feuille du verdict
+  (forme, version légère, « Autre chose aujourd’hui ? » : peu de temps,
+  pas mon matériel, ✦ En parler qui pose une phrase sans l’envoyer ;
+  « D’accord, on allège » = situation énergie d’un jour ; « Décaler à
+  demain » = `daterEtape` ou le Guide) et l’étape de la gêne (silhouette,
+  Remplacer ou Retirer, aujourd’hui ou trois jours, liste des
+  remplacements). +5 EXP par `point_du_matin_aura()`.
+- `components/matin/ValeurChangee.tsx` : **la règle de Louis, à appliquer
+  partout** : la nouvelle valeur en grand, l’ancienne barrée juste dessous.
+- `components/matin/CaseDuJourFin.tsx` : en fin de séance, « C’était
+  comment ? » et « Ta note » (privée, jamais envoyée au coach).
+- `components/progres/TesJours.tsx` : Progrès › Tes jours, treize semaines
+  en deux vues (séances, forme du matin), un jour se rouvre. « Ce que tes
+  matins disent » dans `FeuilleBilan`.
+- ⚠️ **SQL À APPLIQUER : `20261129_point_du_matin.sql`** (table
+  `cases_du_jour`, `point_du_matin_aura()`, mode `remplacer`). Tant qu’il
+  n’est pas appliqué : les cases vivent sur l’appareil et remontent en base
+  à la première lecture après coup, pas d’EXP, et « Remplacer » retombe sur
+  « Retirer ». Banc : `node --experimental-strip-types --import
+  ./scripts/check-ia-alias.mjs scripts/check-point-du-matin.ts` (34
+  contrôles). Pas fait : la notification du matin, « Envie d’en faire
+  plus ». Pas vu dans le vrai écran (derrière la connexion).
+
 ## Le catalogue ouvert — 2026-11-28
 
 Louis : le Catalogue d'Entraînement « trop peu présent », et une deuxième

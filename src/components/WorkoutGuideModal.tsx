@@ -12,6 +12,7 @@ import { createPortal } from "react-dom";
 import { Compteur, ReglageCharge } from "@/components/seance/ReglageCharge";
 import { AssistantSpark, VisageGuide, CelebrationGuide, MarqueAssistant } from "@/components/AssistantMark";
 import { voix, nomGuide, type CleVoix } from "@/lib/guides";
+import CaseDuJourFin from "@/components/matin/CaseDuJourFin";
 import { CouvertureFin, TitreFin, ChiffresFin, CarteProgres, CarteRecord, SerieEtRang, CoinAvis, gainDuFait } from "@/components/seance/FinDeSeance";
 import { useGuideActif } from "@/context/GuideContext";
 import IntroSeance, { introDuJourAJouer, noterIntroDuJour } from "@/components/seance/IntroSeance";
@@ -2111,6 +2112,9 @@ export default function WorkoutGuideModal({
                 {recordFin
                   ? <CarteRecord record={recordFin.record} avant={recordFin.avant} apres={recordFin.apres} />
                   : fait && gainFin && <CarteProgres fait={fait} gain={gainFin} />}
+
+                {/* La case du jour : « C'était comment ? » et ta note (2026-11-29). */}
+                {user?.id && <CaseDuJourFin userId={user.id} />}
 
                 {/* 4 · La série et le rang, un seul groupe à filet. */}
                 <SerieEtRang serie={serieDuJour} exp={expFin} />

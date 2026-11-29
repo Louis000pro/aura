@@ -361,6 +361,8 @@ export async function POST(req: NextRequest) {
      Sans lui, « t'en penses quoi de mon récap ? » tombait sur un coach qui
      ne savait pas de quoi on parlait. Borné : c'est un résumé, pas un dossier. */
   let recapHier: string | null = null;
+  /* Le point du matin : les sept derniers matins, sans la note privée. */
+  let matins: string | null = null;
   let maxTokens = 600;
 
   try {
@@ -378,6 +380,7 @@ export async function POST(req: NextRequest) {
     memoryEnabled = body.memoryEnabled === true;
     guide = body.guide === "nora" || body.guide === "sasha" ? body.guide : null;
     recapHier = typeof body.recapHier === "string" && body.recapHier.trim() ? body.recapHier.slice(0, 900) : null;
+    matins = typeof body.matins === "string" && body.matins.trim() ? body.matins.slice(0, 1200) : null;
     // Les tâches de génération (programme, plan repas) peuvent demander plus de tokens
     // pour éviter un JSON tronqué. Plafonné pour rester raisonnable.
     if (body.maxTokens) maxTokens = Math.min(Math.max(Number(body.maxTokens) || 800, 800), 4000);
@@ -433,6 +436,13 @@ export async function POST(req: NextRequest) {
       : "\n\nACCÈS DU COMPTE CONNECTÉ : Vaiiya+ n’est pas actif pour cette personne.") +
     (recapHier
       ? `\n\nSON RÉCAP D’HIER (affiché dans un popup Vaiiya+ à l’ouverture de l’app ce matin) :\n${recapHier}\nSi la personne parle de « mon récap », « ma journée d’hier » ou de ce popup, c’est de ça qu’il s’agit : réponds directement à partir de ces chiffres, avec enthousiasme et uniquement du positif. Ne lui demande jamais de te le partager.`
+      : "") +
+    (matins
+      ? `
+
+SES DERNIERS MATINS (le point du matin : sommeil, corps, énergie, et le ressenti de la séance du soir) :
+${matins}
+Sers-t’en si la personne parle de sa forme ou d’une gêne : tu le sais déjà, ne le redemande pas. Jamais de diagnostic : pour une gêne qui dure, conseille un professionnel de santé.`
       : "") +
     (ndjson ? cadreAction(action) : "");
 

@@ -54,7 +54,9 @@ import type { Exercise } from "@/components/WorkoutGuideModal";
 import { estimerMinutes, exercicesCourts, itemDExercice, lignesCourtes, raccourcir } from "@/lib/dureeLibre";
 import { appliquerSituations, lieuDuJour, type Situation } from "@/lib/situations";
 import { lireSituations } from "@/lib/situationsBase";
-import type { LignePrescription } from "@/lib/banqueEtapes";
+import { PROPRIETES, type LignePrescription } from "@/lib/banqueEtapes";
+import { trouverExercice } from "@/lib/exerciseLibrary";
+import { cleExercice } from "@/lib/exerciceCle";
 
 /* Lot 2 · la même règle des situations pour une séance écrite et pour une
    prescription : seuls le nom et les séries changent de champ. */
@@ -62,11 +64,24 @@ const ACCES_EXO = {
   nom: (e: Exercise) => e.name,
   series: (e: Exercise) => e.sets,
   avecSeries: (e: Exercise, n: number): Exercise => ({ ...e, sets: n }),
+  /* Une gêne qui remplace : le nom, la consigne et les muscles du
+     remplaçant, la prescription d'origine (séries, répétitions, repos). */
+  avecNom: (e: Exercise, nom: string): Exercise => {
+    const lib = trouverExercice(nom);
+    return { ...e, name: nom, tip: lib?.tip ?? "", benefit: lib?.benefit ?? e.benefit, muscles: lib?.muscles ?? [] };
+  },
 };
 const ACCES_LIGNE = {
   nom: (l: LignePrescription) => l.exercice_nom,
   series: (l: LignePrescription) => l.series,
   avecSeries: (l: LignePrescription, n: number): LignePrescription => ({ ...l, series: n, reduite: true, series_completes: l.series_completes ?? l.series }),
+  /* Un remplaçant n'est jamais un repère : il ne porte ni cible ni charge
+     acceptée, et la fin de séance ne le compare à rien. */
+  avecNom: (l: LignePrescription, nom: string): LignePrescription => ({
+    ...l, exercice_nom: nom, exercice_cle: cleExercice(nom) ?? l.exercice_cle,
+    fonction: PROPRIETES[nom]?.fonction ?? l.fonction, charge_type: PROPRIETES[nom]?.charge ?? null,
+    statut: "complementaire", charge_cible: null, charge_origine: "aucune", cible_id: null,
+  }),
 };
 import {
   allegerPourZone, allegerExercices, fonctionsDe, libelleAllege, phraseRecouvrement, recouvrement,
@@ -284,6 +299,9 @@ export function useJournee({ creerProgramme = false }: { creerProgramme?: boolea
   /* Lue au lancement (un geste), jamais pendant le rendu. */
   const situationsRef = useRef<Situation[] | null>(null);
   useEffect(() => { situationsRef.current = situations; }, [situations]);
+  /* Le lieu, pour une gêne qui remplace : lu au lancement, jamais au rendu. */
+  const genRef = useRef<GenInput | null>(null);
+  useEffect(() => { genRef.current = gen; }, [gen]);
   /* Lot 3 · les règles du programme : le signal « zone travaillée la
      veille » et la durée visée se lisent ici ; la rotation passe par les
      réglages de composition (`gen.rotation`). */
@@ -796,7 +814,7 @@ export function useJournee({ creerProgramme = false }: { creerProgramme?: boolea
        séance prévue reste à faire (décision 45). */
     /* Lot 2 · les situations du jour d'abord (gêne, énergie), puis la durée :
        « moins de temps » passe par la même règle que la version courte. */
-    const sit = appliquerSituations(d.exerciseList, situationsRef.current ?? [], todayYmd(), d.etapeId ?? null, ACCES_EXO);
+    const sit = appliquerSituations(d.exerciseList, situationsRef.current ?? [], todayYmd(), d.etapeId ?? null, ACCES_EXO, genRef.current?.ctx);
     const base = sit.liste;
     const minutesVoulues = options?.courte ?? (sit.minutes && !options?.repetition && sit.minutes < dureeIntention(d) ? sit.minutes : null);
     const courte = minutesVoulues ? raccourcir(base.map(itemDExercice), minutesVoulues) : null;
@@ -905,7 +923,7 @@ export function useJournee({ creerProgramme = false }: { creerProgramme?: boolea
         .slice().sort((a, b) => a.emplacement - b.emplacement);
       /* Lot 2 · les situations du jour, sur la prescription elle-même : les
          lignes gardées gardent leur emplacement, le journal les relie. */
-      const sit = appliquerSituations(brutes, situationsRef.current ?? [], todayYmd(), c.etapeId, ACCES_LIGNE);
+      const sit = appliquerSituations(brutes, situationsRef.current ?? [], todayYmd(), c.etapeId, ACCES_LIGNE, genRef.current?.ctx);
       const pleines = sit.liste;
       const minutesSituation = sit.minutes && sit.minutes < estimerMinutes(projeterPrescription(pleines).map(itemDExercice)) ? sit.minutes : null;
       /* Lot 3 · la durée visée : une séance du programme plus longue se

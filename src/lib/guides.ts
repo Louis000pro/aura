@@ -2636,3 +2636,138 @@ export const CHOIX_EQUIP: string[] = ["Oui, des haltères", "Au poids du corps"]
    défaut verrouillé (décision 1 de V9) quand la personne oppose ce qu'elle
    veut à ce que le programme prévoit. Le code reconnaît /place/i. */
 export const CHOIX_PORTEE: string[] = ["À la place", "En plus"];
+
+/* ════════════════════════════════════════════════════════════════════
+   LE POINT DU MATIN (GO de Louis, 2026-11-29)
+
+   Ce que Nora ou Sasha disent le matin, après trois questions. Écrit
+   d'avance, sans IA : `pointDuMatin.ts` choisit la phrase (jamais la même
+   deux matins de suite), ce fichier l'écrit. La typographie se pose au
+   rendu (`typoMatin`).
+
+   Règles d'écriture : aucun accord de genre, aucun reproche, aucun
+   diagnostic, aucune promesse sur le corps.
+   ════════════════════════════════════════════════════════════════════ */
+export const POINT_MATIN = {
+  questions: {
+    sommeil: "Comment tu as dormi ?",
+    corps: "Et ton corps, ce matin ?",
+    energie: "Ton énergie, là, maintenant ?",
+    suivi: "Ta gêne, ce matin ?",
+  },
+  verdict: {
+    pleine: [
+      "Bonne nuit, corps en forme, énergie au top : c’est un bon jour pour ta séance.",
+      "Tout est au vert ce matin. Ta séance est prête, telle quelle.",
+      "Belle forme aujourd’hui. On garde la séance prévue, et tu peux y aller franchement.",
+      "Tu as bien récupéré. Profite de cette énergie pour ta séance.",
+      "Le corps répond, la tête aussi : rien à changer aujourd’hui.",
+      "Pleine forme. C’est le genre de matin où une séance passe toute seule.",
+      "Les trois réponses sont bonnes. Ta séance t’attend comme prévu.",
+      "Ce matin, tout est réuni. On fait la séance prévue.",
+    ],
+    moyenne: [
+      "Une forme correcte ce matin. Ta séance reste telle quelle : écoute-toi pendant l’effort.",
+      "Pas ton meilleur matin, pas le pire non plus. On garde la séance prévue.",
+      "Forme moyenne : la séance reste la même, et tu peux prendre un peu plus de repos entre les séries.",
+      "Un matin normal. Ta séance est prête, rien ne change.",
+      "Ça va, sans plus. La séance reste la même, à ton rythme.",
+      "Forme moyenne ce matin. Si ça tire pendant la séance, une série de moins, c’est très bien aussi.",
+      "Rien d’alarmant ce matin. On garde le programme, tranquillement.",
+      "Un matin entre deux. La séance prévue reste la bonne.",
+    ],
+    petite_sommeil: [
+      "Une nuit courte, ça se sent. On garde ta séance, en plus léger : tu fais le travail sans te vider.",
+      "Le sommeil n’a pas été au rendez-vous. Une version plus légère aujourd’hui, et une bonne nuit ce soir.",
+      "Nuit moyenne et énergie basse. Je te propose la même séance, avec une série de moins partout.",
+      "Petite nuit, petite forme. On allège, et ça compte tout autant.",
+      "Quand la nuit a été courte, une séance plus légère vaut mieux qu’une séance forcée.",
+      "Pas assez dormi : on garde l’habitude, en version plus douce.",
+    ],
+    petite_energie: [
+      "Énergie à plat ce matin. On garde la séance, en plus léger : une série de moins partout.",
+      "La batterie est basse. Une version légère aujourd’hui, et tu restes dans le rythme.",
+      "Petite forme. Bouger un peu aide souvent : une version plus légère, ça te va ?",
+      "Pas beaucoup de jus ce matin. On allège la séance, sans rien perdre de ta semaine.",
+      "À plat aujourd’hui. Une séance plus légère, ou demain si tu préfères : c’est toi qui choisis.",
+      "Forme basse ce matin. On fait le travail sans te vider : une série de moins partout.",
+    ],
+    repos: [
+      "Pas de séance prévue aujourd’hui : profite de ta journée, elle compte aussi.",
+      "Jour sans séance. Merci pour ces réponses, je les garde pour demain.",
+      "Aujourd’hui, pas de séance au programme. Une marche, de l’eau, une bonne nuit, et c’est parfait.",
+      "C’est noté. Rien de prévu aujourd’hui, alors on récupère.",
+      "Journée calme côté séance. Tes réponses m’aident à préparer la suite.",
+      "Pas d’entraînement aujourd’hui. Écoute ton corps, il travaille aussi au repos.",
+    ],
+    gene: [
+      "Une gêne ce matin. Montre-moi où : je remplace ce qui la sollicite, et on garde le reste.",
+      "D’accord pour la gêne. Touche l’endroit, et je m’occupe de ta séance.",
+      "On ménage l’endroit qui te gêne. Montre-le-moi, la séance s’adapte.",
+      "Une gêne, ça se respecte. Dis-moi où, et je change ce qu’il faut.",
+    ],
+  },
+  /** Le mot de Sasha, choisi par les réponses. */
+  mot: {
+    sommeil: [
+      "Couche-toi à la même heure ce soir, même si tu n’as pas sommeil tout de suite.",
+      "Ce soir, pose l’écran trente minutes avant de dormir.",
+      "Une chambre fraîche et sombre aide à mieux dormir.",
+      "Évite le café après le milieu d’après-midi aujourd’hui.",
+    ],
+    courbatures: [
+      "Des courbatures : bouger doucement aide souvent plus que rester assis.",
+      "Une marche de dix minutes aujourd’hui, et les jambes te remercieront.",
+      "Bois régulièrement dans la journée, ça aide à récupérer.",
+      "Les courbatures passent en deux ou trois jours. Ta séance peut se faire, à ton rythme.",
+    ],
+    energie: [
+      "Un vrai petit-déjeuner avec des protéines, et l’énergie suit souvent.",
+      "Prends l’air cinq minutes ce matin : la lumière du jour réveille.",
+      "Une minute de respiration lente avant de commencer ta journée.",
+      "Bois un grand verre d’eau maintenant.",
+    ],
+    gene: [
+      "Si la douleur est forte ou dure, montre-la à un professionnel de santé.",
+      "Une gêne qui revient se respecte : on la ménage quelques jours.",
+      "Bouger autour de la zone, sans la forcer, garde le reste du corps actif.",
+    ],
+    pleine: [
+      "Belle forme : pense à bien t’échauffer, et profite de ta séance.",
+      "C’est le bon jour pour essayer une répétition de plus sur ton premier exercice.",
+      "Bois un grand verre d’eau avant ta séance.",
+      "Garde cette énergie : une bonne nuit ce soir, et demain sera pareil.",
+    ],
+  },
+  suivi: {
+    mieux: [
+      "Ça va mieux, tant mieux. On continue à le ménager encore un peu.",
+      "Bonne nouvelle. Je garde les remplaçants encore aujourd’hui, par prudence.",
+    ],
+    pareil: [
+      "Pareil qu’hier. On continue à ménager l’endroit.",
+      "Toujours là. Les remplaçants restent, et on refait le point demain.",
+    ],
+    pire: [
+      "Ça ne va pas mieux. Repos pour cet endroit aujourd’hui, et si la douleur est forte ou dure, montre-la à un professionnel de santé.",
+      "C’est plus gênant qu’hier. On le ménage, et pense à en parler à un professionnel de santé.",
+    ],
+    retour: "Deux matins que ça va mieux. Tu veux reprendre tes mouvements habituels ?",
+    consulter: "Cinq matins que la gêne ne passe pas. Ce serait bien de la montrer à un professionnel de santé.",
+  },
+  /** La phrase de la case du jour, qui relie le matin et le soir. */
+  soir: {
+    petite_faite: "Petite forme ce matin, et tu as tenu ta séance.",
+    gene_faite: "Ta gêne a été ménagée, et ta séance est faite.",
+    faite: "Séance faite. Une journée de plus dans ta case.",
+    calme: "Jour calme. Il compte aussi.",
+  },
+  /** « Ce que tes matins disent », dans le bilan du dimanche. */
+  decouverte: {
+    /** Sur 10 séances, combien trouvées faciles ou juste bien, selon la nuit. */
+    sommeil: (bonne: number, autre: number) =>
+      `Après une bonne nuit, tu trouves ta séance facile ou juste bien ${bonne} fois sur 10. Après une nuit moyenne, ${autre} fois sur 10.`,
+    gene: (zone: string, fois: number) =>
+      `Gêne au même endroit (${zone.toLowerCase()}) : ${fois} matins sur les quatre dernières semaines. Si ça continue, montre-la à un professionnel de santé.`,
+  },
+};

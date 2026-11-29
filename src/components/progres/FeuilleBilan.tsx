@@ -15,6 +15,9 @@ import FeuilleBas from "@/components/semaine/FeuilleBas";
 import ExerciseThumb from "@/components/seance/ExerciseThumb";
 import { VisageGuide } from "@/components/AssistantMark";
 import { voix, type GuideRef } from "@/lib/guides";
+import { decouverte, type Decouverte } from "@/lib/pointDuMatin";
+import { lireCases } from "@/lib/pointDuMatinBase";
+import { decaler } from "@/lib/projection";
 import { lireSemaineBilan } from "@/lib/progres";
 import type { RecordMouvement } from "@/lib/records";
 import { motJours } from "@/lib/vueProgramme";
@@ -42,6 +45,17 @@ export default function FeuilleBilan({ userId, lundi, aujourdhui, seances, recor
     void lireSemaineBilan(userId, lundi, nomDuGuide).then((r) => { if (vivant) setSemaine(r ? { pour: lundi, ...r } : null); });
     return () => { vivant = false; };
   }, [userId, lundi, nomDuGuide]);
+
+  /* « Ce que tes matins disent » : les quatre semaines qui finissent avec celle-ci. */
+  const [matins, setMatins] = useState<{ pour: string; d: Decouverte | null } | null>(null);
+  useEffect(() => {
+    let vivant = true;
+    void lireCases(userId, decaler(lundi, -21)).then((c) => {
+      if (vivant) setMatins({ pour: lundi, d: c ? decouverte(c.filter((x) => x.jour <= decaler(lundi, 6))) : null });
+    });
+    return () => { vivant = false; };
+  }, [userId, lundi]);
+  const decouvert = matins && matins.pour === lundi ? matins.d : null;
 
   const lu = semaine && semaine.pour === lundi ? semaine : null;
   const b = bilanSemaine({ lundi, seances, prevues: lu?.prevues ?? 0, records, changements: lu?.changements ?? [] });
@@ -117,6 +131,13 @@ export default function FeuilleBilan({ userId, lundi, aujourdhui, seances, recor
                 {c.texte} <span style={{ color: "var(--text-2)" }}>· {c.auteur}</span>
               </div>
             ))}
+          </section>
+        )}
+
+        {decouvert && (
+          <section className="mt-5">
+            <h3 className="pb-1.5 text-[13px] font-semibold" style={{ color: "var(--text-2)", borderBottom: "1px solid rgba(var(--text-3-rgb),0.14)" }}>Ce que tes matins disent</h3>
+            <p className="py-2 text-[16px]" style={{ color: "var(--text-1)" }}>{decouvert.texte}</p>
           </section>
         )}
 

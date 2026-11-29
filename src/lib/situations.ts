@@ -30,11 +30,14 @@
    ════════════════════════════════════════════════════════════════════ */
 
 import { sollicite } from "@/lib/zonesMouvements";
+import { remplacantPourGene, type LieuGene } from "@/lib/remplacementGene";
 import type { Calendrier, ExceptionJour } from "@/lib/projection";
 
 export type GenreSituation = "moins_de_temps" | "gene" | "energie" | "materiel" | "evenement" | "autre_sport" | "jours_moment";
 export type EtatMouvement = "eviter" | "leger" | "garder";
-export type ModeGene = "eviter" | "alleger" | "un";
+/** `remplacer` (le point du matin) : un mouvement touché est remplacé par un
+ *  autre qui ne sollicite pas la zone, sinon retiré (`remplacementGene.ts`). */
+export type ModeGene = "eviter" | "alleger" | "un" | "remplacer";
 export type LieuSituation = "poids" | "halteres";
 
 export type ReglagesSituation =
@@ -111,7 +114,7 @@ export function situationDeLigne(r: {
   if ((r.genre === "autre_sport" || r.genre === "jours_moment") && joursPropres(g.jours).length) {
     return { ...base, reglages: { genre: r.genre, jours: joursPropres(g.jours) } };
   }
-  if (r.genre === "gene" && Array.isArray(g.zones) && (g.mode === "eviter" || g.mode === "alleger" || g.mode === "un")) {
+  if (r.genre === "gene" && Array.isArray(g.zones) && (g.mode === "eviter" || g.mode === "alleger" || g.mode === "un" || g.mode === "remplacer")) {
     return {
       ...base,
       reglages: {
@@ -163,8 +166,9 @@ export type EffetSeance = {
  * même : `pauses[id] = false`) ; une séance sans aucun mouvement restant
  * est toujours en pause.
  */
-export function effetGene(seances: readonly SeancePourGene[], g: Extract<ReglagesSituation, { genre: "gene" }>): EffetSeance[] {
+export function effetGene(seances: readonly SeancePourGene[], g: Extract<ReglagesSituation, { genre: "gene" }>, lieu?: LieuGene): EffetSeance[] {
   return seances.map((s) => {
+    const pris: string[] = [...s.exercices];
     const touches: EffetSeance["touches"] = [];
     const inconnus: string[] = [];
     for (const nom of s.exercices) {
@@ -172,7 +176,14 @@ export function effetGene(seances: readonly SeancePourGene[], g: Extract<Reglage
       if (e === null) inconnus.push(nom);
       else if (e !== "garder" || sollicite(nom, g.zones)) touches.push({ nom, etat: e });
     }
-    const evites = touches.filter((t) => t.etat === "eviter").length;
+    /* En mode « remplacer », un mouvement qui a son remplaçant reste dans la séance. */
+    const evites = touches.filter((t) => {
+      if (t.etat !== "eviter") return false;
+      if (g.mode !== "remplacer" || !lieu) return true;
+      const r = remplacantPourGene(t.nom, g.zones, lieu, pris);
+      if (r) pris.push(r.nom);
+      return !r;
+    }).length;
     const legers = touches.filter((t) => t.etat === "leger").length;
     const total = s.exercices.length;
     const reste = total - evites;
@@ -221,7 +232,9 @@ export function appliquerSituations<T>(
   situations: readonly Situation[],
   date: string,
   etapeId: string | null,
-  acces: { nom: (x: T) => string; series: (x: T) => number; avecSeries: (x: T, n: number) => T },
+  acces: { nom: (x: T) => string; series: (x: T) => number; avecSeries: (x: T, n: number) => T; avecNom?: (x: T, nom: string) => T },
+  /** Le lieu de la séance, pour une gêne qui remplace. Sans lui, on retire. */
+  lieu?: LieuGene,
 ): Appliquee<T> {
   const actives = situationsDuJour(situations, date);
   const notes: string[] = [];
@@ -229,15 +242,22 @@ export function appliquerSituations<T>(
   const gene = deGenre(actives, "gene");
   if (gene) {
     const gardes: T[] = [];
-    let evites = 0, legers = 0;
+    let evites = 0, legers = 0, remplaces = 0;
+    const remplacer = gene.reglages.mode === "remplacer" && !!lieu && !!acces.avecNom;
+    const pris = sortie.map(acces.nom);
     for (const x of sortie) {
       const e = etatMouvement(acces.nom(x), etapeId, gene.reglages);
+      if (e === "eviter" && remplacer) {
+        const r = remplacantPourGene(acces.nom(x), gene.reglages.zones, lieu!, pris);
+        if (r) { pris.push(r.nom); remplaces++; gardes.push(acces.avecNom!(x, r.nom)); continue; }
+      }
       if (e === "eviter") { evites++; continue; }
       if (e === "leger" && acces.series(x) > 1) { legers++; gardes.push(acces.avecSeries(x, acces.series(x) - 1)); continue; }
       gardes.push(x);
     }
     if (gardes.length > 0) {
       sortie = gardes;
+      if (remplaces) notes.push(`${remplaces} mouvement${remplaces > 1 ? "s" : ""} remplacé${remplaces > 1 ? "s" : ""} pour ta gêne`);
       if (evites) notes.push(`${evites} mouvement${evites > 1 ? "s" : ""} écarté${evites > 1 ? "s" : ""} pour ta gêne`);
       if (legers) notes.push(`${legers} mouvement${legers > 1 ? "s" : ""} en plus léger`);
     } else {
@@ -359,7 +379,7 @@ export function effetCourt(s: Situation, nomsEtapes: (id: string) => string | nu
     case "jours_moment": return `séances ${lesJours(r.jours)}`;
     case "gene": {
       const pauses = Object.entries(r.pauses ?? {}).filter(([, p]) => p).map(([id]) => nomsEtapes(id)).filter((n): n is string => !!n);
-      const base = r.mode === "alleger" ? "mouvements allégés" : "mouvements écartés";
+      const base = r.mode === "alleger" ? "mouvements allégés" : r.mode === "remplacer" ? "mouvements remplacés" : "mouvements écartés";
       return pauses.length === 0 ? base : pauses.length === 1 ? `${pauses[0]} en pause, ${base}` : `${pauses.length} séances en pause, ${base}`;
     }
   }
