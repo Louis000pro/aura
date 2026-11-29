@@ -176,6 +176,7 @@ const INGREDIENTS: Regle[] = [
   [/flocons?-d-avoine|avoine/, "flocons-avoine"],
   [/granola|muesli/, "granola"],
   [/quinoa/, "quinoa"],
+  [/^perles-de-couscous$/, "perles-couscous"],
   [/polenta|boulgour|semoule|couscous/, "semoule"],
   [/riz/, "riz"],
   [/nouilles|ramen/, "ramen"],
@@ -210,6 +211,7 @@ const INGREDIENTS: Regle[] = [
 
   // Fruits
   [/pruneau/, "pruneau"],
+  [/^prunes?(-rouge)?$/, "prune"],
   [/ananas/, "ananas"],
   [/cranberr|canneberge/, "cranberries"],
   [/pamplemousse/, "pamplemousse"],
@@ -365,6 +367,7 @@ const USTENSILES: Regle[] = [
   [/pince/, "pince"],
   [/torchon/, "torchon"],
   [/balance/, "balance"],
+  [/thermometre/, "thermometre"],
   [/cafetiere/, "cafetiere"],
 ];
 

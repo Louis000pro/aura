@@ -74,6 +74,7 @@ const fichierPublic = (chemin: string) => existsSync(new URL("../public" + chemi
     ["Pousses de soja", "pousses-soja"], ["Sauce soja", "sauce-soja"], ["Poivre noir", "poivre"], ["Poivron rouge", "poivron-rouge"],
     ["Glaçons", "glacons"], ["Glace vanille", "glace"], ["Bouillon de volaille", "bouillon"], ["Saumon fumé", "saumon-fume"], ["Filet de truite", "truite"],
     ["Fécule de maïs", "fecule"], ["Épi de maïs", "mais"],
+    ["Prune rouge", "prune"], ["Pruneau dénoyauté", "pruneau"], ["Perles de couscous", "perles-couscous"],
     ["Maïs à pop-corn", "mais-popcorn"], ["Petit-beurre", "petit-beurre"], ["Beurre", "beurre"],
   ];
   const fautes = ingredients.filter(([n, c]) => vignetteIngredient(n) !== c)
@@ -84,7 +85,7 @@ const fichierPublic = (chemin: string) => existsSync(new URL("../public" + chemi
     ["Pinceau de cuisine", "pinceau"], ["Pince de cuisine", "pince"], ["Spatule en bois", "cuillere-bois"], ["Spatule", "spatule"],
     ["Grande casserole", "faitout"], ["Casserole", "casserole"], ["Plat à gratin", "plat-gratin"],
     ["Plat à tajine (ou cocotte en fonte)", "cocotte"], ["Cuillère à glace", "cuillere-glace"], ["Moule à madeleines", "moule-madeleines"],
-    ["Moule à charnière", "moule-rond"],
+    ["Moule à charnière", "moule-rond"], ["Thermomètre de cuisine", "thermometre"],
   ];
   const fautesU = ustensiles.filter(([n, c]) => vignetteUstensile(n) !== c)
     .map(([n, c]) => `${n} → ${vignetteUstensile(n)} (attendu ${c})`);
