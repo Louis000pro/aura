@@ -72,6 +72,19 @@ les feuilles du bas de B ; retirer le verre et le fond pastel (lève « tout en
 verre » du 2026-10-11) ; garder la barre du bas en verre (elle flotte) ;
 commencer par l’accueil et la nutrition. **Rien n’est codé, GO attendu.**
 
+**Version 2, même disposition (Louis, 2026-11-29 : « c’est juste les
+ombrages et les couleurs que tu peux changer »).** 11 diapositives
+(https://claude.ai/artifact/KJkEqTqA3RCdFxLXLQHZXq) : sept écrans du vrai
+code (accueil haut et bas, planning, nutrition haut et idées, pesée,
+« Ajouter un repas »), photographiés avec un compte simulé, chacun en trois
+versions : aujourd’hui, **page blanche** (blocs #F4F3F8) et **page grise**
+(page #F3F2F7, blocs blancs). Règles : aucune ombre ni lueur, plus de verre
+sauf la barre du bas, fond uni, blocs d’un seul ton, bouton principal en
+violet plein (#8B5CF6), une seule ombre montante sous les feuilles du bas
+(blanches, opaques, blocs dedans en #F4F3F8), titres et pseudo en encre ;
+la lueur de rang et le liseré doré de Vaiiya+ restent. Recommandation : page
+blanche. **Rien n’est codé, GO attendu.**
+
 ## Le point du matin et les clubs, EN MAQUETTE — 2026-11-29
 
 Louis : le booster sort de l’univers de Vaiiya (« ça marche sur des jeux
