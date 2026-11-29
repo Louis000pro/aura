@@ -78,6 +78,28 @@ un coup de main, aucun classement. ⚠️ **Abandonné par Louis : les
 « mouvements maîtrisés »** (paliers de collection par mouvement), ne pas
 reproposer. Les cartes déjà gagnées resteraient dans le profil.
 
+**Version 2, le point du matin seul (Louis, 2026-11-29 : « quasiment
+parfait », « notre confident journalier », tout doit marcher sans IA ;
+les clubs sont mis de côté, à revoir avec son associé).** Maquette en
+11 diapositives et sept décisions (https://claude.ai/artifact/U8uhtYTqh8TbS2JwDfdVJe).
+Toujours rien de codé. Ajouts : la règle des points sans IA (2/1/0 par
+réponse, 5–6 pleine forme, 3–4 moyenne, 0–2 petite ; « À plat » jamais
+pleine forme ; environ 60 phrases écrites d’avance) ; « Autre chose
+aujourd’hui ? » sous le verdict (peu de temps, pas mon matériel, envie
+d’en faire plus, ✦ En parler) ; **une gêne propose de REMPLACER (par
+défaut) ou de RETIRER les mouvements qui sollicitent la zone**, pour
+aujourd’hui ou quelques jours. Le remplaçant fait le même travail ;
+sinon il travaille les mêmes muscles sans la zone ; sinon le mouvement
+est retiré, et l’écran le dit. Exemple réel : genou droit sur Bas du
+corps : squat barre → hip thrust machine, presse → abducteurs, leg
+curl → extensions lombaires, leg extension retiré. Sasha se souvient
+(suivi de la gêne chaque matin, conseil de consulter après cinq matins,
+mot du jour choisi par les réponses) ; « C’était comment ? » et un mot
+privé en fin de séance ; page de l’année en deux vues (séances, forme) ;
+« Ce que tes matins disent », une découverte par semaine dans le bilan
+du dimanche. L’IA n’est qu’une passerelle : une phrase posée dans la
+conversation, et les sept derniers matins dans le contexte du coach.
+
 ## Le catalogue ouvert — 2026-11-28
 
 Louis : le Catalogue d'Entraînement « trop peu présent », et une deuxième
