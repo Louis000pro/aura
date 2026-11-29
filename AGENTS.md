@@ -56,6 +56,22 @@ fonctionnalités ; ce document est la source de vérité de ce qu'on en dit deho
 - **Auth = Supabase, et rien d'autre.** Google passe par `supabase.auth.signInWithOAuth({ provider: "google" })` dans `AuthContext`, et les codes de confirmation par `/api/auth/send-otp` + `/api/auth/verify-otp` (envoi Resend, jeton scellé en HMAC avec `AUTH_SECRET`). `next-auth` figurait dans `package.json` sans être importé nulle part : retiré le 2026-08-11, **ne pas le réinstaller** en croyant réparer quelque chose. Plus Stripe et web-push. **L'app est auth-gated : non testable en local.** Vérification standard = `npx tsc --noEmit` + build qui passe ; la validation visuelle, c'est Louis sur Vercel.
 - Secrets : `.env.local` (`AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `COACH_AURA_KEY`) — à demander à Louis, jamais commité.
 
+## Vaiiya sans ombres, EN MAQUETTE — 2026-11-29
+
+Louis : la disposition, les ombres, les onglets, les feuilles du bas et le
+texte font encore « vibe codé » ; modèle montré : Shape You (InShape), presque
+sans ombre, la photo et le blanc séparent. Ce n’est pas la DA : violet, or,
+teal, Nora et Sasha restent. Compté dans `src/` : 559 ombres, 136 flous de
+verre, 913 dégradés, 628 bordures. Diaporama de 14 diapositives
+(https://claude.ai/artifact/P6i5tcEjNAQ9U8Jm5j4mi6) : trois directions sur
+l’accueil, l’entraînement, la nutrition et la feuille « Ajouter un repas » :
+**A la photo** (grille photo, onglet actif en pilule violette), **B le gris**
+(fond gris, blocs blancs, filets, onglets en rail, feuille à une question et un
+bouton), **C les aplats** (tuiles de couleur par rôle). Recommandation : A avec
+les feuilles du bas de B ; retirer le verre et le fond pastel (lève « tout en
+verre » du 2026-10-11) ; garder la barre du bas en verre (elle flotte) ;
+commencer par l’accueil et la nutrition. **Rien n’est codé, GO attendu.**
+
 ## Le point du matin et les clubs, EN MAQUETTE — 2026-11-29
 
 Louis : le booster sort de l’univers de Vaiiya (« ça marche sur des jeux
