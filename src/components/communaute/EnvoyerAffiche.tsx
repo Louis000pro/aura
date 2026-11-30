@@ -125,7 +125,7 @@ export default function EnvoyerAffiche({ data, moi, accessToken, seanceId, onFer
           style={{ borderRadius: "var(--r-bloc)", background: "rgba(var(--tint-violet-rgb), .45)" }}
         >
           <span className="flex h-[38px] w-[38px] flex-shrink-0 items-center justify-center rounded-xl text-white"
-            style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}>
+            style={{ background: "#8B5CF6" }}>
             <Users className="h-4.5 w-4.5" />
           </span>
           <span className="min-w-0 flex-1">
@@ -133,7 +133,7 @@ export default function EnvoyerAffiche({ data, moi, accessToken, seanceId, onFer
             <small className="block text-[13px]" style={{ color: "var(--text-3)" }}>Seuls tes amis la voient.</small>
           </span>
           <span aria-hidden className="relative h-6 w-10 flex-shrink-0 rounded-full transition-colors"
-            style={{ background: dansFil ? "linear-gradient(135deg, #8B5CF6, #C13BC1)" : "rgba(var(--text-3-rgb), .3)" }}>
+            style={{ background: dansFil ? "#8B5CF6" : "rgba(var(--text-3-rgb), .3)" }}>
             <span className="absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all" style={{ left: dansFil ? 18 : 2 }} />
           </span>
         </button>
@@ -158,7 +158,7 @@ export default function EnvoyerAffiche({ data, moi, accessToken, seanceId, onFer
             {mot.trim() !== motEnBase && (
               <button onClick={() => void enregistrerMot()} disabled={motOccupe}
                 className="min-h-11 px-4 text-[13px] font-semibold text-white disabled:opacity-60"
-                style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}>
+                style={{ borderRadius: "var(--r-controle)", background: "#8B5CF6" }}>
                 {motOccupe ? <Loader2 className="h-4 w-4 animate-spin" /> : "Enregistrer"}
               </button>
             )}

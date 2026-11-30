@@ -68,7 +68,7 @@ function CadrePhoto({ premium, rayon, bande = 26, style, children }: {
 }) {
   if (!premium) {
     return (
-      <div className="relative overflow-hidden" style={{ borderRadius: rayon, boxShadow: "var(--ombre-pose)", background: "#101018", ...style }}>
+      <div className="relative overflow-hidden" style={{ borderRadius: rayon, boxShadow: "none", background: "#101018", ...style }}>
         {children}
       </div>
     );
@@ -76,7 +76,7 @@ function CadrePhoto({ premium, rayon, bande = 26, style, children }: {
   return (
     <div className="relative flex flex-col" style={{
       padding: PREMIUM_CADRE_PX, borderRadius: rayon, background: PREMIUM_CADRE,
-      boxShadow: "0 12px 28px -14px rgba(198,140,20,0.55)", ...style,
+      boxShadow: "none", ...style,
     }}>
       <div className="flex-1 min-h-0 flex flex-col overflow-hidden"
         style={{ borderRadius: `calc(${rayon} - ${PREMIUM_CADRE_PX}px)`, background: "rgb(var(--surface-rgb))" }}>
@@ -144,7 +144,7 @@ export function GrandeCarte<S extends SeanceCarte>({ seance, img, verrou, onOuvr
         <CadrePhoto premium={premium} rayon="var(--r-affiche)" bande={30} style={{ aspectRatio: "15 / 19" }}>
           <Photo img={img} pos="center 22%" style={{ position: "absolute", inset: 0 }} />
           <div className="absolute inset-x-0 bottom-0 px-4 pb-4 pt-20" style={{ background: "var(--voile-affiche)", forcedColorAdjust: "none" }}>
-            <p className="text-[26px] font-bold leading-[1.1] text-white" style={{ fontVariationSettings: "'wdth' 108", textShadow: "0 2px 10px rgba(0,0,0,0.45)" }}>
+            <p className="text-[26px] font-bold leading-[1.1] text-white" style={{ fontVariationSettings: "'wdth' 108", textShadow: "none" }}>
               {seance.title}
             </p>
             <div className="mt-2.5 flex items-center justify-between gap-3 min-h-[52px]">
@@ -153,7 +153,7 @@ export function GrandeCarte<S extends SeanceCarte>({ seance, img, verrou, onOuvr
               </p>
               {!verrou && (
                 <span aria-hidden className="w-[52px] h-[52px] rounded-full flex items-center justify-center flex-shrink-0"
-                  style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+                  style={{ background: "#8B5CF6", boxShadow: "none" }}>
                   <svg width="20" height="20" viewBox="0 0 24 24"><path d="M8.5 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.3 0-1.7l-10-6.4c-.7-.5-1.6 0-1.6.8z" fill="#FFFFFF" /></svg>
                 </span>
               )}

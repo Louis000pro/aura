@@ -208,7 +208,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
   const CARD_STYLE = {
     background: "rgb(var(--surface-rgb))",
     border: "1px solid rgba(var(--accent-rgb),0.14)",
-    boxShadow: "var(--ombre-flottant)",
+    boxShadow: "none",
     maxHeight: "90dvh",
     overflowY: "auto" as const,
   };
@@ -287,7 +287,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
                   {/* Balayage lumineux violet↗or (signature Vaiiya) */}
                   <motion.div
                     className="absolute left-6 right-6 pointer-events-none"
-                    style={{ height: 2, background: "linear-gradient(90deg,transparent,#FFD98A,var(--accent),transparent)", boxShadow: "0 0 10px rgba(255,217,138,0.6)" }}
+                    style={{ height: 2, background: "linear-gradient(90deg,transparent,#FFD98A,var(--accent),transparent)", boxShadow: "none" }}
                     animate={{ top: ["12%", "88%", "12%"] }}
                     transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                   />
@@ -359,10 +359,10 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
                           className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-[13px] font-semibold cursor-pointer flex-shrink-0"
                           style={{
                             background: fallbackName.trim() && !estimating
-                              ? "linear-gradient(135deg,#8B5CF6,#C13BC1)"
+                              ? "#8B5CF6"
                               : "rgba(var(--tint-violet-rgb),0.6)",
                             color: fallbackName.trim() && !estimating ? "#fff" : "var(--text-3)",
-                            boxShadow: fallbackName.trim() && !estimating ? "var(--ombre-action)" : "none",
+                            boxShadow: fallbackName.trim() && !estimating ? "none" : "none",
                             minWidth: 80, justifyContent: "center",
                           }}>
                           {estimating
@@ -452,7 +452,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
                       <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
                         onClick={handleConfirmEstimate}
                         className="flex-[2] py-3 rounded-2xl text-[16px] font-bold cursor-pointer flex items-center justify-center gap-2"
-                        style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                        style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
                         <Plus size={16} strokeWidth={2.5} /> Ajouter à ma journée
                       </motion.button>
                     </div>
@@ -574,7 +574,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
                   <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
                     onClick={handleConfirm}
                     className="flex-[2] py-3 rounded-2xl text-[16px] font-bold cursor-pointer flex items-center justify-center gap-2"
-                    style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                    style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
                     <Plus size={16} strokeWidth={2.5} /> Ajouter à ma journée
                   </motion.button>
                 </div>

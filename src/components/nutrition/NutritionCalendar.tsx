@@ -178,7 +178,7 @@ export default function NutritionCalendar({ onDayClick }: { onDayClick: (date: D
           disabled={!canPrev}
           className="w-10 h-10 flex items-center justify-center cursor-pointer"
           style={{ borderRadius: "var(--r-controle)", background: canPrev ? "rgba(var(--tint-violet-rgb),0.85)" : "transparent", opacity: canPrev ? 1 : 0.3,
-            border: "1px solid rgba(var(--violet-mid-rgb),0.3)", boxShadow: canPrev ? "inset 0 1px 0 rgba(var(--surface-rgb),0.9)" : "none" }}
+            border: "1px solid rgba(var(--violet-mid-rgb),0.3)", boxShadow: canPrev ? "none" : "none" }}
         >
           <ChevronLeft size={16} strokeWidth={1.5} style={{ color: "var(--text-1)" }} />
         </motion.button>
@@ -211,7 +211,7 @@ export default function NutritionCalendar({ onDayClick }: { onDayClick: (date: D
             disabled={!canNext}
             className="w-10 h-10 flex items-center justify-center cursor-pointer"
             style={{ borderRadius: "var(--r-controle)", background: canNext ? "rgba(var(--tint-violet-rgb),0.85)" : "transparent", opacity: canNext ? 1 : 0.3,
-              border: "1px solid rgba(var(--violet-mid-rgb),0.3)", boxShadow: canNext ? "inset 0 1px 0 rgba(var(--surface-rgb),0.9)" : "none" }}
+              border: "1px solid rgba(var(--violet-mid-rgb),0.3)", boxShadow: canNext ? "none" : "none" }}
           >
             <ChevronRight size={16} strokeWidth={1.5} style={{ color: "var(--text-1)" }} />
           </motion.button>

@@ -227,7 +227,7 @@ export default function MonProgrammeSheet({ userId, programme, calendrier, gen, 
                   <button key={z} onClick={() => basculer(z)} aria-pressed={on}
                     className="h-10 px-3.5 rounded-full cursor-pointer text-[13px] font-semibold flex items-center gap-1.5"
                     style={on
-                      ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", border: "none" }
+                      ? { background: "#8B5CF6", color: "#fff", border: "none" }
                       : { background: "transparent", color: "var(--text-2)", border: "1px solid rgba(var(--text-3-rgb),0.3)" }}>
                     {on && <span className="vy-nombre text-[11px]" style={{ fontWeight: 800 }}>{rang + 1}</span>}
                     {LIBELLE_ZONE[z]}
@@ -237,7 +237,7 @@ export default function MonProgrammeSheet({ userId, programme, calendrier, gen, 
               <button onClick={() => setPriorites([])} aria-pressed={priorites?.length === 0}
                 className="h-10 px-3.5 rounded-full cursor-pointer text-[13px] font-semibold"
                 style={priorites?.length === 0
-                  ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", border: "none" }
+                  ? { background: "#8B5CF6", color: "#fff", border: "none" }
                   : { background: "transparent", color: "var(--text-2)", border: "1px solid rgba(var(--text-3-rgb),0.3)" }}>
                 Un peu de tout
               </button>
@@ -388,7 +388,7 @@ export default function MonProgrammeSheet({ userId, programme, calendrier, gen, 
             <motion.button whileTap={{ scale: 0.97 }} aria-disabled={envoi || !(varieteChoisie ?? variete)}
               onClick={() => { if (!envoi) void enregistrerVariete(); }}
               className="w-full py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer border-none"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", opacity: envoi ? 0.55 : 1 }}>
+              style={{ background: "#8B5CF6", boxShadow: "none", opacity: envoi ? 0.55 : 1 }}>
               {envoi ? "Enregistrement…" : "Enregistrer"}
             </motion.button>
             <button disabled={envoi} onClick={() => setEtape("choix")}
@@ -400,7 +400,7 @@ export default function MonProgrammeSheet({ userId, programme, calendrier, gen, 
           <motion.button whileTap={{ scale: 0.97 }} aria-disabled={!priorites}
             onClick={() => { if (priorites) { setEtape("apercu"); setOuverte(null); setErreur(null); setRefus(false); } else setRefus(true); }}
             className="w-full py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer border-none"
-            style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", opacity: priorites ? 1 : 0.55 }}>
+            style={{ background: "#8B5CF6", boxShadow: "none", opacity: priorites ? 1 : 0.55 }}>
             Voir mon programme
           </motion.button>
         ) : (
@@ -409,7 +409,7 @@ export default function MonProgrammeSheet({ userId, programme, calendrier, gen, 
             <motion.button whileTap={{ scale: 0.97 }} aria-disabled={!!blocage || envoi}
               onClick={() => { if (!envoi) void activer(); }}
               className="w-full py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer border-none"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", opacity: blocage || envoi ? 0.55 : 1 }}>
+              style={{ background: "#8B5CF6", boxShadow: "none", opacity: blocage || envoi ? 0.55 : 1 }}>
               {envoi ? "Activation…" : "Activer ce programme"}
             </motion.button>
             <button disabled={envoi} onClick={() => { setEtape("choix"); setErreur(null); }}

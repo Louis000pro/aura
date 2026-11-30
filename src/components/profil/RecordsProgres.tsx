@@ -22,7 +22,7 @@ import {
   type RecordMouvement,
 } from "@/lib/records";
 
-const DEGRADE = "linear-gradient(135deg, #8B5CF6, #C13BC1)";
+const DEGRADE = "linear-gradient(#8B5CF6, #8B5CF6)";
 const CHIFFRE_DEGRADE: React.CSSProperties = {
   background: DEGRADE, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent",
 };
@@ -111,7 +111,7 @@ export function FicheRecord({ record: r, onFermer, onRetire }: {
                       </b>
                       <span className="w-full" style={{
                         height: hauteur(m.valeur), borderRadius: "8px 8px 3px 3px",
-                        background: derniere ? "linear-gradient(180deg, #8B5CF6, #C13BC1)" : `rgba(139,92,246,${0.1 + (i / marches.length) * 0.18})`,
+                        background: derniere ? "#8B5CF6" : `rgba(139,92,246,${0.1 + (i / marches.length) * 0.18})`,
                       }} />
                     </div>
                   );
@@ -130,7 +130,7 @@ export function FicheRecord({ record: r, onFermer, onRetire }: {
           <div className="mt-6 flex flex-col gap-1">
             <button type="button" onClick={partager}
               className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl text-[16px] font-semibold text-white cursor-pointer"
-              style={{ background: DEGRADE, boxShadow: "var(--ombre-action)" }}>
+              style={{ background: DEGRADE, boxShadow: "none" }}>
               <Share2 size={17} /> {envoi ? "Un instant…" : "Partager mon record"}
             </button>
             {exo && (

@@ -225,7 +225,7 @@ export default function InfosPage() {
         <button
           onClick={() => { setCharge(true); void recharger(); }}
           className="rounded-2xl px-5 py-3 text-[16px] font-semibold text-white"
-          style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+          style={{ background: "#8B5CF6" }}
         >
           Réessayer
         </button>
@@ -282,7 +282,7 @@ export default function InfosPage() {
               aria-label="Changer la photo"
               className="absolute -bottom-0.5 -right-0.5 flex h-8 w-8 items-center justify-center rounded-full text-white"
               style={{
-                background: "linear-gradient(135deg, #8B5CF6, #C13BC1)",
+                background: "#8B5CF6",
                 border: "2.5px solid rgb(var(--bg-rgb))",
               }}
             >
@@ -312,7 +312,7 @@ export default function InfosPage() {
             />
             <button onClick={enregistrerNom} aria-label="Enregistrer"
               className="flex h-9 w-9 items-center justify-center rounded-full text-white"
-              style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}>
+              style={{ background: "#8B5CF6" }}>
               {occupe === "nom" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
             </button>
             <button onClick={() => { setEdite(false); setNom(conv.nom ?? ""); }} aria-label="Annuler">
@@ -350,7 +350,7 @@ export default function InfosPage() {
         <div className="overflow-hidden border" style={{ borderRadius: "var(--r-bloc)", borderColor: "rgba(var(--text-3-rgb), .18)", background: "rgb(var(--surface-rgb))" }}>
           {conv.defi ? (
             <button onClick={() => router.push("/defi")} className="flex w-full items-center gap-3 p-3 text-left">
-              <div className="relative h-[52px] w-[37px] shrink-0 overflow-hidden rounded-[7px] shadow-md">
+              <div className="relative h-[52px] w-[37px] shrink-0 overflow-hidden rounded-[7px] ">
                 <Image src={imageEtat(conv.defi.serie, etat)} alt="" fill sizes="37px" className="object-cover" />
               </div>
               <span className="min-w-0 flex-1">
@@ -517,7 +517,7 @@ function AvatarNu({ personne, taille = 34 }: { personne?: Personne; taille?: num
   return (
     <div
       className="flex shrink-0 items-center justify-center rounded-full font-bold text-white"
-      style={{ ...s, fontSize: taille * 0.38, background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+      style={{ ...s, fontSize: taille * 0.38, background: "#8B5CF6" }}
     >
       {(personne?.pseudo ?? "?").charAt(0).toUpperCase()}
     </div>
@@ -624,7 +624,7 @@ function AjouterDesGens({ moi, dejaLa, convId, onFermer, onAjoute }: {
 
         <button onClick={valider} disabled={!choisis.length || occupe}
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-[16px] font-semibold text-white disabled:opacity-40"
-          style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}>
+          style={{ background: "#8B5CF6" }}>
           {occupe ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
           Ajouter{choisis.length ? ` (${choisis.length})` : ""}
         </button>

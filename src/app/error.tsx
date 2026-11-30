@@ -79,7 +79,7 @@ export default function Error({
             borderRadius: 9999,
             background:
               "linear-gradient(135deg, rgba(240,235,255,0.9) 0%, rgba(252,236,250,0.9) 100%)",
-            boxShadow: "0 8px 32px rgba(139,92,246,0.18)",
+            boxShadow: "none",
             fontSize: 34,
           }}
         >
@@ -113,12 +113,12 @@ export default function Error({
             padding: "12px 32px",
             borderRadius: 16,
             border: "none",
-            background: "linear-gradient(135deg, #8B5CF6, #C13BC1)",
+            background: "#8B5CF6",
             color: "#fff",
             fontSize: 13,
             fontWeight: 600,
             cursor: "pointer",
-            boxShadow: "0 6px 20px rgba(139,92,246,0.3)",
+            boxShadow: "none",
           }}
         >
           Réessayer

@@ -36,7 +36,7 @@ function texteProgres(c: Classique, p: { valeur: string; unite: string }): strin
   if (c.sorte === "tenue") return `${v} de plus`;
   return `${v} ${p.unite} de plus`;
 }
-const DEGRADE = "linear-gradient(100deg,#8B5CF6,#C13BC1)";
+const DEGRADE = "linear-gradient(#8B5CF6, #8B5CF6)";
 const MOT: React.CSSProperties = { fontWeight: 900, fontVariationSettings: "var(--w-voix)" };
 
 export default function FicheClassique({ classique: c, heroImage, guide, historique, onLancer, onProgrammer, onRegle, onMouvement, onFermer }: {
@@ -67,7 +67,7 @@ export default function FicheClassique({ classique: c, heroImage, guide, histori
           {heroImage
             // eslint-disable-next-line @next/next/no-img-element
             ? <img src={cheminDuGuide(heroImage, guide)} alt="" className="w-full h-full object-cover" style={{ objectPosition: "50% 30%" }} />
-            : <div className="w-full h-full" style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }} />}
+            : <div className="w-full h-full" style={{ background: "#8B5CF6" }} />}
           <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, rgba(29,21,48,0.15) 0%, rgba(29,21,48,0.55) 45%, ${NUIT} 100%)` }} />
         </div>
         <button type="button" onClick={onFermer} aria-label="Fermer"
@@ -125,7 +125,7 @@ export default function FicheClassique({ classique: c, heroImage, guide, histori
 
             <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={onLancer}
               className="w-full mt-5 flex items-center justify-center text-white font-bold text-[20px] cursor-pointer"
-              style={{ height: 58, borderRadius: 22, background: DEGRADE, boxShadow: "0 10px 30px -6px rgba(193,59,193,0.55)" }}>
+              style={{ height: 58, borderRadius: 22, background: DEGRADE, boxShadow: "none" }}>
               {meilleur ? "Battre mon meilleur" : "C’est parti"}
             </motion.button>
             {onProgrammer && (

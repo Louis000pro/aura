@@ -59,7 +59,7 @@ const VERRE: React.CSSProperties = {
 };
 const GROUPE: React.CSSProperties = {
   borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))",
-  border: "1px solid rgba(var(--accent-rgb),0.1)", boxShadow: "var(--ombre-pose)",
+  border: "1px solid rgba(var(--accent-rgb),0.1)", boxShadow: "none",
 };
 
 export type SeanceClassique = {
@@ -182,7 +182,7 @@ export default function LesClassiques<S extends SeanceClassique>({
       {une && (
         <motion.button type="button" whileTap={{ scale: 0.98 }} onClick={() => ouvrir(une.s)} aria-label={`Ouvrir : ${une.c.titre}`}
           className="relative block w-full mt-6 overflow-hidden text-left p-0 border-none cursor-pointer"
-          style={{ height: 230, borderRadius: "var(--r-affiche)", background: "#1A1424", boxShadow: "var(--ombre-flottant)" }}>
+          style={{ height: 230, borderRadius: "var(--r-affiche)", background: "#1A1424", boxShadow: "none" }}>
           <Photo img={photos.get(une.s.id) ?? "cat-defis"} pos="50% 32%" style={{ position: "absolute", inset: 0 }} />
           <span aria-hidden className="absolute inset-0" style={{ background: VOILE_BAS }} />
           <span className="absolute left-[18px] right-[18px] bottom-4 flex items-end justify-between gap-3">

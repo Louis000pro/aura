@@ -50,7 +50,7 @@ function Groupe({ titre, children }: { titre: string; children: ReactNode[] }) {
           borderRadius: "var(--r-bloc)",
           background: "rgba(var(--surface-rgb),0.75)",
           border: "1px solid rgba(var(--text-3-rgb),0.16)",
-          boxShadow: "var(--ombre-pose)",
+          boxShadow: "none",
         }}
       >
         {lignes.map((ligne, i) => (
@@ -140,7 +140,7 @@ function Selecteur<T extends string>({
           onClick={() => onChange(opt.key)}
           className="px-2.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer transition-colors"
           style={opt.key === value
-            ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "0 1px 4px rgba(139,92,246,0.32)" }
+            ? { background: "#8B5CF6", color: "#fff", boxShadow: "none" }
             : { color: "var(--text-2)" }
           }
         >
@@ -156,13 +156,13 @@ function Interrupteur({ on }: { on: boolean }) {
   return (
     <div
       className="relative flex-shrink-0 rounded-full transition-colors duration-300"
-      style={{ width: 44, height: 26, background: on ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--text-3-rgb),0.35)" }}
+      style={{ width: 44, height: 26, background: on ? "#8B5CF6" : "rgba(var(--text-3-rgb),0.35)" }}
     >
       <motion.div
         animate={{ x: on ? 20 : 2 }}
         transition={{ type: "spring", stiffness: 500, damping: 32 }}
         className="absolute top-[3px] rounded-full"
-        style={{ width: 20, height: 20, background: "#fff", boxShadow: "0 1px 4px rgba(0,0,0,0.18)" }}
+        style={{ width: 20, height: 20, background: "#fff", boxShadow: "none" }}
       />
     </div>
   );
@@ -250,7 +250,7 @@ function GuideModal({ onClose, onChoisi }: { onClose: () => void; onChoisi: (g: 
         initial={{ opacity: 0, y: 60, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
         transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
         className="w-full max-w-sm rounded-3xl p-6"
-        style={{ background: "rgba(var(--surface-rgb),0.95)", backdropFilter: "blur(12px)", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "var(--ombre-flottant), inset 0 1px 0 rgba(var(--surface-rgb),0.9)" }}
+        style={{ background: "rgb(var(--surface-rgb))", backdropFilter: "blur(12px)", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-2">
@@ -361,7 +361,7 @@ function ChangePasswordModal({ onClose }: { onClose: () => void }) {
         initial={{ opacity: 0, y: 60, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
         transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
         className="w-full max-w-sm rounded-3xl p-6"
-        style={{ background: "rgba(var(--surface-rgb),0.95)", backdropFilter: "blur(12px)", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "var(--ombre-flottant), inset 0 1px 0 rgba(var(--surface-rgb),0.9)" }}
+        style={{ background: "rgb(var(--surface-rgb))", backdropFilter: "blur(12px)", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-5">
@@ -415,7 +415,7 @@ function ChangePasswordModal({ onClose }: { onClose: () => void }) {
               onClick={handleSubmit}
               disabled={loading}
               className="w-full py-3 rounded-2xl text-[16px] font-semibold cursor-pointer mt-1"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action), inset 0 1px 0 rgba(var(--surface-rgb),0.9)" }}
+              style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}
             >
               {loading ? "Mise à jour…" : "Mettre à jour"}
             </motion.button>
@@ -477,7 +477,7 @@ function DeleteAccountModal({ onClose }: { onClose: () => void }) {
         initial={{ opacity: 0, y: 60, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
         transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
         className="w-full max-w-sm rounded-3xl p-6"
-        style={{ background: "rgba(var(--surface-rgb),0.95)", backdropFilter: "blur(12px)", border: "1px solid rgba(252,165,165,0.3)", boxShadow: "var(--ombre-flottant), inset 0 1px 0 rgba(var(--surface-rgb),0.9)" }}
+        style={{ background: "rgb(var(--surface-rgb))", backdropFilter: "blur(12px)", border: "1px solid rgba(252,165,165,0.3)", boxShadow: "none" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
@@ -524,7 +524,7 @@ function DeleteAccountModal({ onClose }: { onClose: () => void }) {
           style={{
             background: confirm === "SUPPRIMER" ? "linear-gradient(135deg, #FCA5A5, #EF4444)" : "rgba(var(--tint-violet-rgb),0.5)",
             color: confirm === "SUPPRIMER" ? "#FFFFFF" : "var(--text-3)",
-            boxShadow: confirm === "SUPPRIMER" ? "0 4px 16px rgba(239,68,68,0.3), inset 0 1px 0 rgba(var(--surface-rgb),0.3)" : "none",
+            boxShadow: confirm === "SUPPRIMER" ? "none" : "none",
             transition: "all 0.3s ease",
           }}
         >
@@ -710,12 +710,12 @@ export default function ParametresPage() {
             borderRadius: "var(--r-bloc)",
             background: "rgba(var(--surface-rgb),0.75)",
             border: "1px solid rgba(var(--text-3-rgb),0.16)",
-            boxShadow: "var(--ombre-pose)",
+            boxShadow: "none",
           }}
         >
           <div
             className="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center overflow-hidden text-[20px] font-semibold"
-            style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff" }}
+            style={{ background: "#8B5CF6", color: "#fff" }}
           >
             {user?.avatar
               // eslint-disable-next-line @next/next/no-img-element
@@ -930,7 +930,7 @@ export default function ParametresPage() {
             initial={{ opacity: 0, y: 40, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", bounce: 0.4, duration: 0.5 }}
             className="fixed bottom-32 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl flex items-center gap-2"
-            style={{ background: "rgba(var(--surface-rgb),0.9)", backdropFilter: "blur(10px)", border: "1px solid rgba(var(--tint-violet-rgb),0.9)", boxShadow: "var(--ombre-flottant), inset 0 1px 0 rgba(var(--surface-rgb),0.9)", color: "var(--text-1)", whiteSpace: "nowrap" }}
+            style={{ background: "rgba(var(--surface-rgb),0.9)", backdropFilter: "blur(10px)", border: "1px solid rgba(var(--tint-violet-rgb),0.9)", boxShadow: "none", color: "var(--text-1)", whiteSpace: "nowrap" }}
           >
             <Check size={14} strokeWidth={2.5} style={{ color: "var(--gold)" }} />
             <span className="text-[13px] font-medium">{toast}</span>

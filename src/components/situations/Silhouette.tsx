@@ -34,7 +34,7 @@ export default function Silhouette({ choisies, onBascule }: { choisies: Readonly
   const muscle = (nom: string, forme: Forme, cle: string) => (
     <g key={cle} role="button" tabIndex={0} aria-label={nom} aria-pressed={choisies.has(nom)}
       onClick={() => onBascule(nom)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onBascule(nom); } }}
-      style={{ cursor: "pointer", filter: choisies.has(nom) ? "drop-shadow(0 0 3px rgba(139,92,246,.7))" : undefined }}
+      style={{ cursor: "pointer", filter: choisies.has(nom) ? "none" : undefined }}
       fill={choisies.has(nom) ? "#8B5CF6" : "#D2C6F7"}>
       {forme}
     </g>
@@ -44,7 +44,7 @@ export default function Silhouette({ choisies, onBascule }: { choisies: Readonly
     return (
       <g key={cle} role="button" tabIndex={0} aria-label={nom} aria-pressed={actif}
         onClick={() => onBascule(nom)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onBascule(nom); } }}
-        style={{ cursor: "pointer", filter: actif ? "drop-shadow(0 0 3px rgba(139,92,246,.7))" : undefined }}>
+        style={{ cursor: "pointer", filter: actif ? "none" : undefined }}>
         <circle cx={x} cy={y} r={r} fill="transparent" />
         <circle cx={x} cy={y} r={3.6} fill={actif ? "#8B5CF6" : "#fff"} stroke={actif ? "#fff" : "#9B83EA"} strokeWidth={1.8} />
       </g>

@@ -20,13 +20,13 @@ import { typoParcours } from "@/lib/parcours";
 import type { EtatGuide, GuideRef } from "@/lib/guides";
 
 export const E = { t1: "#1F1B2E", t2: "#4A4560", t3: "#6B6580", t4: "#9A93AE", lav: "#6D4BD6", teal: "#0B8A68" };
-export const DEGRADE = "linear-gradient(135deg,#8B5CF6,#C13BC1)";
+export const DEGRADE = "linear-gradient(#8B5CF6, #8B5CF6)";
 export const FOND = "radial-gradient(150% 75% at 0% 0%, rgba(167,139,250,.30) 0%, rgba(167,139,250,.05) 65%, transparent 90%), linear-gradient(180deg, #F3EEFF 0%, #FAF8FF 45%, #FFF6FB 100%)";
 export const TITRE: CSSProperties = { fontWeight: 900, fontVariationSettings: "'wdth' 116" };
 export const SOUS: CSSProperties = { fontWeight: 700, fontVariationSettings: "'wdth' 116" };
 export const GROUPE: CSSProperties = {
   borderRadius: 18, background: "#FFFFFF", border: "1px solid rgba(31,27,46,0.08)",
-  boxShadow: "0 1px 2px rgba(45,55,72,0.05), 0 6px 18px rgba(45,55,72,0.05)", overflow: "hidden",
+  boxShadow: "none", overflow: "hidden",
 };
 export const FILET = "1px solid rgba(31,27,46,0.08)";
 /** La valeur mesurée porte le visage du chiffre. */
@@ -84,7 +84,7 @@ export function Feuille({ ouverte, onFermer, etiquette, children, z = 109 }: {
           maxHeight: "92dvh", background: "#FFFFFF", color: E.t1, padding: "10px 22px 0",
           paddingBottom: "max(26px, env(safe-area-inset-bottom))",
           borderTopLeftRadius: "var(--r-feuille)", borderTopRightRadius: "var(--r-feuille)",
-          boxShadow: "0 -12px 60px rgba(20,12,36,0.35)", scrollbarWidth: "none",
+          boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)", scrollbarWidth: "none",
         }}
         initial={{ y: 60 }} animate={{ y: 0 }} transition={{ type: "spring", stiffness: 380, damping: 36 }}
         onClick={(e) => e.stopPropagation()}>
@@ -120,7 +120,7 @@ export function Bouton({ children, onClick, desactive = false, enCours = false }
       className="w-full flex items-center justify-center text-white cursor-pointer border-none"
       style={{
         height: 56, borderRadius: 22, background: DEGRADE, fontSize: 18, fontWeight: 800,
-        boxShadow: "0 10px 30px -6px rgba(193,59,193,0.45)", opacity: desactive ? 0.45 : 1,
+        boxShadow: "none", opacity: desactive ? 0.45 : 1,
       }}>
       {enCours ? "Un instant…" : children}
     </motion.button>

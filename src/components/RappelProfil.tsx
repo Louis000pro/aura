@@ -91,11 +91,11 @@ export default function RappelProfil() {
         className="fixed bottom-32 right-3 md:bottom-6 md:right-4 z-50 max-w-[228px]"
       >
         <div
-          className="relative rounded-2xl px-4 py-3 shadow-xl"
+          className="relative rounded-2xl px-4 py-3 "
           style={{
-            background: "rgba(var(--surface-rgb),0.97)",
+            background: "rgb(var(--surface-rgb))",
             border: "1.5px solid rgba(var(--violet-mid-rgb),0.7)",
-            boxShadow: "0 8px 32px rgba(var(--accent-rgb),0.22), 0 2px 8px rgba(0,0,0,0.08)",
+            boxShadow: "none",
           }}
         >
           <button
@@ -137,8 +137,8 @@ export default function RappelProfil() {
               width: 0, height: 0,
               borderLeft: "7px solid transparent",
               borderRight: "7px solid transparent",
-              borderTop: "8px solid rgba(var(--surface-rgb),0.97)",
-              filter: "drop-shadow(0 2px 2px rgba(var(--accent-rgb),0.15))",
+              borderTop: "8px solid rgb(var(--surface-rgb))",
+              filter: "none",
             }}
           />
         </div>

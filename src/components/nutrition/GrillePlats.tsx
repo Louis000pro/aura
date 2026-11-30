@@ -66,9 +66,9 @@ export default function GrillePlats({ plats, estFavori, onAjouter, onRetirer, on
               className="flex min-w-0 flex-col gap-1.5 text-left cursor-pointer" style={{ opacity: enCours === cle ? 0.6 : 1 }}>
               <span className="relative block">
                 <ImageRepas nom={r.name} className="block w-full" icone={24}
-                  style={{ height: hauteur, borderRadius: "var(--r-bloc)", boxShadow: "var(--ombre-pose)" }} />
+                  style={{ height: hauteur, borderRadius: "var(--r-bloc)", boxShadow: "none" }} />
                 <span aria-hidden className="absolute bottom-[7px] right-[7px] flex h-[30px] w-[30px] items-center justify-center rounded-full text-white"
-                  style={{ background: fait ? "#0B8A68" : "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "0 0 0 2px #fff" }}>
+                  style={{ background: fait ? "#0B8A68" : "linear-gradient(#8B5CF6, #8B5CF6)", boxShadow: "0 0 0 2px #fff" }}>
                   {fait ? <Check size={16} strokeWidth={3} /> : <Plus size={16} strokeWidth={3} />}
                 </span>
               </span>
@@ -79,7 +79,7 @@ export default function GrillePlats({ plats, estFavori, onAjouter, onRetirer, on
                 aria-label={favori ? `Retirer ${r.name} de mes favoris` : `Mettre ${r.name} dans mes favoris`}
                 className="absolute left-0 top-0 flex h-11 w-11 items-center justify-center cursor-pointer">
                 <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full"
-                  style={{ background: "rgba(255,255,255,0.92)", boxShadow: "var(--ombre-pose)" }}>
+                  style={{ background: "rgba(255,255,255,0.92)", boxShadow: "none" }}>
                   <Heart size={15} strokeWidth={2.2} aria-hidden
                     style={{ color: favori ? "#8B5CF6" : "#6A6480", fill: favori ? "#8B5CF6" : "transparent" }} />
                 </span>

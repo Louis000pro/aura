@@ -30,7 +30,7 @@ export default function OngletsEntrainement({ vue, onVue }: { vue: VueEntraineme
             {v.nom}
             {actif && (
               <span aria-hidden className="absolute left-0 right-0 rounded-[3px]"
-                style={{ bottom: -1, height: 3, background: "linear-gradient(90deg,#8B5CF6,#C13BC1)" }} />
+                style={{ bottom: -1, height: 3, background: "#8B5CF6" }} />
             )}
           </button>
         );

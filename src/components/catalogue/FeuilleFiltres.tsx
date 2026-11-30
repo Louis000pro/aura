@@ -49,7 +49,7 @@ export default function FeuilleFiltres({ groupe, filtres, seances, onAppliquer, 
         onFermer={onFermer}
         role="dialog" aria-modal="true" aria-label={tout ? "Filtres" : def!.titre}
         className="w-full max-w-lg rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] overflow-hidden flex flex-col"
-        style={{ maxHeight: tout ? "92dvh" : "80dvh", background: "rgb(var(--surface-rgb))", boxShadow: "0 -12px 40px rgba(20,16,32,0.22)" }}
+        style={{ maxHeight: tout ? "92dvh" : "80dvh", background: "rgb(var(--surface-rgb))", boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)" }}
         onClick={(e) => e.stopPropagation()}
       >
         <PoigneeFeuille onFermer={onFermer} className="md:hidden" />
@@ -105,9 +105,9 @@ export default function FeuilleFiltres({ groupe, filtres, seances, onAppliquer, 
                 <button type="button" role="switch" aria-checked={brouillon.sansSaut} aria-label="Sans saut"
                   onClick={() => setBrouillon({ ...brouillon, sansSaut: !brouillon.sansSaut })}
                   className="relative flex-shrink-0 w-[52px] h-8 rounded-full cursor-pointer border-none p-0 transition-colors"
-                  style={{ background: brouillon.sansSaut ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--accent-rgb),0.18)" }}>
+                  style={{ background: brouillon.sansSaut ? "#8B5CF6" : "rgba(var(--accent-rgb),0.18)" }}>
                   <span className="absolute top-[3px] w-[26px] h-[26px] rounded-full bg-white transition-all"
-                    style={{ left: brouillon.sansSaut ? 23 : 3, boxShadow: "0 1px 3px rgba(31,27,46,0.25)" }} />
+                    style={{ left: brouillon.sansSaut ? 23 : 3, boxShadow: "none" }} />
                 </button>
               </div>
             </>
@@ -125,7 +125,7 @@ export default function FeuilleFiltres({ groupe, filtres, seances, onAppliquer, 
                     <span aria-hidden className="w-[22px] h-[22px] flex items-center justify-center flex-shrink-0"
                       style={{
                         borderRadius: def!.unique ? 999 : 7,
-                        background: actif ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "transparent",
+                        background: actif ? "#8B5CF6" : "transparent",
                         border: actif ? "none" : "1.5px solid rgba(var(--accent-rgb),0.32)",
                       }}>
                       {actif && <Check size={14} strokeWidth={3.2} color="#FFFFFF" />}
@@ -141,7 +141,7 @@ export default function FeuilleFiltres({ groupe, filtres, seances, onAppliquer, 
         <div className="px-5 pt-3 flex-shrink-0" style={{ paddingBottom: "calc(1.25rem + env(safe-area-inset-bottom))", borderTop: "1px solid rgba(var(--accent-rgb),0.08)" }}>
           <motion.button whileTap={{ scale: 0.98 }} type="button" onClick={() => onAppliquer(brouillon)}
             className="w-full h-[52px] rounded-full text-[16px] font-bold text-white cursor-pointer border-none"
-            style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+            style={{ background: "#8B5CF6", boxShadow: "none" }}>
             {n > 0 ? <>Voir <span className="vy-nombre" style={{ fontWeight: 700 }}>{n}</span> {pluriel(n).replace(/^\d+ /, "")}</> : "Voir les plus proches"}
           </motion.button>
         </div>

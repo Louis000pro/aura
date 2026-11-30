@@ -72,7 +72,7 @@ export default function RecapHier({
              pour qu'il suive exactement l'arrondi, sans surface en plus. */
           border: "2px solid transparent",
           background: "linear-gradient(rgb(var(--surface-rgb)), rgb(var(--surface-rgb))) padding-box, linear-gradient(135deg, #8B5CF6 0%, #C13BC1 55%, #F5B120 100%) border-box",
-          boxShadow: "var(--ombre-flottant)",
+          boxShadow: "none",
           maxHeight: "94dvh",
           overflowY: "auto",
           // Le popup défile s'il le faut (petit écran), mais sans barre visible.
@@ -164,7 +164,7 @@ export default function RecapHier({
             type="button"
             onClick={onFermer}
             className="mt-5 w-full py-4 rounded-2xl text-white text-[16px] font-bold"
-            style={{ background: "linear-gradient(100deg, #8B5CF6, #C13BC1)", boxShadow: "var(--ombre-action)" }}
+            style={{ background: "#8B5CF6", boxShadow: "none" }}
           >
             C’est parti
           </button>

@@ -20,7 +20,7 @@ import { chercherExercices, trouverExercice, aplatir, type LibExercise } from "@
 import { cleExercice } from "@/lib/exerciceCle";
 import { ajouterRecordManuel, valeurRecord, uniteRecord, type MesureRecord, type RecordMouvement } from "@/lib/records";
 
-const DEGRADE = "linear-gradient(135deg, #8B5CF6, #C13BC1)";
+const DEGRADE = "linear-gradient(#8B5CF6, #8B5CF6)";
 const MESURES: { id: MesureRecord; libelle: string }[] = [
   { id: "reps", libelle: "Répétitions" },
   { id: "charge", libelle: "Charge" },
@@ -197,7 +197,7 @@ function FormulaireValeur({ userId, nom, existant, onAjoute }: {
                 borderRadius: 8,
                 background: actif ? "rgb(var(--surface-rgb))" : "transparent",
                 color: actif ? "var(--text-0)" : "var(--text-2)",
-                boxShadow: actif ? "var(--ombre-pose)" : undefined,
+                boxShadow: actif ? "none" : undefined,
               }}>
               {m.libelle}
             </button>
@@ -239,7 +239,7 @@ function FormulaireValeur({ userId, nom, existant, onAjoute }: {
 
       <button type="button" onClick={enregistrer} disabled={!valide || envoi}
         className="mt-6 min-h-[52px] rounded-2xl text-[16px] font-semibold text-white cursor-pointer disabled:cursor-not-allowed"
-        style={{ background: DEGRADE, boxShadow: valide ? "var(--ombre-action)" : undefined, opacity: valide ? 1 : 0.45 }}>
+        style={{ background: DEGRADE, boxShadow: valide ? "none" : undefined, opacity: valide ? 1 : 0.45 }}>
         {envoi ? "Un instant…" : "Enregistrer le record"}
       </button>
       <p className="mt-3 text-center text-[13px]" style={{ color: "var(--text-2)" }}>

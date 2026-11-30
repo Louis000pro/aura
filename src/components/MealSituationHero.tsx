@@ -116,7 +116,7 @@ function Porte({ label, sub, img, onClick, ratio = "3 / 5" }: {
     <motion.button whileTap={{ scale: 0.97 }} onClick={onClick}
       className="flex min-w-0 flex-col gap-1.5 text-left cursor-pointer">
       <span className="relative block w-full overflow-hidden"
-        style={{ aspectRatio: ratio, borderRadius: "var(--r-bloc)", background: "rgba(var(--accent-rgb),0.10)", boxShadow: "var(--ombre-pose)" }}>
+        style={{ aspectRatio: ratio, borderRadius: "var(--r-bloc)", background: "rgba(var(--accent-rgb),0.10)", boxShadow: "none" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt="" aria-hidden loading="lazy" decoding="async"
           onError={(e) => { e.currentTarget.style.display = "none"; }}
@@ -535,7 +535,7 @@ export default function MealSituationHero({
                       className="flex flex-shrink-0 flex-col gap-1.5 text-left cursor-pointer" style={{ width: 96 }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={r.image} alt="" loading="lazy" decoding="async" className="block object-cover"
-                        style={{ width: 96, height: 128, borderRadius: "var(--r-bloc)", boxShadow: "var(--ombre-pose)", background: "rgba(var(--accent-rgb),0.10)" }} />
+                        style={{ width: 96, height: 128, borderRadius: "var(--r-bloc)", boxShadow: "none", background: "rgba(var(--accent-rgb),0.10)" }} />
                       <span className="line-clamp-2 text-[13px] font-bold leading-snug" style={{ color: "var(--text-0)" }}>{r.nom}</span>
                     </button>
                   ))}
@@ -584,7 +584,7 @@ export default function MealSituationHero({
                 return (
                   <button key={t.key} onClick={() => setFinishMode(t.key)}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-[13px] font-semibold cursor-pointer"
-                    style={{ background: on ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "transparent", color: on ? "#fff" : "var(--text-3)" }}>
+                    style={{ background: on ? "#8B5CF6" : "transparent", color: on ? "#fff" : "var(--text-3)" }}>
                     <t.Icon size={15} strokeWidth={2} /> {t.label}
                   </button>
                 );
@@ -635,9 +635,9 @@ export default function MealSituationHero({
               <motion.button whileTap={{ scale: 0.98 }} onClick={generateFinish} disabled={!ingredients.length}
                 className="w-full py-3 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2 mt-1"
                 style={{
-                  background: ingredients.length ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--tint-violet-rgb),0.5)",
+                  background: ingredients.length ? "#8B5CF6" : "rgba(var(--tint-violet-rgb),0.5)",
                   color: ingredients.length ? "#fff" : "var(--text-3)",
-                  boxShadow: ingredients.length ? "var(--ombre-action)" : "none",
+                  boxShadow: ingredients.length ? "none" : "none",
                 }}>
                 <Carrot size={16} strokeWidth={2} /> Trouve-moi un plat
               </motion.button>
@@ -695,7 +695,7 @@ export default function MealSituationHero({
               </div>
               <motion.button whileTap={{ scale: 0.98 }} onClick={() => { if (restResult) { onLogIdea(restResult); reset(); } }}
                 className="w-full py-3 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2"
-                style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
                 <Check size={17} strokeWidth={2.5} /> Ajouter à ma journée
               </motion.button>
             </>) : (<>
@@ -742,9 +742,9 @@ export default function MealSituationHero({
               <motion.button whileTap={{ scale: 0.98 }} onClick={estimateRest} disabled={!canEstimateRest || restBusy}
                 className="w-full py-3 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2 mt-1"
                 style={{
-                  background: canEstimateRest ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--tint-violet-rgb),0.5)",
+                  background: canEstimateRest ? "#8B5CF6" : "rgba(var(--tint-violet-rgb),0.5)",
                   color: canEstimateRest ? "#fff" : "var(--text-3)",
-                  boxShadow: canEstimateRest ? "var(--ombre-action)" : "none",
+                  boxShadow: canEstimateRest ? "none" : "none",
                 }}>
                 {restBusy
                   ? <><Loader2 size={16} strokeWidth={2} className="animate-spin" /> Estimation…</>
@@ -800,7 +800,7 @@ export default function MealSituationHero({
                                 <Check size={10} strokeWidth={3} style={{ color: "#fff" }} />
                               </span>
                             )}
-                            <span className="absolute inset-x-0 bottom-0 px-1 pb-1 text-[11px] font-semibold leading-tight text-center block" style={{ color: "#fff", textShadow: "0 1px 3px rgba(0,0,0,0.7)" }}>
+                            <span className="absolute inset-x-0 bottom-0 px-1 pb-1 text-[11px] font-semibold leading-tight text-center block" style={{ color: "#fff", textShadow: "none" }}>
                               {CATEGORY_LABEL[c]}
                             </span>
                           </motion.button>
@@ -821,7 +821,7 @@ export default function MealSituationHero({
                   </div>
                   <motion.button whileTap={{ scale: 0.98 }} onClick={() => setFormStep(2)}
                     className="w-full py-3 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2 mt-1"
-                    style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                    style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
                     Suivant <ArrowRight size={16} strokeWidth={2} />
                   </motion.button>
                 </>)}
@@ -868,7 +868,7 @@ export default function MealSituationHero({
                     </motion.button>
                     <motion.button whileTap={{ scale: 0.98 }} onClick={() => setFormStep(3)}
                       className="flex-1 py-3 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2"
-                      style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                      style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
                       Suivant <ArrowRight size={16} strokeWidth={2} />
                     </motion.button>
                   </div>
@@ -919,9 +919,9 @@ export default function MealSituationHero({
                     <motion.button whileTap={{ scale: 0.98 }} onClick={runEstimate} disabled={!canEstimate || estimating}
                       className="flex-1 py-3 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2"
                       style={{
-                        background: canEstimate ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--tint-violet-rgb),0.5)",
+                        background: canEstimate ? "#8B5CF6" : "rgba(var(--tint-violet-rgb),0.5)",
                         color: canEstimate ? "#fff" : "var(--text-3)",
-                        boxShadow: canEstimate ? "var(--ombre-action)" : "none",
+                        boxShadow: canEstimate ? "none" : "none",
                       }}>
                       {estimating
                         ? <><Loader2 size={16} strokeWidth={2} className="animate-spin" /> Estimation…</>
@@ -963,7 +963,7 @@ export default function MealSituationHero({
               {(() => {
                 const top = advice[0]; const p = top.profile;
                 return (
-                  <div className="overflow-hidden" style={{ borderRadius: "var(--r-bloc)", border: "1px solid rgba(var(--violet-mid-rgb),0.35)", boxShadow: "var(--ombre-pose)" }}>
+                  <div className="overflow-hidden" style={{ borderRadius: "var(--r-bloc)", border: "1px solid rgba(var(--violet-mid-rgb),0.35)", boxShadow: "none" }}>
                     <div className="relative" style={{ height: 92 }}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={ambianceImg(top.category)} alt="" aria-hidden loading="lazy" decoding="async"
@@ -971,7 +971,7 @@ export default function MealSituationHero({
                       <div className="absolute inset-0" style={{ background: "var(--voile-carte)" }} />
                       <span className="absolute top-2 left-2.5 text-[11px] font-semibold px-2 py-0.5 rounded-full"
                         style={{ background: "var(--accent)", color: "#fff" }}>Le mieux placé</span>
-                      <span className="absolute left-3 bottom-2 text-[11px] font-semibold" style={{ color: "#fff", textShadow: "0 1px 3px rgba(0,0,0,0.7)" }}>
+                      <span className="absolute left-3 bottom-2 text-[11px] font-semibold" style={{ color: "#fff", textShadow: "none" }}>
                         {CATEGORY_LABEL[top.category]}
                       </span>
                     </div>
@@ -989,7 +989,7 @@ export default function MealSituationHero({
                       </p>
                       <motion.button whileTap={{ scale: 0.98 }} onClick={() => startFromGenre(top.category)}
                         className="w-full py-3 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2"
-                        style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                        style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
                         Je pars là-dessus <ArrowRight size={16} strokeWidth={2} />
                       </motion.button>
                     </div>
@@ -1058,7 +1058,7 @@ export default function MealSituationHero({
                 <p className="text-[13px] mt-1.5 font-light" style={{ color: "var(--text-3)" }}>Rien pour ce filtre.</p>
                 <button onClick={closeRecipe}
                   className="mt-4 px-5 py-2.5 rounded-2xl text-[16px] font-semibold cursor-pointer"
-                  style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff" }}>
+                  style={{ background: "#8B5CF6", color: "#fff" }}>
                   Fermer
                 </button>
               </motion.div>

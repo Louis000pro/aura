@@ -71,7 +71,7 @@ export default function ExerciseLibrarySheet({
     onClose();
   };
 
-  const filtreActif = { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", border: "1px solid transparent" };
+  const filtreActif = { background: "#8B5CF6", color: "#fff", border: "1px solid transparent" };
   const filtreRepos = { background: "rgba(var(--surface-rgb),0.7)", color: "var(--text-3)", border: "1px solid rgba(var(--tint-violet-rgb),0.9)" };
 
   return (
@@ -86,9 +86,9 @@ export default function ExerciseLibrarySheet({
         transition={{ type: "spring", stiffness: 360, damping: 34 }}
         className="w-full md:max-w-3xl rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] overflow-hidden flex flex-col"
         style={{
-          background: "rgba(var(--surface-rgb),0.98)",
+          background: "rgb(var(--surface-rgb))",
           border: "1px solid rgba(var(--tint-violet-rgb),0.9)",
-          boxShadow: "0 24px 70px rgba(var(--accent-rgb),0.22)",
+          boxShadow: "none",
           height: "min(94dvh, 900px)",
           maxHeight: "94vh",
         }}
@@ -236,7 +236,7 @@ export default function ExerciseLibrarySheet({
                       >
                         <span className="w-5 h-5 rounded-full flex items-center justify-center"
                           style={actif
-                            ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }
+                            ? { background: "#8B5CF6" }
                             : { border: "1px solid rgba(var(--violet-mid-rgb),0.55)", background: "rgba(var(--surface-rgb),0.75)" }
                           }>
                           {actif
@@ -278,7 +278,7 @@ export default function ExerciseLibrarySheet({
             disabled={choix.length === 0}
             className="w-full py-3.5 rounded-2xl text-[16px] font-semibold cursor-pointer"
             style={choix.length > 0
-              ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "0 8px 24px rgba(139,92,246,0.28)" }
+              ? { background: "#8B5CF6", color: "#fff", boxShadow: "none" }
               : { background: "rgba(var(--tint-violet-rgb),0.5)", color: "var(--text-3)" }
             }
           >

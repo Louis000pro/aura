@@ -47,7 +47,7 @@ export default function SeanceAccrochee({ titre, minutes, mouvements, onLancer }
           borderRadius: "var(--r-bloc)",
           background: "rgb(var(--surface-rgb))",
           border: "1px solid rgba(var(--accent-rgb),0.16)",
-          boxShadow: "var(--ombre-pose)",
+          boxShadow: "none",
         }}>
 
         {/* Les mouvements, tout de suite. Lus par un lecteur d'écran sous
@@ -79,8 +79,8 @@ export default function SeanceAccrochee({ titre, minutes, mouvements, onLancer }
           className="mt-2.5 w-full flex items-center justify-center gap-2.5 text-[16px] font-bold cursor-pointer"
           style={{
             height: 48, borderRadius: "var(--r-controle)",
-            background: "linear-gradient(135deg, #8B5CF6, #C13BC1)",
-            color: "#fff", boxShadow: "var(--ombre-action)",
+            background: "#8B5CF6",
+            color: "#fff", boxShadow: "none",
           }}>
           <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6 3.5v17l14-8.5z" fill="currentColor" />

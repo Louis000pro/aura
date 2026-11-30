@@ -182,8 +182,8 @@ function ForkCard({ kind, count, onClick }: {
       whileTap={{ scale: 0.97 }}
       onClick={onClick}
       className="overflow-hidden relative cursor-pointer text-left border-none p-0 h-[132px] md:h-[168px]"
-      style={{ borderRadius: "var(--r-bloc)", boxShadow: "var(--ombre-pose)",
-        background: isIA ? undefined : "linear-gradient(150deg,#8B5CF6,#C13BC1)" }}
+      style={{ borderRadius: "var(--r-bloc)", boxShadow: "none",
+        background: isIA ? undefined : "linear-gradient(#8B5CF6, #8B5CF6)" }}
     >
       {isIA ? (
         <Photo img={WIDGET.improvise.img} pos={WIDGET.improvise.pos}
@@ -217,7 +217,7 @@ function BandeClassiques({ onOuvrir }: { onOuvrir: () => void }) {
       </div>
       <motion.button whileTap={{ scale: 0.98 }} onClick={onOuvrir} aria-label="Ouvrir les classiques"
         className="relative w-full mt-3 overflow-hidden block p-0 border-none cursor-pointer text-left"
-        style={{ height: 156, borderRadius: "var(--r-affiche)", boxShadow: "var(--ombre-pose)" }}>
+        style={{ height: 156, borderRadius: "var(--r-affiche)", boxShadow: "none" }}>
         <Photo img="cat-defis" style={{ position: "absolute", inset: 0 }} />
         <span className="absolute inset-0 flex flex-col justify-end p-4" style={{ background: "linear-gradient(180deg, rgba(12,10,20,0.1), rgba(12,10,20,0.82))" }}>
           <span className="text-[13px] font-semibold" style={{ color: "rgba(255,255,255,0.8)" }}>La même séance, d’un mois sur l’autre</span>
@@ -330,7 +330,7 @@ function WeekStrip({ week, dates, today, onOrganise, prevues }: {
                   <div className="absolute inset-0" style={{ background: "var(--voile-carte)" }} />
                   {isDone && (
                     <span className="absolute top-1 right-1 rounded-full flex items-center justify-center"
-                      style={{ width: 14, height: 14, background: "#8B5CF6", boxShadow: "0 2px 6px rgba(0,0,0,0.4)" }}>
+                      style={{ width: 14, height: 14, background: "#8B5CF6", boxShadow: "none" }}>
                       <Check size={9} strokeWidth={3.4} style={{ color: "#fff" }} />
                     </span>
                   )}
@@ -354,7 +354,7 @@ function WeekStrip({ week, dates, today, onOrganise, prevues }: {
               <span className="absolute inset-x-0 bottom-[3px] text-center text-[11px] font-extrabold tracking-wide"
                 style={{
                   color: isSeance || prevue ? "rgba(255,255,255,0.92)" : "var(--text-2)",
-                  textShadow: isSeance || prevue ? "0 1px 4px rgba(0,0,0,0.7)" : "none",
+                  textShadow: isSeance || prevue ? "none" : "none",
                 }}>
                 {letter}
               </span>
@@ -471,7 +471,7 @@ function SessionTile({ session, onStart, onManage, onPremium, canAccessPremium, 
       style={isPremium ? {
         padding: PREMIUM_CADRE_PX,
         background: PREMIUM_CADRE,
-        boxShadow: "0 12px 28px -14px rgba(198,140,20,0.55)",
+        boxShadow: "none",
       } : undefined}
     >
       {/* Le bandeau dit le MOT, ce qu'aucune couleur ne fait seule : l'étincelle
@@ -510,7 +510,7 @@ function SessionTile({ session, onStart, onManage, onPremium, canAccessPremium, 
         className={`w-full overflow-hidden relative cursor-pointer border-none p-0 block ${isPremium ? "" : "rounded-[18px]"}`}
         style={{
           aspectRatio: "3 / 4",
-          boxShadow: "var(--ombre-pose)",
+          boxShadow: "none",
           // Le bas de la carte Premium épouse l'anneau ; le haut est droit,
           // c'est le bandeau qui porte les deux coins hauts.
           ...(isPremium ? { borderBottomLeftRadius: PREMIUM_RAYON, borderBottomRightRadius: PREMIUM_RAYON } : null),
@@ -566,7 +566,7 @@ function SessionTile({ session, onStart, onManage, onPremium, canAccessPremium, 
           <p className="text-[13px] font-semibold text-white leading-[1.12] tracking-tight"
             style={{
               display: "-webkit-box", WebkitLineClamp: advice ? 3 : 2, WebkitBoxOrient: "vertical", overflow: "hidden",
-              textShadow: "0 2px 10px rgba(0,0,0,0.5)",
+              textShadow: "none",
             }}>
             {session.title}
           </p>
@@ -574,7 +574,7 @@ function SessionTile({ session, onStart, onManage, onPremium, canAccessPremium, 
             style={{
               color: "#C9B8FF",
               display: "-webkit-box", WebkitLineClamp: 1, WebkitBoxOrient: "vertical", overflow: "hidden",
-              textShadow: "0 1px 6px rgba(0,0,0,0.45)",
+              textShadow: "none",
             }}>
             {advice?.theme ?? muscles}
           </p>
@@ -589,7 +589,7 @@ function SessionTile({ session, onStart, onManage, onPremium, canAccessPremium, 
           )}
           {!session.perso && !isPremium && !session.bientotPlus && (
             <span className="mt-1.5 text-[11px] font-bold"
-              style={{ color: "rgba(255,255,255,0.68)", textShadow: "0 1px 6px rgba(0,0,0,0.55)" }}>
+              style={{ color: "rgba(255,255,255,0.68)", textShadow: "none" }}>
               Incluse
             </span>
           )}
@@ -653,7 +653,7 @@ function PremiumPreviewSheet({ session, premiumCount, onClose, onUpgrade }: {
         style={{
           background: "rgb(var(--surface-rgb))",
           border: "1px solid rgba(var(--accent-rgb),0.2)",
-          boxShadow: "0 -18px 54px rgba(0,0,0,0.46)",
+          boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)",
           maxHeight: "92dvh",
           overflowY: "auto",
           paddingBottom: "env(safe-area-inset-bottom)",
@@ -673,7 +673,7 @@ function PremiumPreviewSheet({ session, premiumCount, onClose, onUpgrade }: {
           <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-16"
             style={{ background: "var(--voile-affiche)" }}>
             <p className="text-[20px] font-semibold leading-[1.05] text-white"
-              style={{ textShadow: "0 2px 12px rgba(0,0,0,0.58)" }}>
+              style={{ textShadow: "none" }}>
               {session.title}
             </p>
             <p className="text-[11px] font-semibold mt-1.5 text-white/75">{promise}</p>
@@ -758,8 +758,8 @@ function PremiumPreviewSheet({ session, premiumCount, onClose, onUpgrade }: {
             onClick={onUpgrade}
             className="w-full h-12 mt-4 rounded-2xl text-[16px] font-black text-white"
             style={{
-              background: "linear-gradient(135deg,#8B5CF6,#C13BC1)",
-              boxShadow: "var(--ombre-action)",
+              background: "#8B5CF6",
+              boxShadow: "none",
             }}
           >
             Débloquer {advice ? "tous les cours" : "toutes les séances"}
@@ -847,7 +847,7 @@ function ManageSheet({ session, onClose, onEdit, onDelete, onVisibilityChange, o
         style={{
           background: "rgb(var(--surface-rgb))",
           border: "1px solid rgba(var(--accent-rgb),0.14)",
-          boxShadow: "0 -14px 44px rgba(0,0,0,0.4)",
+          boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)",
           paddingBottom: "env(safe-area-inset-bottom)",
         }}
         onClick={(e) => e.stopPropagation()}
@@ -1043,7 +1043,7 @@ function MonEspaceBloc({ count, max, onComposer, onVoir }: {
           <div className="flex items-center gap-2 mt-3.5">
             <motion.button whileTap={{ scale: 0.96 }} onClick={onComposer}
               className="h-9 px-3.5 rounded-full flex items-center gap-1.5 cursor-pointer border-none text-white flex-shrink-0"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "0 6px 16px rgba(139,92,246,0.32)" }}>
+              style={{ background: "#8B5CF6", boxShadow: "none" }}>
               <Plus size={14} strokeWidth={2.6} />
               <span className="text-[13px] font-bold">Composer</span>
             </motion.button>
@@ -1105,7 +1105,7 @@ function PleinSheet({ max, onVoir, onPremium, onClose }: {
 
           {VENTE_OUVERTE && <motion.button whileTap={{ scale: 0.97 }} onClick={onPremium}
             className="w-full h-12 mt-5 rounded-2xl text-[16px] font-black text-white cursor-pointer border-none"
-            style={{ background: "linear-gradient(120deg,var(--accent),var(--gold))", boxShadow: "0 8px 22px rgba(139,92,246,0.3)" }}>
+            style={{ background: "linear-gradient(120deg,var(--accent),var(--gold))", boxShadow: "none" }}>
             Passer à Vaiiya+
           </motion.button>}
           <motion.button whileTap={{ scale: 0.97 }} onClick={onVoir}
@@ -1189,7 +1189,7 @@ function PremiumSessionRow({ count, children, title = "Continue avec Vaiiya+", u
       style={{
         background: "rgba(var(--surface-rgb),0.9)",
         border: "1px solid rgba(245,177,32,0.32)",
-        boxShadow: "0 14px 30px -22px rgba(198,140,20,0.62)",
+        boxShadow: "none",
       }}>
       <div className="px-4 pt-4 pb-3.5 flex items-center gap-3"
         style={{ borderBottom: "1px solid rgba(245,177,32,0.18)" }}>
@@ -1200,8 +1200,8 @@ function PremiumSessionRow({ count, children, title = "Continue avec Vaiiya+", u
           style={{
             width: 38, height: 38,
             clipPath: "polygon(50% 0, 88% 17%, 100% 55%, 75% 90%, 34% 100%, 4% 72%, 8% 27%)",
-            background: "linear-gradient(145deg,#8B5CF6,#C13BC1)",
-            filter: "drop-shadow(0 7px 10px rgba(139,92,246,0.22))",
+            background: "#8B5CF6",
+            filter: "none",
           }}>
           <span className="absolute inset-0 m-auto rounded-full" style={{ width: 3, height: 15, background: "#fff" }} />
           <span className="absolute inset-0 m-auto rounded-full" style={{ width: 15, height: 3, background: "#fff" }} />
@@ -1393,7 +1393,7 @@ function CatTile({ cat, count, freeCount, premiumCount, large, onOpen }: {
     <motion.button
       whileTap={{ scale: 0.97 }} onClick={onOpen}
       className="relative w-full overflow-hidden cursor-pointer border-none p-0 block"
-      style={{ aspectRatio: large ? "16 / 7" : "3 / 4", borderRadius: "var(--r-bloc)", boxShadow: "var(--ombre-pose)" }}
+      style={{ aspectRatio: large ? "16 / 7" : "3 / 4", borderRadius: "var(--r-bloc)", boxShadow: "none" }}
       aria-label={`${cat.name}, ${sub}`}
     >
       <Photo img={cat.img} pos={cat.pos} style={{ position: "absolute", inset: 0 }} />
@@ -1401,7 +1401,7 @@ function CatTile({ cat, count, freeCount, premiumCount, large, onOpen }: {
         <div className="absolute inset-0 flex flex-col justify-end px-4 pb-4 pt-10 text-left"
           style={{ background: "linear-gradient(90deg, rgba(var(--voile-photo-rgb),0.9) 8%, rgba(var(--voile-photo-rgb),0.62) 52%, rgba(var(--voile-photo-rgb),0.18))" }}>
           <p className="text-[20px] font-semibold text-white leading-[1.06] tracking-tight"
-            style={{ textShadow: "0 2px 10px rgba(0,0,0,0.5)" }}>
+            style={{ textShadow: "none" }}>
             {cat.name}
           </p>
           <p className="text-[13px] font-light mt-1 max-w-[30ch] leading-snug" style={{ color: "rgba(255,255,255,0.78)" }}>
@@ -1413,7 +1413,7 @@ function CatTile({ cat, count, freeCount, premiumCount, large, onOpen }: {
         <div className="absolute inset-x-0 bottom-0 px-2.5 pb-3.5 pt-14 flex flex-col items-center text-center"
           style={{ background: "var(--voile-affiche)" }}>
           <p className="text-[16px] font-semibold text-white leading-[1.08] tracking-tight"
-            style={{ textWrap: "balance", textShadow: "0 2px 10px rgba(0,0,0,0.5)" }}>
+            style={{ textWrap: "balance", textShadow: "none" }}>
             {cat.name}
           </p>
           <p className="text-[11px] font-bold mt-1" style={{ color: "rgba(255,255,255,0.68)" }}>{sub}</p>
@@ -1615,7 +1615,7 @@ function ChooseSheet({ sessions, loading, canAccessPremium, maxSeances, catIniti
                   onClick={() => setAdviceTheme(theme)}
                   className="vy-label h-8 px-3 rounded-full flex-shrink-0 whitespace-nowrap"
                   style={active
-                    ? { color: "white", background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }
+                    ? { color: "white", background: "#8B5CF6", boxShadow: "none" }
                     : { color: "var(--text-2)", background: "rgba(var(--tint-violet-rgb),0.55)", border: "1px solid rgba(var(--accent-rgb),0.1)" }}
                   aria-pressed={active}
                 >
@@ -1734,7 +1734,7 @@ function ChooseSheet({ sessions, loading, canAccessPremium, maxSeances, catIniti
             </p>
             <motion.button whileTap={{ scale: 0.95 }} onClick={onCreate}
               className="mt-5 px-5 h-10 rounded-full text-[13px] font-bold text-white cursor-pointer border-none"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+              style={{ background: "#8B5CF6", boxShadow: "none" }}>
               Créer la mienne
             </motion.button>
           </div>
@@ -1963,7 +1963,7 @@ function ImproviseSheet({ defaultPlace, defaultHalteres, difficulty, onClose, on
             <motion.button key={t} whileTap={{ scale: 0.94 }} onClick={() => setTime(t)}
               className="flex-1 py-2.5 cursor-pointer text-center"
               style={{ borderRadius: "var(--r-controle)", ...(time === t
-                ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", border: "1px solid transparent" }
+                ? { background: "#8B5CF6", boxShadow: "none", border: "1px solid transparent" }
                 : { background: "rgba(var(--tint-violet-rgb),0.45)", border: "1px solid rgba(var(--accent-rgb),0.14)" }) }}>
               <span className="text-[13px] font-extrabold block leading-none" style={{ color: time === t ? "#fff" : "var(--text-3)" }}>
                 {t === 60 ? "60+" : t}
@@ -2022,7 +2022,7 @@ function ImproviseSheet({ defaultPlace, defaultHalteres, difficulty, onClose, on
           onClick={generate}
           disabled={loading}
           className="w-full mt-4 py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer text-[16px] font-extrabold text-white"
-          style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", opacity: loading ? 0.85 : 1 }}
+          style={{ background: "#8B5CF6", boxShadow: "none", opacity: loading ? 0.85 : 1 }}
         >
           {loading ? (
             <>
@@ -2264,7 +2264,7 @@ function SemaineSheet({ week, today, fetchWeekAt, onClose, onStartDay, onAsk, on
         style={{ borderTop: "1px solid rgba(var(--tint-violet-rgb),0.8)", paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}>
         <motion.button whileTap={{ scale: 0.97 }} onClick={() => onAsk("Refais toute ma semaine d’entraînement")}
           className="flex-1 py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer flex items-center justify-center gap-1.5"
-          style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+          style={{ background: "#8B5CF6", boxShadow: "none" }}>
           ✦ Refais ma semaine
         </motion.button>
         <motion.button whileTap={{ scale: 0.96 }} onClick={onAddSession}
@@ -2392,7 +2392,7 @@ function CarteJournee({ intention, date, idx, isToday, dropHover, open, onToggle
         onDragStart={() => { if (d) onDragStart(d); }}
         onDrag={(e, info) => { if (d) onDragMove(d, clientYOf(e, info.point.y)); }}
         onDragEnd={() => { if (d) onDragEnd(d); }}
-        whileDrag={{ scale: 1.04, rotate: -1.5, zIndex: 40, boxShadow: "0 14px 34px rgba(0,0,0,0.55)" }}
+        whileDrag={{ scale: 1.04, rotate: -1.5, zIndex: 40, boxShadow: "none" }}
         className="flex items-center gap-2 rounded-2xl px-2.5 py-2 min-w-0 relative"
         style={{
           background: dropHover ? "rgba(139,92,246,0.13)"
@@ -2481,7 +2481,7 @@ function ActChip({ children, onClick, primary }: { children: React.ReactNode; on
     <motion.button whileTap={{ scale: 0.94 }} onClick={onClick}
       className="flex items-center gap-1 text-[11px] font-bold px-3 py-1.5 rounded-full cursor-pointer border-none"
       style={primary
-        ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }
+        ? { background: "#8B5CF6", color: "#fff", boxShadow: "none" }
         : { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)", color: "var(--text-2)" }}>
       {children}
     </motion.button>
@@ -3554,7 +3554,7 @@ export default function ProgressionPage() {
             initial={{ opacity: 0, y: 30, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", bounce: 0.4, duration: 0.5 }}
             className="fixed bottom-32 md:bottom-6 left-1/2 -translate-x-1/2 z-[200] px-5 py-3 rounded-2xl flex items-center gap-2"
-            style={{ background: "rgba(var(--surface-rgb),0.9)", backdropFilter: "blur(10px)", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "var(--ombre-flottant)", whiteSpace: "nowrap" }}>
+            style={{ background: "rgba(var(--surface-rgb),0.9)", backdropFilter: "blur(10px)", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none", whiteSpace: "nowrap" }}>
             <Check size={14} strokeWidth={2.5} style={{ color: "var(--gold)" }} />
             <span className="text-[13px] font-medium" style={{ color: "var(--text-1)" }}>{toast}</span>
           </motion.div>

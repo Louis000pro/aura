@@ -103,7 +103,7 @@ export default function TesClassiques({ userId }: { userId: string }) {
           <motion.button key={c.id} type="button" whileTap={{ scale: 0.97 }} onClick={() => ouvrir(c)}
             aria-label={`${c.titre}, ton meilleur ${scoreCourt(meilleur)}`}
             className="relative overflow-hidden flex flex-col justify-between p-3.5 text-left cursor-pointer border-none"
-            style={{ aspectRatio: "4 / 5", borderRadius: "var(--r-affiche)", background: "#130E1E", boxShadow: "var(--ombre-pose)" }}>
+            style={{ aspectRatio: "4 / 5", borderRadius: "var(--r-affiche)", background: "#130E1E", boxShadow: "none" }}>
             <span className="absolute inset-0" style={{ background: LUMIERES[i % LUMIERES.length] }} aria-hidden="true" />
             <span className="relative block min-w-0">
               <span className="block text-[16px] font-bold leading-tight text-white">{c.titre}</span>

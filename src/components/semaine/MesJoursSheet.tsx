@@ -110,7 +110,7 @@ export default function MesJoursSheet({ userId, calendrier, aujourdhui, onClose,
               <button key={i} onClick={() => basculer(i + 1)} aria-pressed={on} aria-label={ABR_JOURS[i]}
                 className="flex-1 h-11 rounded-[var(--r-controle)] cursor-pointer text-[16px] font-bold"
                 style={on
-                  ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", border: "none" }
+                  ? { background: "#8B5CF6", color: "#fff", border: "none" }
                   : { background: "transparent", color: "var(--text-2)", border: "1px solid rgba(var(--text-3-rgb),0.3)" }}>
                 {l}
               </button>
@@ -165,7 +165,7 @@ export default function MesJoursSheet({ userId, calendrier, aujourdhui, onClose,
         <motion.button whileTap={{ scale: 0.97 }} disabled={envoi || (premiereFois && mobilier === null)}
           onClick={() => void enregistrer(aRetirer > 0)}
           className="w-full py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer border-none"
-          style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", opacity: envoi ? 0.6 : 1 }}>
+          style={{ background: "#8B5CF6", boxShadow: "none", opacity: envoi ? 0.6 : 1 }}>
           {joursEnregistres && aRetirer > 0 ? "Réessayer le retrait" : aRetirer > 0 ? "Les retirer et garder mes jours" : "Garder ces jours"}
         </motion.button>
         {aRetirer > 0 && !joursEnregistres && (

@@ -77,7 +77,7 @@ export default function OrderRecapSheet({
             <p className="text-[11px] font-semibold tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.8)" }}>{originLabel}</p>
             <div className="flex items-center gap-1.5 mt-0.5">
               <Flame size={14} strokeWidth={2} style={{ color: "#fff" }} />
-              <p className="text-[16px] font-medium leading-tight" style={{ color: "#fff", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}>
+              <p className="text-[16px] font-medium leading-tight" style={{ color: "#fff", textShadow: "none" }}>
                 {enseigne || "Ma commande"} · {NIVEAU_LABEL[estimate.niveau]}
               </p>
             </div>
@@ -137,7 +137,7 @@ export default function OrderRecapSheet({
           <button
             onClick={() => { onLog({ name: estimate.foodName, calories: kcal, proteins: prot, carbs, fats }); onClose(); }}
             className="w-full py-3 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2"
-            style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+            style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
             <Check size={17} strokeWidth={2.5} /> Ajouter à ma journée
           </button>
         </div>

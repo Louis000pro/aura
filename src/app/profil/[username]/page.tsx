@@ -327,7 +327,7 @@ export default function PublicProfilePage() {
           onClick={() => router.back()}
           className="px-5 py-2.5 rounded-2xl text-[16px] font-medium cursor-pointer"
           style={{
-            background: "linear-gradient(135deg,#8B5CF6,#C13BC1)",
+            background: "#8B5CF6",
             color: "#fff",
           }}
         >
@@ -385,7 +385,7 @@ export default function PublicProfilePage() {
                 onClick={() => void ecrire()}
                 disabled={ouvreFil}
                 className="px-4 h-9 rounded-full text-[13px] font-bold cursor-pointer text-white"
-                style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }}
+                style={{ background: "#8B5CF6" }}
               >
                 Écrire
               </button>
@@ -401,7 +401,7 @@ export default function PublicProfilePage() {
           onClick={() => router.back()}
           aria-label="Retour"
           className="w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
-          style={{ background: "rgba(var(--surface-rgb),0.62)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "var(--ombre-pose)" }}
+          style={{ background: "rgba(var(--surface-rgb),0.62)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "none" }}
         >
           <ArrowLeft size={19} strokeWidth={2} style={{ color: "var(--text-0)" }} />
         </button>
@@ -410,7 +410,7 @@ export default function PublicProfilePage() {
           onClick={() => void partagerProfil()}
           aria-label="Partager son profil"
           className="w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
-          style={{ background: "rgba(var(--surface-rgb),0.62)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "var(--ombre-pose)" }}
+          style={{ background: "rgba(var(--surface-rgb),0.62)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "none" }}
         >
           <Share2 size={18} strokeWidth={2} style={{ color: "var(--text-0)" }} />
         </button>
@@ -440,7 +440,7 @@ export default function PublicProfilePage() {
                 <span
                   className="flex-shrink-0 flex items-center justify-center rounded-full"
                   title="Compte certifié"
-                  style={{ width: 20, height: 20, background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }}
+                  style={{ width: 20, height: 20, background: "#8B5CF6" }}
                 >
                   <Check size={11} strokeWidth={3} color="#fff" />
                 </span>
@@ -522,7 +522,7 @@ export default function PublicProfilePage() {
                   onClick={() => void ecrire()}
                   disabled={ouvreFil}
                   className="flex-1 h-11 rounded-full flex items-center justify-center gap-1.5 cursor-pointer text-white"
-                  style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", fontSize: 13, fontWeight: 700 }}
+                  style={{ background: "#8B5CF6", boxShadow: "none", fontSize: 13, fontWeight: 700 }}
                 >
                   {ouvreFil ? <Loader2 size={15} className="animate-spin" /> : <MessageCircle size={15} strokeWidth={2.2} />}
                   Écrire
@@ -545,7 +545,7 @@ export default function PublicProfilePage() {
                 onClick={handleFriendButton}
                 disabled={followLoading}
                 className="flex-1 h-11 rounded-full flex items-center justify-center gap-1.5 cursor-pointer text-white"
-                style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", fontSize: 13, fontWeight: 700 }}
+                style={{ background: "#8B5CF6", boxShadow: "none", fontSize: 13, fontWeight: 700 }}
               >
                 {followLoading
                   ? <Loader2 size={15} className="animate-spin" />
@@ -630,7 +630,7 @@ export default function PublicProfilePage() {
         {aura && (
           <div
             className="mt-4 overflow-hidden"
-            style={{ borderRadius: "var(--r-affiche)", background: "rgba(var(--surface-rgb),0.66)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "var(--ombre-pose)" }}
+            style={{ borderRadius: "var(--r-affiche)", background: "rgba(var(--surface-rgb),0.66)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "none" }}
           >
             <div className="vy-filet flex items-center gap-4 p-4 pl-3.5">
               <div className="flex-shrink-0"><GemmeRang rang={aura.rang} size={58} flotte={false} /></div>
@@ -639,7 +639,7 @@ export default function PublicProfilePage() {
                 <div className="h-2 rounded-full overflow-hidden" style={{ background: "rgba(139,92,246,0.14)" }}>
                   <div className="h-full rounded-full" style={{
                     width: `${Math.max(4, (progression?.part ?? 0) * 100)}%`,
-                    background: "linear-gradient(90deg,#8B5CF6,#C13BC1)",
+                    background: "#8B5CF6",
                   }} />
                 </div>
                 {rangSuivant ? (
@@ -743,7 +743,7 @@ export default function PublicProfilePage() {
               style={{
                 background: "rgb(var(--surface-rgb))",
                 paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))",
-                boxShadow: "var(--ombre-flottant)",
+                boxShadow: "none",
               }}
               onClick={(event) => event.stopPropagation()}
             >
@@ -775,7 +775,7 @@ export default function PublicProfilePage() {
                   autoFocus
                   onClick={() => setShowRemoveConfirm(false)}
                   className="rounded-2xl px-4 py-3 text-[16px] font-semibold text-white"
-                  style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }}
+                  style={{ background: "#8B5CF6" }}
                 >
                   {relation === "envoyee" ? "Garder ma demande" : "Garder comme ami"}
                 </button>
@@ -809,10 +809,10 @@ export default function PublicProfilePage() {
             transition={{ type: "spring", bounce: 0.4, duration: 0.5 }}
             className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl flex items-center gap-2"
             style={{
-              background: "rgba(var(--surface-rgb),0.95)",
+              background: "rgb(var(--surface-rgb))",
               backdropFilter: "blur(10px)",
               border: "1px solid rgba(var(--surface-rgb),0.9)",
-              boxShadow: "var(--ombre-flottant)",
+              boxShadow: "none",
               whiteSpace: "nowrap",
             }}
           >

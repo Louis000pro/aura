@@ -30,7 +30,7 @@ import {
 import type { GuideRef } from "@/lib/guides";
 
 const E = { t1: "#1F1B2E", t2: "#6B6580", doux: "#4A4560", lav: "#6B4BD6", rose: "#9B3BB5" };
-const DEGRADE = "linear-gradient(135deg,#8B5CF6,#C13BC1)";
+const DEGRADE = "linear-gradient(#8B5CF6, #8B5CF6)";
 const TEXTE_DEGRADE: React.CSSProperties = { background: DEGRADE, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" };
 const GEANT: React.CSSProperties = { fontWeight: 900, fontVariationSettings: "'wdth' 112", letterSpacing: "-0.03em", lineHeight: 0.9 };
 const MOT: React.CSSProperties = { fontWeight: 900, fontVariationSettings: "var(--w-voix)" };
@@ -211,7 +211,7 @@ function Carte({ children, delai }: { children: React.ReactNode; delai: number }
   return (
     <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: delai }}
       className="relative w-full mt-5" style={{ borderRadius: 20, padding: 1.5, background: DEGRADE }}>
-      <div className="flex items-center gap-3.5 px-4 py-3.5" style={{ borderRadius: 19, background: "#FFFFFF", boxShadow: "0 8px 24px rgba(139,92,246,0.14)" }}>
+      <div className="flex items-center gap-3.5 px-4 py-3.5" style={{ borderRadius: 19, background: "#FFFFFF", boxShadow: "none" }}>
         {children}
       </div>
     </motion.section>
@@ -241,7 +241,7 @@ function EscalierMeilleurs({ c, marches, ici }: { c: Classique; marches: ScoreDa
               <span className="vy-nombre text-[26px]" style={{ fontWeight: 800, color: dernier ? E.lav : E.t2 }}>{scoreCourt(m)}</span>
               <span className="w-full mt-2" style={{
                 height: hauteurs[i], borderRadius: 14,
-                background: dernier ? "linear-gradient(180deg,#8B5CF6,#C13BC1)" : i === 0 ? "#EFE8FB" : "#E5D9F8",
+                background: dernier ? "#8B5CF6" : i === 0 ? "#EFE8FB" : "#E5D9F8",
               }} />
               <span className="text-[13px] mt-2" style={{ color: dernier && m === ici ? E.t1 : E.t2, fontWeight: dernier && m === ici ? 700 : 400 }}>
                 {m === ici ? "Aujourd’hui" : dateCourte(m.quand)}

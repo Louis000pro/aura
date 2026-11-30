@@ -39,7 +39,7 @@ export default function BandeSemaine({ parcours, aujourdhui, onOuvrir }: {
               <span className="mt-1.5 flex items-center justify-center rounded-full"
                 style={{
                   width: 34, height: 34, boxSizing: "border-box",
-                  background: c?.fait ? "var(--teal-encre)" : prochain && auj ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "transparent",
+                  background: c?.fait ? "var(--teal-encre)" : prochain && auj ? "linear-gradient(#8B5CF6, #8B5CF6)" : "transparent",
                   border: c && !c.fait && !(prochain && auj) ? "2px dashed rgba(139,92,246,0.45)" : "none",
                 }}>
                 {c?.fait && <Check size={16} strokeWidth={3} color="#FFFFFF" aria-hidden />}

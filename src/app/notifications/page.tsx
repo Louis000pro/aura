@@ -92,7 +92,7 @@ function Avatar({ pseudo, avatarUrl, type }: { pseudo: string; avatarUrl: string
         style={{
           background: avatarUrl ? "transparent" : "linear-gradient(135deg,var(--violet-mid) 0%,var(--cream-mid) 100%)",
           color: "var(--text-1)",
-          boxShadow: "0 2px 8px rgba(var(--accent-rgb),0.25)",
+          boxShadow: "none",
         }}
       >
         {avatarUrl
@@ -362,8 +362,8 @@ export default function NotificationsPage() {
                       ? "1px solid rgba(var(--surface-rgb),0.65)"
                       : "1px solid rgba(var(--accent-rgb),0.3)",
                     boxShadow: notif.read
-                      ? "inset 0 1px 0 rgba(var(--surface-rgb),0.8)"
-                      : "inset 0 1px 0 rgba(var(--surface-rgb),0.9), 0 2px 12px rgba(var(--accent-rgb),0.1)",
+                      ? "none"
+                      : "none",
                   }}
                 >
                   <Avatar

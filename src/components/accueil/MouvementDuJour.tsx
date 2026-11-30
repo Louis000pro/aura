@@ -239,7 +239,7 @@ export default function CarteMouvementDuJour({
                 whileTap={{ scale: 0.97 }}
                 onClick={onEssayer}
                 className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl py-3 cursor-pointer"
-                style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", fontSize: 16, fontWeight: 800, boxShadow: "var(--ombre-action)" }}
+                style={{ background: "#8B5CF6", color: "#fff", fontSize: 16, fontWeight: 800, boxShadow: "none" }}
               >
                 <Play size={13} strokeWidth={2.5} fill="#fff" aria-hidden="true" /> L’essayer maintenant
               </motion.button>

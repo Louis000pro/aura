@@ -56,7 +56,7 @@ export default function AdviceReaderSheet({
         style={{
           background: "rgb(var(--surface-rgb))",
           border: "1px solid rgba(var(--accent-rgb),0.18)",
-          boxShadow: "0 -20px 64px rgba(0,0,0,0.48)",
+          boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)",
         }}
         onClick={(event) => event.stopPropagation()}
       >
@@ -119,7 +119,7 @@ export default function AdviceReaderSheet({
               </div>
               <h1 id={`advice-title-${article.id}`}
                 className="text-[26px] md:text-[34px] font-black leading-[0.98] tracking-[-0.035em] max-w-[420px]"
-                style={{ textWrap: "balance", textShadow: "0 3px 18px rgba(0,0,0,0.52)" }}>
+                style={{ textWrap: "balance", textShadow: "none" }}>
                 {article.title}
               </h1>
               <p className="mt-3 text-[13px] leading-relaxed font-medium text-white/78 max-w-[410px]">
@@ -230,8 +230,8 @@ export default function AdviceReaderSheet({
               onClick={onClose}
               className="w-full h-12 rounded-2xl mt-8 text-[13px] font-black text-white"
               style={{
-                background: "linear-gradient(135deg,#8B5CF6,#C13BC1)",
-                boxShadow: "var(--ombre-action)",
+                background: "#8B5CF6",
+                boxShadow: "none",
               }}
             >
               Revenir aux conseils

@@ -174,7 +174,7 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
   const CARD_STYLE = {
     background: "rgb(var(--surface-rgb))",
     border: "1px solid rgba(var(--accent-rgb),0.14)",
-    boxShadow: "var(--ombre-flottant)",
+    boxShadow: "none",
     maxHeight: "90dvh",
     overflowY: "auto" as const,
   };
@@ -270,7 +270,7 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
                     <button type="button" onClick={() => camRef.current?.click()}
                       className="absolute inset-0 flex flex-col items-center justify-center gap-3 cursor-pointer">
                       <div className="w-16 h-16 rounded-full flex items-center justify-center"
-                        style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+                        style={{ background: "#8B5CF6", boxShadow: "none" }}>
                         <Camera size={26} strokeWidth={1.8} style={{ color: "#fff" }} />
                       </div>
                       <div className="text-center px-6">
@@ -292,7 +292,7 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
                     <motion.button whileTap={{ scale: 0.92 }} onClick={capturePhoto}
                       className="rounded-full flex items-center justify-center cursor-pointer flex-shrink-0"
                       style={{ width: 68, height: 68, border: "3px solid rgba(var(--accent-rgb),0.35)" }}>
-                      <span className="rounded-full" style={{ width: 52, height: 52, background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }} />
+                      <span className="rounded-full" style={{ width: 52, height: 52, background: "#8B5CF6", boxShadow: "none" }} />
                     </motion.button>
                     <motion.button whileTap={{ scale: 0.9 }} onClick={flipCam}
                       className="w-11 h-11 rounded-2xl flex items-center justify-center cursor-pointer"
@@ -328,7 +328,7 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
                     <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,rgba(var(--voile-photo-rgb),0.05),rgba(var(--voile-photo-rgb),0.5))" }} />
                     {/* balayage */}
                     <motion.div className="absolute left-0 right-0"
-                      style={{ height: 56, background: "linear-gradient(180deg,transparent,rgba(139,92,246,0.55) 60%,transparent)", boxShadow: "0 2px 12px rgba(193,59,193,0.55)" }}
+                      style={{ height: 56, background: "linear-gradient(180deg,transparent,rgba(139,92,246,0.55) 60%,transparent)", boxShadow: "none" }}
                       animate={{ top: ["4%", "82%", "4%"] }}
                       transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }} />
                     <div className="absolute left-0 right-0 flex items-center justify-center gap-2" style={{ bottom: 16 }}>
@@ -425,7 +425,7 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
                   <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
                     onClick={handleConfirm}
                     className="flex-[2] py-3 rounded-2xl text-[16px] font-bold cursor-pointer flex items-center justify-center gap-2"
-                    style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                    style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
                     <Plus size={16} strokeWidth={2.5} /> Ajouter à ma journée
                   </motion.button>
                 </div>
@@ -489,9 +489,9 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
                   onClick={() => setPhase("result")}
                   className="w-full py-3 rounded-2xl text-[16px] font-bold cursor-pointer mt-1"
                   style={{
-                    background: "linear-gradient(135deg,#8B5CF6,#C13BC1)",
+                    background: "#8B5CF6",
                     color: "#fff",
-                    boxShadow: "var(--ombre-action)",
+                    boxShadow: "none",
                   }}>
                   Valider les modifications
                 </motion.button>

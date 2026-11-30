@@ -85,6 +85,26 @@ violet plein (#8B5CF6), une seule ombre montante sous les feuilles du bas
 la lueur de rang et le liseré doré de Vaiiya+ restent. Recommandation : page
 blanche. **Rien n’est codé, GO attendu.**
 
+**⭐ CODÉ LE 2026-11-30, EN PARTIE (Louis : « pour les ombrages et les couleurs
+unies des boutons, oui » ; « pour les couleurs du fond, ne touche pas, mais
+garde ça en tête » ; « la lueur autour de l’icône est une récompense »).**
+- **Plus d’ombres ni de lueurs** : `--ombre-pose`, `--ombre-flottant`,
+  `--ombre-action`, `--verre-ombre` et `--verre-carte-ombre` valent `none`,
+  et les ombres écrites à la main sont retirées (127 fichiers). Une ombre
+  « 0 0 0 Npx » est un anneau de sélection : elle reste. Une seule ombre
+  montante sous les feuilles du bas : `0 -10px 40px rgba(20, 16, 40, .12)`.
+- **Le bouton d’action en violet plein** : le dégradé violet → magenta à deux
+  arrêts devient `#8B5CF6` partout dans l’app (actifs, interrupteurs, pastilles
+  compris). Les dégradés à trois arrêts (avec l’or) restent.
+- **Les feuilles du bas et les pop-up sont opaques** (Louis, même jour : « je
+  ne veux plus qu’on puisse voir à travers ») : `--verre-fond-epais` est blanc
+  plein, sans flou ; les blocs posés dans une feuille passent en #F4F3F8.
+- **Pas touché** : la lueur de rang (`rang/`, `GemmeRang`), la barre du bas
+  (`.vy-nav-liquid`), les scènes (booster, cartes, passage de rang, Vaiiya+,
+  vitrine, premiers pas, affiches de saison), les pages publiques.
+- ⚠️ **EN ATTENTE DE LOUIS : le fond des pages** (page blanche ou grise, fin
+  du verre et du fond pastel) et les titres en encre. Ne pas les coder sans lui.
+
 ## Le point du matin et les clubs, EN MAQUETTE — 2026-11-29
 
 Louis : le booster sort de l’univers de Vaiiya (« ça marche sur des jeux

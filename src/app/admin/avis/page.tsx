@@ -69,7 +69,7 @@ export default function ModerationAvisPage() {
                 <img src={a.avatar_url} alt="" width={30} height={30} className="rounded-full object-cover w-[30px] h-[30px]" />
               ) : (
                 <span className="w-[30px] h-[30px] rounded-full flex items-center justify-center text-[13px] font-bold text-white"
-                  style={{ background: "linear-gradient(135deg,#8B5CF6 0%,#C13BC1 100%)" }}>{a.pseudo.charAt(0).toUpperCase()}</span>
+                  style={{ background: "#8B5CF6" }}>{a.pseudo.charAt(0).toUpperCase()}</span>
               )}
               <b className="text-[14px] font-semibold flex-1 truncate" style={{ color: "var(--text-1)" }}>{a.pseudo}</b>
               <span className="inline-flex items-center gap-1 text-[13px] font-semibold" style={{ color: "var(--gold)" }}>
@@ -85,7 +85,7 @@ export default function ModerationAvisPage() {
             <div className="flex gap-2">
               <button onClick={() => moderer(a.id, "approuve")} disabled={enCours === a.id}
                 className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[14px] font-semibold text-white cursor-pointer"
-                style={{ background: "linear-gradient(135deg,#8B5CF6 0%,#C13BC1 100%)", opacity: enCours === a.id ? 0.5 : 1 }}>
+                style={{ background: "#8B5CF6", opacity: enCours === a.id ? 0.5 : 1 }}>
                 <Check size={15} strokeWidth={2.6} /> Approuver
               </button>
               <button onClick={() => moderer(a.id, "rejete")} disabled={enCours === a.id}

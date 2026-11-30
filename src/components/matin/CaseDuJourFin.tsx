@@ -65,7 +65,7 @@ export default function CaseDuJourFin({ userId }: { userId: string }) {
             <button key={r.v} type="button" onClick={() => choisir(r.v)}
               className="min-h-[44px] rounded-[var(--r-controle)] text-[13px] font-bold cursor-pointer"
               style={ressenti === r.v
-                ? { background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", color: "#fff", border: "1px solid transparent" }
+                ? { background: "#8B5CF6", color: "#fff", border: "1px solid transparent" }
                 : { background: "#fff", color: ENCRE.t1, border: "1px solid rgba(139,92,246,0.22)" }}>
               {r.l}
             </button>

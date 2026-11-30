@@ -82,7 +82,7 @@ export default function GuidesGalleryPage() {
                   width: 20,
                   height: 3,
                   borderRadius: 3,
-                  background: "linear-gradient(90deg,#8B5CF6,#C13BC1)",
+                  background: "#8B5CF6",
                 }}
               />
               {sec.title}

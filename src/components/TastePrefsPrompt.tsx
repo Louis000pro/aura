@@ -144,7 +144,7 @@ export default function TastePrefsPrompt() {
             className="w-full md:max-w-md rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] px-6 pt-3 md:pt-6 flex flex-col overflow-hidden"
             style={{
               background: "rgb(var(--surface-rgb))",
-              boxShadow: "0 -12px 40px rgba(0,0,0,0.14)",
+              boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)",
               maxHeight: "88dvh",
               paddingBottom: "calc(16px + env(safe-area-inset-bottom))",
             }}
@@ -201,7 +201,7 @@ export default function TastePrefsPrompt() {
                           <button key={it.label} onClick={() => toggleBase(it.label)} type="button"
                             className="flex items-center gap-1 px-2 py-1 rounded-full cursor-pointer select-none"
                             style={{
-                              background: on ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--tint-violet-rgb),0.5)",
+                              background: on ? "#8B5CF6" : "rgba(var(--tint-violet-rgb),0.5)",
                               border: on ? "1px solid transparent" : "1px solid rgba(var(--violet-mid-rgb),0.35)",
                               color: on ? "#fff" : "var(--text-2)", fontSize: 11, fontWeight: 500,
                             }}>
@@ -219,7 +219,7 @@ export default function TastePrefsPrompt() {
                     {customBases.map((b) => (
                       <button key={b} onClick={() => toggleBase(b)} type="button"
                         className="flex items-center gap-1 px-2 py-1 rounded-full cursor-pointer select-none"
-                        style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", border: "1px solid transparent", color: "#fff", fontSize: 11, fontWeight: 500 }}>
+                        style={{ background: "#8B5CF6", border: "1px solid transparent", color: "#fff", fontSize: 11, fontWeight: 500 }}>
                         {b}<X size={11} strokeWidth={2.5} />
                       </button>
                     ))}
@@ -251,7 +251,7 @@ export default function TastePrefsPrompt() {
                 onClick={save}
                 disabled={saving || !canSave}
                 className="w-full rounded-2xl py-3.5 text-[16px] font-semibold text-white disabled:opacity-50"
-                style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}
+                style={{ background: "#8B5CF6", boxShadow: "none" }}
               >
                 {saving ? "..." : "Enregistrer mes goûts"}
               </button>
@@ -285,7 +285,7 @@ function Segmented({ options, value, onSelect }: { options: string[]; value: str
           <button key={o} onClick={() => onSelect(o)} type="button"
             className="flex-1 rounded-xl px-2 py-2 cursor-pointer select-none"
             style={{
-              background: on ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--tint-violet-rgb),0.5)",
+              background: on ? "#8B5CF6" : "rgba(var(--tint-violet-rgb),0.5)",
               border: on ? "1px solid transparent" : "1px solid rgba(var(--violet-mid-rgb),0.35)",
               color: on ? "#fff" : "var(--text-2)", fontSize: 11, fontWeight: 500,
             }}>

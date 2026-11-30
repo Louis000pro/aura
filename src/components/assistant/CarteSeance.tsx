@@ -126,7 +126,7 @@ export default function CarteSeance({
   const encre = ton === "jour" ? "var(--feu-encre)" : "var(--exp-encre)";
   const barre = ton === "jour"
     ? "linear-gradient(90deg, #F5B120, #E8620C)"
-    : "linear-gradient(90deg, var(--accent), #C13BC1)";
+    : "linear-gradient(#8B5CF6, #8B5CF6)";
 
   /* « Squat · Fentes · +3 » : de quoi reconnaître la séance sans la
      dérouler. Deux noms suffisent, le reste se compte. */
@@ -140,9 +140,9 @@ export default function CarteSeance({
       className="w-full overflow-hidden relative flex-shrink-0"
       style={{
         borderRadius: "var(--r-bloc)",
-        background: "rgba(var(--surface-rgb),0.98)",
+        background: "rgb(var(--surface-rgb))",
         border: "1px solid rgba(var(--accent-rgb),0.20)",
-        boxShadow: "var(--ombre-pose)",
+        boxShadow: "none",
       }}>
 
       {/* Le filet coloré dit d'un coup d'oeil de quoi il s'agit : violet =
@@ -172,7 +172,7 @@ export default function CarteSeance({
         {/* 3. L'action, seule de son poids */}
         <motion.button whileTap={{ scale: 0.98 }} onClick={onValider}
           className="w-full py-3 text-[16px] font-bold cursor-pointer flex items-center justify-center gap-2"
-          style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, var(--accent), var(--violet-mid))", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+          style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, var(--accent), var(--violet-mid))", color: "#fff", boxShadow: "none" }}>
           <Check size={15} strokeWidth={2.6} /> {cta}
         </motion.button>
 

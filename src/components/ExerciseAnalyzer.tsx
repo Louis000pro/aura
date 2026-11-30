@@ -429,7 +429,7 @@ export default function ExerciseAnalyzer() {
             onClick={() => changeExercise(e.id)}
             className="flex items-center px-3.5 py-2 rounded-2xl text-[13px] font-semibold flex-shrink-0 cursor-pointer transition-all"
             style={selected === e.id
-              ? { background: "linear-gradient(135deg,#818CF8,#6366F1)", color: "#fff", boxShadow: "0 3px 14px rgba(99,102,241,0.38)" }
+              ? { background: "linear-gradient(135deg,#818CF8,#6366F1)", color: "#fff", boxShadow: "none" }
               : { background: "rgba(var(--tint-violet-rgb),0.6)", color: "var(--text-3)", border: "1px solid rgba(var(--violet-mid-rgb),0.3)" }
             }>
             {e.name}
@@ -523,7 +523,7 @@ export default function ExerciseAnalyzer() {
           { label: "Phase",       value: selected === "plank" ? "—" : phase === "up" ? "HAUT" : "BAS", icon: Zap, color: "var(--gold)" },
         ].map(({ label, value, icon: Icon, color }) => (
           <div key={label} className="rounded-2xl p-3 flex flex-col gap-1.5"
-            style={{ background: "rgba(var(--surface-rgb),0.9)", border: "1px solid rgba(var(--violet-mid-rgb),0.2)", boxShadow: "0 2px 8px rgba(var(--accent-rgb),0.06)" }}>
+            style={{ background: "rgba(var(--surface-rgb),0.9)", border: "1px solid rgba(var(--violet-mid-rgb),0.2)", boxShadow: "none" }}>
             <div className="flex items-center gap-1">
               <Icon size={11} style={{ color }} />
               <p className="text-[11px] font-semibold tracking-widest uppercase leading-none" style={{ color: "var(--text-3)" }}>{label}</p>
@@ -583,7 +583,7 @@ export default function ExerciseAnalyzer() {
             disabled={!mpReady || loading || mpError}
             className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl text-[16px] font-bold cursor-pointer"
             style={(mpReady && !loading && !mpError)
-              ? { background: "linear-gradient(135deg,#818CF8,#6366F1)", color: "#fff", boxShadow: "0 4px 18px rgba(99,102,241,0.4)" }
+              ? { background: "linear-gradient(135deg,#818CF8,#6366F1)", color: "#fff", boxShadow: "none" }
               : { background: "rgba(var(--tint-violet-rgb),0.6)", color: "var(--text-3)", cursor: "not-allowed" }
             }>
             <Play size={14} fill="currentColor" />
@@ -618,7 +618,7 @@ export default function ExerciseAnalyzer() {
               initial={{ scale: 0.9, y: 24, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }} transition={{ type: "spring", damping: 22, stiffness: 300 }}
               className="w-full max-w-sm rounded-[26px] p-6 text-center"
-              style={{ background: "rgb(var(--surface-rgb))", boxShadow: "0 30px 70px -16px rgba(99,102,241,0.45)" }}
+              style={{ background: "rgb(var(--surface-rgb))", boxShadow: "none" }}
             >
               <h3 className="text-[20px] font-black mb-1" style={{ color: "#2D2150" }}>Place ton téléphone 📱</h3>
               <p className="text-[13px] font-light mb-4" style={{ color: "#7C6BAA" }}>
@@ -670,7 +670,7 @@ export default function ExerciseAnalyzer() {
                 <motion.button whileTap={{ scale: 0.96 }}
                   onClick={() => { setShowPlacement(false); void startAnalysis(); }}
                   className="flex-[1.4] py-3 rounded-2xl text-[16px] font-bold text-white cursor-pointer"
-                  style={{ background: "linear-gradient(135deg,#818CF8,#6366F1)", boxShadow: "0 6px 20px rgba(99,102,241,0.4)" }}>
+                  style={{ background: "linear-gradient(135deg,#818CF8,#6366F1)", boxShadow: "none" }}>
                   Démarrer l’analyse
                 </motion.button>
               </div>

@@ -37,7 +37,7 @@ export type Badge = {
   nombre?: number;
 };
 
-const VIOLET = "linear-gradient(135deg, #8B5CF6, #C13BC1)";
+const VIOLET = "linear-gradient(#8B5CF6, #8B5CF6)";
 
 export const BADGE_PREMIER_RELAIS: Badge = {
   slug: "premier-relais",

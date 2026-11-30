@@ -242,7 +242,7 @@ export default function JourneeNutrition({
                           <span className="text-[11px]" style={{ color: "var(--text-3)" }}>rien d’ajouté</span>
                         </span>
                         <span aria-hidden className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full"
-                          style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff" }}>
+                          style={{ background: "#8B5CF6", color: "#fff" }}>
                           <Plus size={16} strokeWidth={2.8} />
                         </span>
                       </button>

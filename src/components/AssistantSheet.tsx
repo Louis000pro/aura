@@ -185,7 +185,7 @@ function PointPresence() {
           animate={{ scale: [1, 2.4], opacity: [0.5, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} />
       )}
-      <span className="absolute inset-0 rounded-full" style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }} />
+      <span className="absolute inset-0 rounded-full" style={{ background: "#8B5CF6" }} />
     </span>
   );
 }
@@ -509,7 +509,7 @@ export default function AssistantSheet() {
               background: "rgb(var(--surface-rgb))",
               borderTopLeftRadius: 28, borderTopRightRadius: 28,
               border: "1px solid rgba(var(--accent-rgb),0.18)",
-              boxShadow: "0 -12px 48px rgba(0,0,0,0.28)",
+              boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)",
             }}
           >
             <PoigneeFeuille onFermer={close} libelle="Fermer la conversation" className="md:hidden" />
@@ -682,7 +682,7 @@ export default function AssistantSheet() {
               {pendingRecipe && (
                 <motion.div initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
                   className="w-full overflow-hidden flex flex-col"
-                  style={{ minHeight: 0, borderRadius: "var(--r-bloc)", background: "rgba(var(--surface-rgb),0.98)", border: "1px solid rgba(var(--accent-rgb),0.22)", boxShadow: "var(--ombre-pose)" }}>
+                  style={{ minHeight: 0, borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--accent-rgb),0.22)", boxShadow: "none" }}>
                   <div className="flex items-center gap-3 px-4 pt-3.5 pb-3 flex-shrink-0" style={{ borderBottom: "1px solid rgba(var(--accent-rgb),0.10)" }}>
                     <div className="w-9 h-9 flex items-center justify-center flex-shrink-0 text-[20px]"
                       style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg,#F5B120,#E8620C)" }}>
@@ -747,7 +747,7 @@ export default function AssistantSheet() {
                     </motion.button>
                     <motion.button whileTap={{ scale: 0.97 }} onClick={confirmRecipe}
                       className="flex-1 py-2.5 text-[13px] font-semibold cursor-pointer flex items-center justify-center gap-1.5"
-                      style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, var(--accent), var(--violet-mid))", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                      style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, var(--accent), var(--violet-mid))", color: "#fff", boxShadow: "none" }}>
                       <Check size={15} strokeWidth={2.4} /> Ajouter au repas
                     </motion.button>
                   </div>
@@ -758,7 +758,7 @@ export default function AssistantSheet() {
               {pendingMeal && (
                 <motion.div initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
                   className="w-full overflow-hidden"
-                  style={{ borderRadius: "var(--r-bloc)", background: "rgba(var(--surface-rgb),0.98)", border: "1px solid rgba(var(--accent-rgb),0.22)", boxShadow: "var(--ombre-pose)" }}>
+                  style={{ borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--accent-rgb),0.22)", boxShadow: "none" }}>
                   <div className="flex items-center gap-3 px-4 pt-3.5 pb-3" style={{ borderBottom: "1px solid rgba(var(--accent-rgb),0.10)" }}>
                     <div className="w-9 h-9 flex items-center justify-center flex-shrink-0"
                       style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg,#F5B120,#E8620C)" }}>
@@ -799,7 +799,7 @@ export default function AssistantSheet() {
                     </motion.button>
                     <motion.button whileTap={{ scale: 0.97 }} onClick={confirmMeal}
                       className="flex-1 py-2.5 text-[13px] font-semibold cursor-pointer flex items-center justify-center gap-1.5"
-                      style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, var(--accent), var(--violet-mid))", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                      style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, var(--accent), var(--violet-mid))", color: "#fff", boxShadow: "none" }}>
                       <Check size={15} strokeWidth={2.4} /> Noter le repas
                     </motion.button>
                   </div>

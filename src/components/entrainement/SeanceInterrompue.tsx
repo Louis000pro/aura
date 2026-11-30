@@ -10,7 +10,7 @@ import { blocDe, repsDeLaSerie } from "@/lib/toursSeance";
 
 const chrono = (s: number) => `${Math.floor(s / 60).toString().padStart(2, "0")}:${(s % 60).toString().padStart(2, "0")}`;
 const encre = { color: "var(--text-2)" };
-const action = { background: "linear-gradient(100deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" };
+const action = { background: "#8B5CF6", boxShadow: "none" };
 
 function RepriseCard({ brouillon, erreur, supplement, onReprendre, onAbandonner }: {
   brouillon: Brouillon; erreur: string | null; onReprendre: () => void; onAbandonner: () => void;
@@ -30,7 +30,7 @@ function RepriseCard({ brouillon, erreur, supplement, onReprendre, onAbandonner 
     </div>
   );
   return (
-    <section aria-label="Séance à reprendre" className="mb-6 p-5 rounded-[var(--r-bloc)]" style={{ background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-pose)" }}>
+    <section aria-label="Séance à reprendre" className="mb-6 p-5 rounded-[var(--r-bloc)]" style={{ background: "rgb(var(--surface-rgb))", boxShadow: "none" }}>
       <p className="vy-label flex items-center gap-1.5 mb-3"><Pause size={13} aria-hidden="true" /> Séance en pause</p>
       <h2 className="vy-titre mb-4">{confirmer ? "Abandonner cette séance ?" : "On reprend ?"}</h2>
       {confirmer ? <p className="vy-corps mb-5">Elle ne sera pas enregistrée comme terminée.</p> : <>
@@ -91,7 +91,7 @@ export function ConflitReprise({ brouillon, erreur, supplement, onReprendre, onF
   return (
     <dialog ref={dialog} aria-labelledby="reprise-conflit-titre" onCancel={(e) => { e.preventDefault(); onFermer(); }}
       className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-md max-h-[90dvh] overflow-y-auto p-6 border-0 rounded-[var(--r-feuille)] backdrop:bg-black/50"
-      style={{ position: "fixed", background: "rgb(var(--surface-rgb))", color: "var(--text-1)", boxShadow: "var(--ombre-flottant)" }}>
+      style={{ position: "fixed", background: "rgb(var(--surface-rgb))", color: "var(--text-1)", boxShadow: "none" }}>
       <button onClick={onFermer} aria-label="Fermer" className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center cursor-pointer" style={encre}><X size={18} /></button>
       <h2 id="reprise-conflit-titre" className="text-[20px] font-bold mb-4 pr-8">{confirmer ? nouvelleSeance ? "Abandonner et commencer ?" : "Abandonner cette séance ?" : "On reprend ?"}</h2>
       {brouillon && <p className="text-[16px] font-semibold mb-3">{brouillon.seance.title}</p>}

@@ -87,7 +87,7 @@ export default function AbsenceSheet({ userId, calendrier, aujourdhui, onClose, 
                 style={{
                   cursor: passe ? "default" : "pointer",
                   opacity: passe ? 0.3 : 1,
-                  background: borne ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : dedans ? "rgba(var(--accent-rgb),0.16)" : "transparent",
+                  background: borne ? "#8B5CF6" : dedans ? "rgba(var(--accent-rgb),0.16)" : "transparent",
                   color: borne ? "#fff" : d === aujourdhui ? "var(--exp-encre)" : "var(--text-1)",
                 }}>
                 {Number(d.slice(8, 10))}
@@ -124,7 +124,7 @@ export default function AbsenceSheet({ userId, calendrier, aujourdhui, onClose, 
       <div className="px-5 pt-3 flex-shrink-0" style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}>
         <motion.button whileTap={{ scale: 0.97 }} disabled={envoi || !plage.debut} onClick={() => void enregistrer()}
           className="w-full py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer border-none"
-          style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", opacity: envoi || !plage.debut ? 0.5 : 1 }}>
+          style={{ background: "#8B5CF6", boxShadow: "none", opacity: envoi || !plage.debut ? 0.5 : 1 }}>
           Enregistrer mon absence
         </motion.button>
       </div>

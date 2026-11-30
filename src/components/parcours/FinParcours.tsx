@@ -114,7 +114,7 @@ export default function FinParcours({ lu, valeur, cycle, onFermer, onProgramme }
             type="button"
             onClick={() => setOuverte(true)}
             className="mt-3 flex w-full items-center gap-3 text-left text-white cursor-pointer border-none"
-            style={{ padding: "10px 14px", borderRadius: 16, background: DEGRADE, boxShadow: "var(--ombre-action)" }}
+            style={{ padding: "10px 14px", borderRadius: 16, background: DEGRADE, boxShadow: "none" }}
           >
             <span className="w-10 shrink-0"><VignetteCarte carte={carte} scellee /></span>
             <span className="min-w-0">

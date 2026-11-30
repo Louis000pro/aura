@@ -73,7 +73,7 @@ export function Cadenas() {
   return (
     <span aria-hidden
       className="absolute bottom-2 right-2 w-7 h-7 rounded-full flex items-center justify-center pointer-events-none"
-      style={{ background: PREMIUM_PUCE, color: "#3A2402", boxShadow: "0 3px 10px rgba(84,52,2,0.42)" }}>
+      style={{ background: PREMIUM_PUCE, color: "#3A2402", boxShadow: "none" }}>
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round">
         <rect x="4" y="10.5" width="16" height="11" rx="2.6" fill="currentColor" stroke="none" />
         <path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9" />

@@ -119,7 +119,7 @@ export default function CouvertureSeance({ data, numero, teinte = 0, mot, compac
       {...(onClick ? { type: "button" as const, onClick } : {})}
       aria-label={`Affiche ${data.title || "de séance"}${data.date ? `, ${data.date}` : ""}`}
       className={`relative block overflow-hidden text-left ${onClick ? "transition-transform active:scale-[.98]" : ""} ${compact ? "aspect-[4/5] w-full" : "h-[330px] w-[264px] flex-shrink-0"}`}
-      style={{ borderRadius: compact ? "var(--r-bloc)" : "var(--r-affiche)", background: fondCouverture(teinte), color: "#fff", boxShadow: "0 24px 44px -24px rgba(28,22,38,.8)" }}
+      style={{ borderRadius: compact ? "var(--r-bloc)" : "var(--r-affiche)", background: fondCouverture(teinte), color: "#fff", boxShadow: "none" }}
     >
       <div className="absolute flex justify-between gap-2 text-[11px]" style={{ left: marge, right: marge, top: compact ? 10 : 16, color: "rgba(255,255,255,.75)" }}>
         {compact

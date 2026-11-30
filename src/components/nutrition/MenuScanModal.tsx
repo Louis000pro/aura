@@ -129,7 +129,7 @@ export default function MenuScanModal({ objectiveLine, objectiveChip, goalKnown,
   const CARD_STYLE = {
     background: "rgb(var(--surface-rgb))",
     border: "1px solid rgba(var(--accent-rgb),0.14)",
-    boxShadow: "var(--ombre-flottant)",
+    boxShadow: "none",
     maxHeight: "90dvh",
     overflowY: "auto" as const,
   };
@@ -211,7 +211,7 @@ export default function MenuScanModal({ objectiveLine, objectiveChip, goalKnown,
                     <button type="button" onClick={() => camRef.current?.click()}
                       className="absolute inset-0 flex flex-col items-center justify-center gap-3 cursor-pointer">
                       <div className="w-16 h-16 rounded-full flex items-center justify-center"
-                        style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+                        style={{ background: "#8B5CF6", boxShadow: "none" }}>
                         <BookOpen size={26} strokeWidth={1.8} style={{ color: "#fff" }} />
                       </div>
                       <div className="text-center px-6">
@@ -232,7 +232,7 @@ export default function MenuScanModal({ objectiveLine, objectiveChip, goalKnown,
                     <motion.button whileTap={{ scale: 0.92 }} onClick={capturePhoto}
                       className="rounded-full flex items-center justify-center cursor-pointer flex-shrink-0"
                       style={{ width: 68, height: 68, border: "3px solid rgba(var(--accent-rgb),0.35)" }}>
-                      <span className="rounded-full" style={{ width: 52, height: 52, background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }} />
+                      <span className="rounded-full" style={{ width: 52, height: 52, background: "#8B5CF6", boxShadow: "none" }} />
                     </motion.button>
                     <motion.button whileTap={{ scale: 0.9 }} onClick={flipCam}
                       className="w-11 h-11 rounded-2xl flex items-center justify-center cursor-pointer"
@@ -265,7 +265,7 @@ export default function MenuScanModal({ objectiveLine, objectiveChip, goalKnown,
                     <img loading="lazy" decoding="async" src={photoUrl} alt="carte" className="w-full h-full object-cover" />
                     <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,rgba(var(--voile-photo-rgb),0.05),rgba(var(--voile-photo-rgb),0.5))" }} />
                     <motion.div className="absolute left-0 right-0"
-                      style={{ height: 56, background: "linear-gradient(180deg,transparent,rgba(139,92,246,0.55) 60%,transparent)", boxShadow: "0 2px 12px rgba(193,59,193,0.55)" }}
+                      style={{ height: 56, background: "linear-gradient(180deg,transparent,rgba(139,92,246,0.55) 60%,transparent)", boxShadow: "none" }}
                       animate={{ top: ["4%", "82%", "4%"] }}
                       transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }} />
                     <div className="absolute left-0 right-0 flex items-center justify-center gap-2" style={{ bottom: 16 }}>
@@ -316,7 +316,7 @@ export default function MenuScanModal({ objectiveLine, objectiveChip, goalKnown,
                   {best.reason && <p className="text-[13px] mt-1 leading-snug" style={{ color: "var(--text-2)" }}>{best.reason}</p>}
                   <motion.button whileTap={{ scale: 0.97 }} onClick={() => onPickDish(best.name)}
                     className="w-full mt-3.5 py-3 rounded-2xl text-[16px] font-bold cursor-pointer flex items-center justify-center gap-2"
-                    style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                    style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
                     <Camera size={16} strokeWidth={2} /> Je pars là-dessus
                   </motion.button>
                 </div>
@@ -359,7 +359,7 @@ export default function MenuScanModal({ objectiveLine, objectiveChip, goalKnown,
                                   <div className="px-3 pb-3">
                                     <motion.button whileTap={{ scale: 0.97 }} onClick={() => onPickDish(d.name)}
                                       className="w-full py-2.5 rounded-xl text-[16px] font-bold cursor-pointer flex items-center justify-center gap-2"
-                                      style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                                      style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
                                       <Camera size={15} strokeWidth={2} /> Je pars là-dessus
                                     </motion.button>
                                   </div>

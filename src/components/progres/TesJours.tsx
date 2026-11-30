@@ -76,7 +76,7 @@ export default function TesJours({ userId, aujourdhui, seances }: { userId: stri
         {(["seances", "forme"] as const).map((v) => (
           <button key={v} type="button" onClick={() => setVue(v)}
             className="min-h-[36px] rounded-full text-[13px] font-bold cursor-pointer"
-            style={vue === v ? { background: "rgb(var(--surface-rgb))", color: "var(--text-0)", boxShadow: "var(--ombre-pose)" } : { color: "var(--text-2)" }}>
+            style={vue === v ? { background: "rgb(var(--surface-rgb))", color: "var(--text-0)", boxShadow: "none" } : { color: "var(--text-2)" }}>
             {v === "seances" ? "Séances" : "Forme du matin"}
           </button>
         ))}

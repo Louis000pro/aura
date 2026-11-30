@@ -17,7 +17,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { monAvis, poserAvis, supprimerAvis, type MonAvis } from "@/lib/avis";
 
-const ACTION = "linear-gradient(135deg,#8B5CF6 0%,#C13BC1 100%)";
+const ACTION = "linear-gradient(#8B5CF6, #8B5CF6)";
 
 /** Étoiles en saisie (boutons) ou en lecture (affichage doré). */
 export function Etoiles({ note, taille = 18, onPick }: { note: number; taille?: number; onPick?: (n: number) => void }) {

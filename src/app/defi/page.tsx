@@ -188,7 +188,7 @@ export default function DefiPage() {
     return (
       <Cadre>
         <div className="mx-auto w-full max-w-[360px]">
-          <PosterDefi serie="sillage" etat={1} titre={SERIES.sillage.nom} hauteurMax="40vh" className="shadow-2xl" />
+          <PosterDefi serie="sillage" etat={1} titre={SERIES.sillage.nom} hauteurMax="40vh" className="" />
 
           <h1 className="mt-7 text-[26px] font-bold leading-tight" style={{ color: "var(--text-0)" }}>
             Cette affiche est vide.
@@ -201,7 +201,7 @@ export default function DefiPage() {
           <button
             onClick={() => router.push("/communaute")}
             className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-[16px] font-semibold text-white transition-transform active:scale-[.98]"
-            style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+            style={{ background: "#8B5CF6" }}
           >
             <MessageCircle className="h-5 w-5" />
             Choisir avec qui
@@ -302,7 +302,7 @@ export default function DefiPage() {
     return (
       <Cadre equipier={equipier} fil={fil} effectif={defi.membres.length}>
         <div className="mx-auto w-full max-w-[360px]">
-          <PosterDefi serie={defi.serie} etat={1} noms={noms} titre={serie.nom} className="shadow-2xl" />
+          <PosterDefi serie={defi.serie} etat={1} noms={noms} titre={serie.nom} className="" />
 
           <h1 className="mt-7 text-[26px] font-bold leading-tight" style={{ color: "var(--text-0)" }}>
             {enAttente > 0 ? "On attend les réponses." : "Tout le monde a répondu."}
@@ -331,7 +331,7 @@ export default function DefiPage() {
               onClick={() => void lancerMaintenant()}
               disabled={creation}
               className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-[16px] font-semibold text-white disabled:opacity-60"
-              style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+              style={{ background: "#8B5CF6" }}
             >
               {creation && <Loader2 className="h-4 w-4 animate-spin" />}
               Lancer maintenant à {prets}
@@ -350,7 +350,7 @@ export default function DefiPage() {
     return (
       <Cadre equipier={equipier} fil={fil} effectif={defi.membres.length}>
         <div className="mx-auto w-full max-w-[360px]">
-          <PosterDefi serie={defi.serie} etat={1} noms={noms} titre={serie.nom} className="shadow-2xl" />
+          <PosterDefi serie={defi.serie} etat={1} noms={noms} titre={serie.nom} className="" />
 
           <h1 className="mt-7 text-[26px] font-bold leading-tight" style={{ color: "var(--text-0)" }}>
             Il manque une personne.
@@ -372,7 +372,7 @@ export default function DefiPage() {
               <button
                 onClick={() => partager(lien, "Rejoins mon relais sur Vaiiya", "On grimpe les 4 maillons ensemble. On y va ?")}
                 className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-[16px] font-semibold text-white transition-transform active:scale-[.98]"
-                style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+                style={{ background: "#8B5CF6" }}
               >
                 <Share2 className="h-5 w-5" />
                 Envoyer l&apos;invitation
@@ -441,7 +441,7 @@ export default function DefiPage() {
             noms={noms}
             titre={serie.nom}
             devoile={devoile}
-            className="shadow-2xl"
+            className=""
           />
 
           <h1 className="mt-7 text-[26px] font-bold leading-tight" style={{ color: "var(--text-0)" }}>
@@ -461,7 +461,7 @@ export default function DefiPage() {
               onClick={relancer}
               disabled={creation}
               className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-[16px] font-semibold text-white transition-transform active:scale-[.98]"
-              style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+              style={{ background: "#8B5CF6" }}
             >
               {creation ? <Loader2 className="h-5 w-5 animate-spin" /> : <MessageCircle className="h-5 w-5" />}
               En relancer un
@@ -483,7 +483,7 @@ export default function DefiPage() {
             <button
               onClick={() => setPochette(true)}
               className="mt-6 flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left text-white transition-transform active:scale-[.98]"
-              style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", boxShadow: "var(--ombre-action)" }}
+              style={{ background: "#8B5CF6", boxShadow: "none" }}
             >
               <span className="w-10 shrink-0"><VignetteCarte carte={carteGagnee} scellee /></span>
               <span className="min-w-0">
@@ -512,7 +512,7 @@ export default function DefiPage() {
               className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-[16px] font-semibold transition-transform active:scale-[.98] disabled:opacity-70"
               style={scellee
                 ? { color: "var(--text-2)", background: "none" }
-                : { color: "#fff", background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+                : { color: "#fff", background: "#8B5CF6" }}
             >
               {carte === "occupe" ? <Loader2 className="h-5 w-5 animate-spin" />
                : carte === "fait" ? <Check className="h-5 w-5" />
@@ -553,7 +553,7 @@ export default function DefiPage() {
           noms={noms}
           titre={serie.nom}
           devoile={devoile}
-          className="shadow-2xl"
+          className=""
         />
         <p className="mt-3 text-center text-[12.5px] font-medium" style={{ color: "var(--text-3)" }}>
           {finie
@@ -605,7 +605,7 @@ export default function DefiPage() {
                 });
               }}
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-[16px] font-bold text-white transition-transform active:scale-[.98]"
-              style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", boxShadow: "0 12px 30px rgba(139,92,246,.36)" }}
+              style={{ background: "#8B5CF6", boxShadow: "none" }}
             >
               <Dumbbell className="h-5 w-5" />
               Lancer mon maillon
@@ -672,7 +672,7 @@ function MonteeCoop({ objectif, mine, restants, moiAvatar, autres }: {
   const enGroupe = autres.length > 1;
   return (
     <div className="mt-5 rounded-[22px] p-4"
-      style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--text-3-rgb), .12)", boxShadow: "var(--ombre-pose)" }}>
+      style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--text-3-rgb), .12)", boxShadow: "none" }}>
       <div className="mb-3 flex items-center justify-between">
         <span className="text-[11px] font-extrabold uppercase tracking-[0.13em]" style={{ color: "var(--text-3)" }}>Votre montée</span>
         <span className="text-[11px] font-bold" style={{ color: "var(--text-3)" }}>
@@ -684,7 +684,7 @@ function MonteeCoop({ objectif, mine, restants, moiAvatar, autres }: {
           const done = min > i;    // les DEUX ont fait ce maillon
           const now  = i === min;  // le maillon commun en cours
           const fond = done
-            ? "linear-gradient(90deg,#8B5CF6,#C13BC1)"
+            ? "linear-gradient(#8B5CF6, #8B5CF6)"
             : now ? "linear-gradient(90deg,#F5B120,#FFD34E)" : "rgba(var(--text-3-rgb), .16)";
           return (
             <motion.span key={i} initial={false} animate={{ opacity: 1 }}
@@ -750,7 +750,7 @@ function BoiteAttente({ fait, titre, texte, equipier, fil, onEcrire }: {
 }) {
   return (
     <div className="mt-4 rounded-[20px] p-[18px] text-center"
-      style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--text-3-rgb), .12)", boxShadow: "var(--ombre-pose)" }}>
+      style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--text-3-rgb), .12)", boxShadow: "none" }}>
       <span className="mb-3.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-extrabold"
         style={{ color: "var(--or-encre)", background: "rgba(245,177,32,.14)", border: "1px solid rgba(245,177,32,.4)" }}>
         <Check className="h-3 w-3" strokeWidth={3} /> {fait}
@@ -818,7 +818,7 @@ function Cadre({ children, equipier, fil, effectif = 0 }: {
             ) : (
               <span
                 className="flex h-7 w-7 items-center justify-center rounded-full text-[13px] font-bold text-white"
-                style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+                style={{ background: "#8B5CF6" }}
               >
                 {equipier.pseudo.charAt(0).toUpperCase()}
               </span>

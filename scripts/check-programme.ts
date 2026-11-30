@@ -7119,7 +7119,8 @@ verdict(
     t.includes("if (envoyerOuvert && !partageOuvert) setEnvoyerOuvert(false);"), "tour 36");
   verdict("R5 · la question du détail passe par guides.ts",
     t.includes('question={voix(guide, "seance.marge.question")}') && !t.includes("Ta dernière série : tu aurais pu"), "Guides");
-  verdict("R5 · « Continuer » porte l'ombre nommée", /boxShadow: "var\(--ombre-action\)" \}\}\s*>\s*Continuer/.test(t), "composition");
+  // Sans ombres depuis le 2026-11-30 : le bouton tient par son violet plein.
+  verdict("R5 · « Continuer » est en violet plein, sans ombre", /background: "#8B5CF6"[^}]*\}\}\s*>\s*Continuer/.test(t) && !/ombre-action[^}]*\}\}\s*>\s*Continuer/.test(t), "composition");
 }
 
 /* ═══════════════════════ R9a · jours d'entraînement et projection (tour 38) ═══════════════════════ */

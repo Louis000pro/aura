@@ -127,7 +127,7 @@ export default function FollowListModal({
       <PanneauFeuille
         onFermer={onClose}
         className="w-full max-w-md rounded-t-[var(--r-feuille)] overflow-hidden flex flex-col"
-        style={{ background: "rgba(var(--surface-rgb),0.96)", backdropFilter: "blur(12px)", boxShadow: "0 -12px 48px rgba(var(--accent-rgb),0.18)", maxHeight: "82vh" }}
+        style={{ background: "rgb(var(--surface-rgb))", boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)", maxHeight: "82vh" }}
         onClick={(e) => e.stopPropagation()}
       >
         <PoigneeFeuille onFermer={onClose} />
@@ -190,7 +190,7 @@ export default function FollowListModal({
                       onClick={() => void agir(u)}
                       disabled={enCours === u.id}
                       className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[13px] font-semibold cursor-pointer flex-shrink-0 text-white disabled:opacity-60"
-                      style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }}
+                      style={{ background: "#8B5CF6" }}
                     >
                       {relation === "recue" ? <><UserCheck size={11} strokeWidth={2.5} />Accepter</> : <><UserPlus size={11} strokeWidth={2.5} />Ajouter</>}
                     </motion.button>

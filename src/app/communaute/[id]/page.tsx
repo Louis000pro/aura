@@ -521,7 +521,7 @@ export default function FilPage() {
         <button
           onClick={() => { setCharge(true); void recharger(); }}
           className="rounded-2xl px-5 py-3 text-[16px] font-semibold text-white"
-          style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+          style={{ background: "#8B5CF6" }}
         >
           Réessayer
         </button>
@@ -535,7 +535,7 @@ export default function FilPage() {
         <p className="text-[16px]" style={{ color: "var(--text-body)" }}>Cette conversation n&apos;existe plus.</p>
         <button onClick={() => router.replace("/communaute")}
           className="rounded-2xl px-5 py-3 text-[16px] font-semibold text-white"
-          style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}>
+          style={{ background: "#8B5CF6" }}>
           Retour aux discussions
         </button>
       </div>
@@ -684,7 +684,7 @@ export default function FilPage() {
               onClick={() => void envoyerTexte("Salut !")}
               disabled={envoi || photoEnCours}
               className="mt-4 rounded-full px-5 py-2.5 text-[16px] font-semibold text-white transition-transform active:scale-95 disabled:opacity-50"
-              style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+              style={{ background: "#8B5CF6" }}
             >
               Salut&nbsp;!
             </button>
@@ -799,7 +799,7 @@ export default function FilPage() {
               onClick={() => void agirAmi()}
               disabled={amiEnCours}
               className="flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 text-[16px] font-semibold text-white disabled:opacity-60"
-              style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+              style={{ background: "#8B5CF6" }}
             >
               {amiEnCours && <Loader2 className="h-4 w-4 animate-spin" />}
               {relationAutre === "recue" ? "Accepter" : "Envoyer une demande"}
@@ -848,7 +848,7 @@ export default function FilPage() {
             disabled={envoi || photoEnCours || vocalEnCours}
             aria-label="Prendre une photo"
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white disabled:opacity-50"
-            style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+            style={{ background: "#8B5CF6" }}
           >
             {photoEnCours || vocalEnCours
               ? <Loader2 className="h-4 w-4 animate-spin" />
@@ -1009,7 +1009,7 @@ function Bulle({ message: m, moi, conv, couleur: c, surAffiche, cite, onMenu }: 
         className={`max-w-[80%] cursor-pointer select-none [-webkit-touch-callout:none] text-[16px] leading-snug ${m.type === "image" ? "p-1" : "px-3.5 py-2"}`}
         style={
           aMoi
-            ? { background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", color: "#fff",
+            ? { background: "#8B5CF6", color: "#fff",
                 borderRadius: "16px 16px 5px 16px" }
             : { background: c.carte, color: c.t1, border: `1px solid ${c.trait}`,
                 borderRadius: "16px 16px 16px 5px",
@@ -1155,7 +1155,7 @@ function DefiEpingle({ defi, etat, surAffiche, onOuvrir }: {
         backdropFilter: col.flou,
       }}
     >
-      <div className="relative h-16 w-[46px] shrink-0 overflow-hidden rounded-[9px] shadow-lg">
+      <div className="relative h-16 w-[46px] shrink-0 overflow-hidden rounded-[9px] ">
         <Image src={imageEtat(defi.serie, etat)} alt="" fill sizes="46px" className="object-cover" />
       </div>
 

@@ -121,7 +121,7 @@ export default function VersionCourteSheet({ titre, exercices, niveau = 120, onC
       <div className="px-5 pt-2 flex-shrink-0" style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))" }}>
         <motion.button whileTap={{ scale: 0.97 }} onClick={() => onLancer(minutes)}
           className="w-full py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer border-none flex items-center justify-center gap-1.5"
-          style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+          style={{ background: "#8B5CF6", boxShadow: "none" }}>
           <Play size={15} fill="#fff" /> Commencer · <span className="vy-nombre" style={{ fontWeight: 800 }}>{v.minutes}</span> min
         </motion.button>
       </div>

@@ -155,7 +155,7 @@ export default function AvecQui({ moi, onFermer, onFil, onLien, preselection }: 
           onClick={() => void lancer()}
           disabled={occupe !== null}
           className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[16px] font-bold text-white disabled:opacity-60"
-          style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", boxShadow: "var(--ombre-action)" }}
+          style={{ background: "#8B5CF6", boxShadow: "none" }}
         >
           {occupe === "lancer" && <Loader2 className="h-4 w-4 animate-spin" />}
           {choisis.length === 1 && gens.find((g) => g.id === choisis[0])

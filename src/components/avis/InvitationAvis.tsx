@@ -35,7 +35,7 @@ import {
  * c'est un moment de marque, pas une surface de l'app.
  */
 
-const DEGRADE = "linear-gradient(90deg,#8B5CF6,#C13BC1)";
+const DEGRADE = "linear-gradient(#8B5CF6, #8B5CF6)";
 const ENCRE = "#1E1B2E";
 const ENCRE_2 = "#4A4760";
 const ENCRE_3 = "#6B6880";
@@ -69,7 +69,7 @@ function Etoiles({ note, taille, onPick }: { note: number; taille: number; onPic
  *  ombre courte et nette, ombre large et douce. */
 const BOUTON: React.CSSProperties = {
   background: DEGRADE,
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,.35), 0 4px 10px rgba(139,92,246,.35), 0 18px 36px rgba(139,92,246,.35)",
+  boxShadow: "none",
   fontVariationSettings: "'wdth' 116",
 };
 
@@ -174,8 +174,8 @@ export default function InvitationAvis() {
                 className="relative mt-auto rounded-[24px] px-[18px] pb-[18px]"
                 style={{
                   border: "2px solid transparent",
-                  background: "linear-gradient(#FFFFFF,#FFFFFF) padding-box, linear-gradient(135deg,#8B5CF6,#C13BC1) border-box",
-                  boxShadow: "0 20px 44px rgba(109,75,214,.18)",
+                  background: "linear-gradient(#FFFFFF,#FFFFFF) padding-box, linear-gradient(#8B5CF6, #8B5CF6) border-box",
+                  boxShadow: "none",
                 }}
                 initial={reduce ? false : { y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
                 transition={{ type: "spring", damping: 24, stiffness: 260, delay: 0.1 }}

@@ -294,9 +294,9 @@ export default function CreateSessionModal({
           transition={{ type: "spring", stiffness: 380, damping: 34 }}
           className="w-full md:max-w-xl rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] overflow-hidden flex flex-col"
           style={{
-            background: "rgba(var(--surface-rgb),0.98)",
+            background: "rgb(var(--surface-rgb))",
             border: "1px solid rgba(var(--tint-violet-rgb),0.9)",
-            boxShadow: "var(--ombre-flottant)",
+            boxShadow: "none",
             height: "min(94dvh, 860px)",
             maxHeight: "94vh",
           }}
@@ -335,7 +335,7 @@ export default function CreateSessionModal({
                   >
                     <span className="h-1 rounded-full block" style={{
                       background: i <= etape
-                        ? "linear-gradient(90deg,#8B5CF6,#C13BC1)"
+                        ? "#8B5CF6"
                         : "rgba(var(--tint-violet-rgb),0.9)",
                     }} />
                     <span className="text-[11px] font-semibold"
@@ -420,7 +420,7 @@ export default function CreateSessionModal({
                               disabled={!iaTexte.trim() || iaCharge}
                               className="w-full py-2.5 rounded-xl text-[13px] font-semibold cursor-pointer flex items-center justify-center gap-2"
                               style={iaTexte.trim() && !iaCharge
-                                ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff" }
+                                ? { background: "#8B5CF6", color: "#fff" }
                                 : { background: "rgba(var(--tint-violet-rgb),0.5)", color: "var(--text-3)" }
                               }
                             >
@@ -512,7 +512,7 @@ export default function CreateSessionModal({
                       </div>
                       <motion.button whileTap={{ scale: 0.96 }} onClick={() => setBibliotheque(true)}
                         className="px-5 py-3 text-[13px] font-semibold cursor-pointer flex items-center gap-2"
-                        style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+                        style={{ borderRadius: "var(--r-controle)", background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
                         <Library size={15} strokeWidth={2} /> Ouvrir la bibliothèque
                       </motion.button>
                     </div>
@@ -693,7 +693,7 @@ export default function CreateSessionModal({
               disabled={!peutContinuer}
               className="flex-1 py-3.5 text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2"
               style={{ borderRadius: "var(--r-controle)", ...(peutContinuer
-                ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }
+                ? { background: "#8B5CF6", color: "#fff", boxShadow: "none" }
                 : { background: "rgba(var(--tint-violet-rgb),0.5)", color: "var(--text-3)" })
               }}
             >

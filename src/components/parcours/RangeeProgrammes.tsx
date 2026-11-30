@@ -30,12 +30,12 @@ function Carte({ def, photo, premium, enCours, onOuvrir }: { def: DefParcours; p
     <motion.button type="button" whileTap={{ scale: 0.98 }} onClick={onOuvrir}
       className="relative flex-shrink-0 block text-left p-0 border-none cursor-pointer overflow-hidden"
       aria-label={`Le programme ${def.titre}${enCours ? ", en cours" : ""}`}
-      style={{ width: "min(292px, 76vw)", aspectRatio: "292 / 368", borderRadius: "var(--r-affiche)", background: "#2A2438", scrollSnapAlign: "start", boxShadow: "var(--ombre-pose)" }}>
+      style={{ width: "min(292px, 76vw)", aspectRatio: "292 / 368", borderRadius: "var(--r-affiche)", background: "#2A2438", scrollSnapAlign: "start", boxShadow: "none" }}>
       <Photo img={photo} pos="50% 18%" style={{ position: "absolute", inset: 0 }} />
       <span aria-hidden className="absolute inset-x-0 bottom-0" style={{ height: "62%", background: "linear-gradient(180deg, rgba(14,10,24,0) 0%, rgba(14,10,24,0.55) 45%, rgba(14,10,24,0.9) 100%)" }} />
       <span className="absolute flex gap-1.5" style={{ left: 14, top: 14 }}>
         {enCours && (
-          <span className="text-[11px] font-bold text-white" style={{ padding: "4px 9px", borderRadius: 999, background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }}>{enCours}</span>
+          <span className="text-[11px] font-bold text-white" style={{ padding: "4px 9px", borderRadius: 999, background: "#8B5CF6" }}>{enCours}</span>
         )}
         {def.acces === "plus" && !premium && <PucePlus texte={VENTE_OUVERTE ? "Vaiiya+" : "Bientôt Vaiiya+"} />}
       </span>
@@ -43,7 +43,7 @@ function Carte({ def, photo, premium, enCours, onOuvrir }: { def: DefParcours; p
         <span className="block text-[13px] font-bold" style={{ color: "rgba(255,255,255,0.84)" }}>
           <span className="vy-nombre">{def.semaines}</span>{NB}semaines · <span className="vy-nombre">{def.parSemaine}</span>{NB}séances par semaine
         </span>
-        <span className="block mt-1.5 text-[26px] leading-[29px] font-extrabold" style={{ fontVariationSettings: "'wdth' 112", textShadow: "0 2px 10px rgba(0,0,0,0.45)" }}>
+        <span className="block mt-1.5 text-[26px] leading-[29px] font-extrabold" style={{ fontVariationSettings: "'wdth' 112", textShadow: "none" }}>
           {typoParcours(def.titre)}
         </span>
         <span className="block mt-1.5 text-[13px] leading-[18px]" style={{ color: "rgba(255,255,255,0.88)" }}>{typoParcours(def.accroche)}</span>

@@ -64,7 +64,7 @@ export default function IdeesDuMoment({ moment, recettes, estFavori, onOuvrir }:
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={une.image} alt="" loading="lazy" decoding="async"
                 className="block w-full object-cover"
-                style={{ height: 210, borderRadius: "var(--r-affiche)", boxShadow: "var(--ombre-pose)", background: "rgba(var(--accent-rgb),0.10)" }} />
+                style={{ height: 210, borderRadius: "var(--r-affiche)", boxShadow: "none", background: "rgba(var(--accent-rgb),0.10)" }} />
               {estFavori(une.id) && <MarqueFavori taille={32} ecart={12} />}
             </span>
             <span className="flex items-baseline justify-between gap-2.5 px-1">
@@ -81,7 +81,7 @@ export default function IdeesDuMoment({ moment, recettes, estFavori, onOuvrir }:
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={r.image} alt="" loading="lazy" decoding="async"
                       className="block w-full object-cover"
-                      style={{ aspectRatio: "4 / 3", borderRadius: "var(--r-bloc)", boxShadow: "var(--ombre-pose)", background: "rgba(var(--accent-rgb),0.10)" }} />
+                      style={{ aspectRatio: "4 / 3", borderRadius: "var(--r-bloc)", boxShadow: "none", background: "rgba(var(--accent-rgb),0.10)" }} />
                     {estFavori(r.id) && <MarqueFavori taille={28} ecart={8} />}
                   </span>
                   <span className="line-clamp-2 px-0.5 text-[13px] font-bold leading-snug" style={{ color: "var(--text-0)" }}>{r.nom}</span>

@@ -28,7 +28,7 @@
 .actions { margin-top: 14px; display: grid; grid-auto-rows: 148px; gap: 10px; }
 .action {
   position: relative; display: block; width: 100%; overflow: hidden; border-radius: var(--r-affiche); color: #fff; text-align: left;
-  box-shadow: var(--ombre-flottant); animation: monte .6s cubic-bezier(.22, 1, .36, 1) both; touch-action: manipulation; transition: transform .15s;
+  box-shadow: none; animation: monte .6s cubic-bezier(.22, 1, .36, 1) both; touch-action: manipulation; transition: transform .15s;
 }
 .action:nth-child(2) { animation-delay: .12s; }
 .action:active { transform: scale(.985); }

@@ -103,7 +103,7 @@ export default function ChoisirPseudoPage() {
             aria-disabled={!valide || loading}
             className="mt-1 rounded-2xl py-3.5 text-[16px] font-semibold text-white transition-transform active:scale-95"
             style={{
-              background: "linear-gradient(100deg, #8B5CF6, #C13BC1)",
+              background: "#8B5CF6",
               opacity: !valide || loading ? 0.5 : 1,
             }}
           >

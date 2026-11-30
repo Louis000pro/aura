@@ -55,7 +55,7 @@ export default function DemandeConsentement() {
     <div className="fixed inset-0 z-[118] flex items-end md:items-center justify-center"
       style={{ background: "rgba(20,14,40,0.35)" }} role="dialog" aria-modal="true" aria-labelledby="consentement-titre">
       <div className="w-full max-w-md rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] px-6 pt-6 pb-8"
-        style={{ background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-flottant)" }}>
+        style={{ background: "rgb(var(--surface-rgb))", boxShadow: "none" }}>
         <h2 id="consentement-titre" className="vy-sous mb-2" style={{ color: "var(--text-0)" }}>
           Tes données de santé
         </h2>
@@ -69,7 +69,7 @@ export default function DemandeConsentement() {
         </p>
         <button type="button" onClick={accepter} disabled={envoi}
           className="w-full py-3.5 rounded-2xl text-[16px] font-semibold text-white cursor-pointer"
-          style={{ background: "linear-gradient(100deg, #8B5CF6, #C13BC1)", boxShadow: "var(--ombre-action)" }}>
+          style={{ background: "#8B5CF6", boxShadow: "none" }}>
           {envoi ? "Un instant…" : "J’accepte"}
         </button>
         <button type="button" onClick={plusTard}

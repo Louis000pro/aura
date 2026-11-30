@@ -31,7 +31,7 @@
 .ouvrir {
   color: #58370d;
   background: linear-gradient(135deg, #fffbee, #ffe5a0 42%, #fff6ce 62%, #f5cf76);
-  box-shadow: inset 0 0 0 1px #ffeeb5, inset 0 1px #fff, 0 3px 8px #ac75233d;
+  box-shadow: inset 0 0 0 1px #ffeeb5;
 }
 
 .blanc { min-height:44px; padding:0; border:0; background:none; color:var(--text-1); font-size:13px; text-decoration:underline; text-underline-offset:3px; }
@@ -77,8 +77,7 @@
   display:grid;
   grid-template-rows:minmax(0,1fr);
   border-radius:10% / 6%;
-  box-shadow:inset 0 0 0 1px #fffd,0 4px 0 color-mix(in srgb,var(--lueur) 55%,#1a1234),
-    0 13px 23px #21153556,0 0 22px color-mix(in srgb,var(--lueur) 65%,transparent);
+  box-shadow:inset 0 0 0 1px #fffd;
   transform:perspective(760px) rotateX(0deg) rotateY(0deg);
   transition:transform .22s ease-out;
 }
@@ -250,7 +249,7 @@
   background:linear-gradient(175deg,#c76dff 0%,#6522c7 45%,#7b16c4 63%,#dd39f1 100%);
   background-clip:text;
   -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 5px 9px #d33bf454);
+  filter:none;
   font-size:clamp(1.95rem,7.2vw,4.35rem);
   font-weight:900;
   font-style:italic;
@@ -308,7 +307,7 @@
   border:clamp(2px,.65vw,5px) solid #fff;
   border-radius:50%;
   background:radial-gradient(ellipse,#f7d8ff,#c895ec9c 58%,#a389d965);
-  box-shadow:0 6px 0 #bd7bf4aa,0 0 22px #c873ffb0,inset 0 0 18px #ffe6ff;
+  box-shadow:none;
 }
 .carteRecap { position:relative; margin-bottom:10%; }
 .carteRecap:first-child { transform:translateX(5%) rotate(-6deg); }
@@ -316,7 +315,7 @@
 .carteRecap:nth-child(2) { z-index:1; margin-bottom:0; transform:scale(1.045); }
 .recapitulatif .carte { width:100%;touch-action:pan-y; }
 .carteRecap:nth-child(2) .cadre {
-  box-shadow:0 0 0 1px #fff,0 0 22px color-mix(in srgb,var(--lueur) 85%,#8d21da),0 12px 18px #732aad65;
+  box-shadow:0 0 0 1px #fff;
 }
 .actionsRecap { display:grid;justify-items:center;gap:12px; }
 .collectionOr,.autreBooster {
@@ -335,7 +334,7 @@
   border:1px solid #ffeaa8;
   color:#533113;
   background:linear-gradient(135deg,#ffefaa,#ecb757 33%,#fff0b3 58%,#efc16a 85%,#fff8d4);
-  box-shadow:inset 0 0 4px #fff,0 4px 0 #bc862b,0 7px 19px #deb55f83;
+  box-shadow:none;
   text-decoration:none;
 }
 .collectionOr span { font-size:1.65em;line-height:.66; }
@@ -381,7 +380,7 @@
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; touch-action: manipulation; }
 .chancesFond { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(12,6,32,.45); padding: 16px; }
 .chancesFiche { position: relative; width: min(340px, 100%); border-radius: var(--r-bloc); padding: 20px 18px 14px;
-  background: rgb(var(--surface-rgb)); color: var(--text-0); box-shadow: var(--ombre-flottant); text-align: left; }
+  background: rgb(var(--surface-rgb)); color: var(--text-0); box-shadow: none; text-align: left; }
 .chancesFiche h3 { margin: 0 0 12px; font-size: 16px; }
 .chancesFiche ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .chancesFiche li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; }

@@ -75,7 +75,7 @@ export default function MicroMaintenir({ voix, desactive }: { voix: Voix; desact
           ) : (
             <>
               <span className="w-2 h-2 rounded-full flex-shrink-0"
-                style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }} aria-hidden />
+                style={{ background: "#8B5CF6" }} aria-hidden />
               <span className="vy-nombre text-[13px]" style={{ color: "var(--text-0)" }}>
                 {Math.floor(secondes / 60)}:{String(secondes % 60).padStart(2, "0")}
               </span>
@@ -122,8 +122,8 @@ export default function MicroMaintenir({ voix, desactive }: { voix: Voix; desact
           WebkitTouchCallout: "none",
           transform: enregistre ? "scale(1.12)" : undefined,
           transition: "transform 120ms ease",
-          background: enregistre ? "linear-gradient(135deg, #8B5CF6, #C13BC1)" : "rgba(var(--accent-rgb),0.12)",
-          boxShadow: enregistre ? "var(--ombre-action)" : undefined,
+          background: enregistre ? "#8B5CF6" : "rgba(var(--accent-rgb),0.12)",
+          boxShadow: enregistre ? "none" : undefined,
         }}
         aria-label={enregistre ? "Arrêter et envoyer" : "Maintenir pour parler"}>
         <Mic size={17} strokeWidth={2} style={{ color: enregistre ? "#fff" : "var(--exp-encre)" }} />

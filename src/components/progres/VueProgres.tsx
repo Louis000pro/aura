@@ -184,7 +184,7 @@ export default function VueProgres({ userId, aujourdhui, guide, nomDuGuide, jour
               {lignesAvm.map(({ record: r, avant, maintenant }, i) => (
                 <button key={r.cle} type="button" onClick={() => setFicheRecord(r)}
                   className="flex w-[150px] flex-none flex-col p-3 text-left cursor-pointer"
-                  style={{ borderRadius: "var(--r-bloc)", background: "rgba(var(--surface-rgb),0.9)", border: "1px solid rgba(var(--text-3-rgb),0.16)", boxShadow: "var(--ombre-pose)" }}>
+                  style={{ borderRadius: "var(--r-bloc)", background: "rgba(var(--surface-rgb),0.9)", border: "1px solid rgba(var(--text-3-rgb),0.16)", boxShadow: "none" }}>
                   <span className="mx-auto mb-1"><ExerciseThumb name={r.nom} size={84} delay={i * 300} /></span>
                   <span className="truncate text-[13px] font-bold" style={{ color: "var(--text-0)" }}>{r.nom}</span>
                   <span className="mt-0.5 flex items-baseline gap-1.5">
@@ -225,7 +225,7 @@ export default function VueProgres({ userId, aujourdhui, guide, nomDuGuide, jour
           </div>
           <button type="button" onClick={() => setBilanOuvert(lundiBilan)}
             className="grid w-full items-center gap-2.5 px-4 py-3.5 text-left cursor-pointer"
-            style={{ gridTemplateColumns: "minmax(0,1fr) 20px", borderRadius: "var(--r-bloc)", background: "linear-gradient(135deg,#2A2140,#17131F)", boxShadow: "var(--ombre-pose)" }}>
+            style={{ gridTemplateColumns: "minmax(0,1fr) 20px", borderRadius: "var(--r-bloc)", background: "linear-gradient(135deg,#2A2140,#17131F)", boxShadow: "none" }}>
             <span className="min-w-0">
               <small className="block text-[11px] font-semibold" style={{ color: "#C9BEEA" }}>Semaine {texteSemaine(lundiBilan)}</small>
               <b className="vy-titre mt-0.5 block" style={{ color: "#fff", fontSize: 20 }}>{titreBilan(bilan)}</b>

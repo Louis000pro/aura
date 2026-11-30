@@ -388,7 +388,7 @@ export default function FilPlanning({
         <div className="fixed z-[95] pointer-events-none px-2 rounded-[18px]"
           style={{
             top: glisse.y - glisse.dy, left: glisse.gauche, width: glisse.largeur,
-            background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-flottant)",
+            background: "rgb(var(--surface-rgb))", boxShadow: "none",
           }}>
           <ElementLigne element={glisse.element} cycle={cycle} poignee={false} />
         </div>
@@ -399,7 +399,7 @@ export default function FilPlanning({
           <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
             role="status"
             className="fixed left-1/2 -translate-x-1/2 bottom-28 z-[96] px-4 py-2 rounded-2xl text-[13px] font-medium text-center"
-            style={{ background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-flottant)", color: "var(--text-1)", maxWidth: "min(92vw, 420px)" }}>
+            style={{ background: "rgb(var(--surface-rgb))", boxShadow: "none", color: "var(--text-1)", maxWidth: "min(92vw, 420px)" }}>
             {message}
           </motion.p>
         )}
@@ -474,7 +474,7 @@ function LigneJour({ ligne, cycle, situations, cible, prise, laFaireAujourdhui, 
     </i>
   );
   else if (l.aujourdhui) point = (
-    <i className="absolute rounded-full" style={{ left: 11, top: "50%", transform: "translate(-50%,-50%)", width: 14, height: 14, background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "0 0 0 4px rgba(139,92,246,.2), 0 0 14px rgba(193,59,193,.55)" }} />
+    <i className="absolute rounded-full" style={{ left: 11, top: "50%", transform: "translate(-50%,-50%)", width: 14, height: 14, background: "#8B5CF6", boxShadow: "0 0 0 4px rgba(139,92,246,.2)" }} />
   );
   else if (prevu) point = (
     <i className="absolute rounded-full" style={{ left: 11, top: "50%", transform: "translate(-50%,-50%)", width: 12, height: 12, background: "rgb(var(--surface-rgb))", border: "2.5px solid #8B5CF6" }} />

@@ -27,7 +27,7 @@ import { exerciseData } from "@/lib/exercicesCatalogue";
 import { bonMoment, typo, type Classique } from "@/lib/classiques";
 
 const E = { t1: "#1F1B2E", t2: "#6B6580", t3: "#9A93AE", lav: "#6B4BD6", feu: "#B4470A" };
-const DEGRADE = "linear-gradient(100deg,#8B5CF6,#C13BC1)";
+const DEGRADE = "linear-gradient(#8B5CF6, #8B5CF6)";
 const MOT: React.CSSProperties = { fontWeight: 900, fontVariationSettings: "var(--w-voix)" };
 const JOURS = ["L", "M", "M", "J", "V", "S", "D"];
 
@@ -191,7 +191,7 @@ export default function ChoisirJour({ classique: c, userId, depuis, ouverte, onF
             <motion.button type="button" whileTap={choisi ? { scale: 0.97 } : undefined} onClick={() => void valider()}
               aria-disabled={!choisi || envoi === "en_cours" || undefined}
               className="w-full mt-5 flex items-center justify-center text-white font-bold text-[20px] cursor-pointer"
-              style={{ height: 58, borderRadius: 22, background: DEGRADE, opacity: choisi ? 1 : 0.45, boxShadow: choisi ? "0 10px 30px -6px rgba(193,59,193,0.45)" : "none" }}>
+              style={{ height: 58, borderRadius: 22, background: DEGRADE, opacity: choisi ? 1 : 0.45, boxShadow: choisi ? "none" : "none" }}>
               {envoi === "en_cours" ? "Un instant…" : choisi ? `Valider ${jourLong(choisi)}` : "Choisis un jour"}
             </motion.button>
             <p className="text-[13px] text-center mt-2" style={{ color: envoi === "echec" ? E.feu : E.t2 }}>

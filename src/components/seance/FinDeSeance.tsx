@@ -69,7 +69,7 @@ export function CouvertureFin({ titre, guide, fete, motImpose }: {
 
       {/* Le sceau, en violet → rose comme le reste de l'écran. */}
       <p className="relative flex items-center justify-center gap-2 text-[13px] font-bold" style={{ color: ENCRE.lav }}>
-        <span aria-hidden="true" className="inline-flex items-center justify-center" style={{ width: 20, height: 20, borderRadius: "50%", background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}>
+        <span aria-hidden="true" className="inline-flex items-center justify-center" style={{ width: 20, height: 20, borderRadius: "50%", background: "#8B5CF6" }}>
           <svg width="11" height="11" viewBox="0 0 11 11"><path d="M2 5.8l2.3 2.2L9 3" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
         Séance faite
@@ -126,7 +126,7 @@ export function CarteProgres({ fait, gain }: { fait: FaitMarquant; gain: Gain })
   return (
     <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
       className="relative w-full mt-5 overflow-hidden text-left"
-      style={{ borderRadius: "var(--r-affiche)", background: "linear-gradient(160deg, #F3EDFF 0%, #FBEAF7 58%, #FFF4FA 100%)", border: "1px solid rgba(193,59,193,0.28)", boxShadow: "0 8px 24px rgba(139,92,246,0.12)" }}>
+      style={{ borderRadius: "var(--r-affiche)", background: "linear-gradient(160deg, #F3EDFF 0%, #FBEAF7 58%, #FFF4FA 100%)", border: "1px solid rgba(193,59,193,0.28)", boxShadow: "none" }}>
       <div className="flex items-baseline justify-between px-5 pt-4">
         <span className="text-[13px] font-bold" style={{ color: ENCRE.rose }}>Ce qui a changé</span>
         <span className="text-[13px]" style={{ color: ENCRE.t2 }}>{quand}</span>
@@ -163,10 +163,10 @@ export function CarteProgres({ fait, gain }: { fait: FaitMarquant; gain: Gain })
 export function CarteRecord({ record, avant, apres }: { record: RecordMouvement; avant: Marche; apres: Perf }) {
   return (
     <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
-      className="w-full mt-5 text-left" style={{ borderRadius: 20, padding: 1.5, background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}>
-      <div className="flex items-center gap-3.5 px-4 py-3.5" style={{ borderRadius: 19, background: "#FFFFFF", boxShadow: "0 8px 24px rgba(139,92,246,0.14)" }}>
+      className="w-full mt-5 text-left" style={{ borderRadius: 20, padding: 1.5, background: "#8B5CF6" }}>
+      <div className="flex items-center gap-3.5 px-4 py-3.5" style={{ borderRadius: 19, background: "#FFFFFF", boxShadow: "none" }}>
         <span className="flex h-[42px] w-[42px] flex-shrink-0 items-center justify-center rounded-full"
-          style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}>
+          style={{ background: "#8B5CF6" }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.6 6.8L12 17l-5.6 3.5L8 13.7 3 9.3l6.4-.7z" /></svg>
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -174,7 +174,7 @@ export function CarteRecord({ record, avant, apres }: { record: RecordMouvement;
           <span className="text-[16px] font-semibold" style={{ color: ENCRE.t1 }}>{record.nom}, {texteRecord(record.mesure, apres)}</span>
           <span className="text-[13px]" style={{ color: ENCRE.t2 }}>Ton record d’avant : {texteRecord(record.mesure, avant)}, le {dateRecord(avant.quand)}.</span>
         </span>
-        <b className="vy-nombre flex-shrink-0" style={{ fontSize: 26, fontWeight: 800, background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{ecartRecord(record.mesure, avant, apres)}</b>
+        <b className="vy-nombre flex-shrink-0" style={{ fontSize: 26, fontWeight: 800, background: "#8B5CF6", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{ecartRecord(record.mesure, avant, apres)}</b>
       </div>
     </motion.section>
   );
@@ -217,7 +217,7 @@ function LigneRang({ rang, suivant, part, restant, haut }: { rang: Rang; suivant
           {suivant && <span style={{ color: ENCRE.t2 }}>plus que <span className="vy-nombre" style={{ color: ENCRE.t1, fontWeight: 700 }}>{restant}</span> avant {suivant.nom}</span>}
         </div>
         <div className="mt-2 h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(31,27,46,0.08)" }}>
-          <motion.div className="h-full rounded-full" style={{ background: "linear-gradient(90deg, #8B5CF6, #C13BC1)" }}
+          <motion.div className="h-full rounded-full" style={{ background: "#8B5CF6" }}
             initial={{ width: `${Math.max(0, part * 100 - 12)}%` }} animate={{ width: `${part * 100}%` }}
             transition={{ duration: 1.4, delay: 0.9, ease: [0.2, 0.8, 0.2, 1] }} />
         </div>

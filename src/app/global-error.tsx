@@ -56,7 +56,7 @@ export default function GlobalError({
           </p>
           <button
             onClick={reset}
-            style={{ padding: "12px 32px", borderRadius: 16, border: "none", background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", color: "#fff", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
+            style={{ padding: "12px 32px", borderRadius: 16, border: "none", background: "#8B5CF6", color: "#fff", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
           >
             Réessayer
           </button>

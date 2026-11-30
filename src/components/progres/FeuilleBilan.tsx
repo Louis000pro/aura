@@ -161,7 +161,7 @@ export default function FeuilleBilan({ userId, lundi, aujourdhui, seances, recor
 
         <button type="button" onClick={onPlanning}
           className="mt-5 flex min-h-[50px] w-full items-center justify-center rounded-2xl text-[16px] font-semibold text-white cursor-pointer"
-          style={{ background: "linear-gradient(90deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+          style={{ background: "#8B5CF6", boxShadow: "none" }}>
           Voir mon planning
         </button>
       </div>

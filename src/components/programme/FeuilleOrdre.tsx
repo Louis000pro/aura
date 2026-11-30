@@ -114,7 +114,7 @@ export default function FeuilleOrdre({ userId, programme, pile, gen, aujourdhui,
         {erreur && <p role="alert" className="text-[13px] mt-3" style={{ color: "var(--feu-encre)" }}>{erreur}</p>}
         <button type="button" disabled={!change || !reservations || envoi} onClick={() => void enregistrer()}
           className="w-full mt-4 py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer border-none"
-          style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", opacity: change && reservations && !envoi ? 1 : 0.5 }}>
+          style={{ background: "#8B5CF6", boxShadow: "none", opacity: change && reservations && !envoi ? 1 : 0.5 }}>
           Enregistrer
         </button>
       </div>

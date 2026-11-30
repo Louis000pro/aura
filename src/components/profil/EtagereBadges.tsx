@@ -59,7 +59,7 @@ export default function EtagereBadges({ slugs, titre, progres }: {
             style={{
               top: 74, height: 10,
               background: "linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.4))",
-              boxShadow: "0 10px 18px -10px rgba(45,55,72,.4), inset 0 -1px 0 rgba(28,22,38,.06)",
+              boxShadow: "inset 0 -1px 0 rgba(28,22,38,.06)",
             }}
           />
           {badges.map((b) => (
@@ -68,7 +68,7 @@ export default function EtagereBadges({ slugs, titre, progres }: {
                 className="h-[66px] w-[66px] rounded-full p-[3px]"
                 style={{
                   background: "conic-gradient(#FFD34E, #F5B120, #FFE89A, #F5B120, #FFD34E)",
-                  boxShadow: b.image ? "0 14px 22px -12px rgba(201,138,11,.75)" : "0 14px 22px -12px rgba(139,92,246,.75)",
+                  boxShadow: b.image ? "none" : "none",
                 }}
               >
                 <div

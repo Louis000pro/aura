@@ -87,7 +87,7 @@ function AvatarsGroupe({
           className="absolute rounded-full"
           style={{
             ...positions[index],
-            boxShadow: `0 0 0 ${contour}px rgb(var(--bg-rgb))`,
+            boxShadow: `none`,
             lineHeight: 0,
           }}
         >
@@ -115,7 +115,7 @@ function Sceau({
   return (
     <div className="relative shrink-0" style={{ width: taille, height: taille }}>
       <div
-        className="absolute overflow-hidden shadow-md"
+        className="absolute overflow-hidden "
         style={{
           left: taille * 5 / 46,
           top: taille * 2 / 46,
@@ -151,7 +151,7 @@ function Sceau({
             top: taille * -3 / 46,
             fontSize: Math.max(8, taille * 11 / 46),
             color: "#D7A62A",
-            textShadow: "0 0 7px rgba(215,166,42,.8)",
+            textShadow: "none",
           }}
         >
           ✦
@@ -192,7 +192,7 @@ export function PersonAvatar({
         style={{
           ...dimensions,
           fontSize: taille * 0.36,
-          background: "linear-gradient(135deg, #8B5CF6, #C13BC1)",
+          background: "#8B5CF6",
         }}
       >
         {(nom ?? personne?.pseudo ?? "?").charAt(0).toUpperCase()}

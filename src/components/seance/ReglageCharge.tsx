@@ -83,7 +83,7 @@ export function ReglageCharge({ valeur, type, onChange, onFin, clair }: {
       {onFin && (
         <button type="button" onClick={() => { valider(); onFin(); }}
           className="ml-1 px-3.5 py-2 rounded-full text-[13px] font-bold cursor-pointer text-white"
-          style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)" }}>
+          style={{ background: "#8B5CF6" }}>
           OK
         </button>
       )}

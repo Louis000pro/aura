@@ -53,7 +53,7 @@ export default function FeuilleAfficheSeance({ data, reglage = {}, onReglage, on
               <button key={m} type="button" onClick={() => onReglage?.({ ...reglage, mot: m === motAuto ? null : m })}
                 className="h-9 flex-shrink-0 rounded-full px-4 text-[13px] font-semibold"
                 style={{
-                  background: actif ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--text-3-rgb),0.12)",
+                  background: actif ? "#8B5CF6" : "rgba(var(--text-3-rgb),0.12)",
                   color: actif ? "#fff" : "var(--text-1)",
                 }}>
                 {m}

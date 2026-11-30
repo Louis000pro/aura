@@ -59,7 +59,7 @@ function Anneau({ part, taille, epaisseur }: { part: number; taille: number; epa
 function Visage({ p, actif, taille }: { p: Personne; actif: boolean; taille: number }) {
   return (
     <span className="flex rounded-full p-[2px]"
-      style={{ background: actif ? "linear-gradient(135deg, #8B5CF6, #C13BC1)" : "transparent" }}>
+      style={{ background: actif ? "#8B5CF6" : "transparent" }}>
       <span className="rounded-full p-[2px]" style={{ background: "rgb(var(--bg-rgb))" }}>
         <PersonAvatar personne={p} taille={taille} />
       </span>
@@ -127,7 +127,7 @@ export default function SemaineEnsemble({ semaine, bande, moi }: {
     <>
       <button onClick={() => setOuverte(true)} aria-label="Ouvrir la semaine ensemble"
         className="mb-5 flex w-full flex-col gap-3.5 p-4 text-left"
-        style={{ borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-pose)" }}>
+        style={{ borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))", boxShadow: "none" }}>
         <span className="flex w-full items-center justify-between">
           <span className="text-[13px] font-semibold" style={{ color: "var(--text-3)" }}>Cette semaine, ensemble</span>
           <ChevronRight className="h-4 w-4" style={{ color: "var(--text-3)" }} />
@@ -192,7 +192,7 @@ export default function SemaineEnsemble({ semaine, bande, moi }: {
                         aria-label={`${NOMS_JOURS[i]}${fait ? " : quelqu’un a bougé" : ""}`}>
                         <span className="h-8 w-8 rounded-full"
                           style={fait
-                            ? { background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", boxShadow: auj ? "0 0 0 2px rgb(var(--bg-rgb)), 0 0 0 4px #C13BC1" : undefined }
+                            ? { background: "#8B5CF6", boxShadow: auj ? "0 0 0 2px rgb(var(--bg-rgb)), 0 0 0 4px #C13BC1" : undefined }
                             : { border: `1.5px dashed rgba(var(--text-3-rgb), ${auj ? .7 : .35})` }} />
                         <span className="text-[11px]" aria-hidden
                           style={{ color: auj ? "var(--text-0)" : "var(--text-3)", fontWeight: auj ? 700 : 400 }}>{JOURS[i]}</span>
@@ -220,7 +220,7 @@ export default function SemaineEnsemble({ semaine, bande, moi }: {
             {!semaine.aBouge.has(moi) && (
               <Link href="/" onClick={() => setOuverte(false)}
                 className="py-3.5 text-center text-[16px] font-semibold text-white"
-                style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", boxShadow: "var(--ombre-action)" }}>
+                style={{ borderRadius: "var(--r-controle)", background: "#8B5CF6", boxShadow: "none" }}>
                 Faire ma séance
               </Link>
             )}

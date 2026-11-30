@@ -139,7 +139,7 @@ export function BarreEnregistrement({ secondes, onAnnuler, onEnvoyer, couleurs }
       <button
         type="button" onClick={onEnvoyer} aria-label="Envoyer le vocal"
         className="flex h-9 w-9 items-center justify-center rounded-full text-white"
-        style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+        style={{ background: "#8B5CF6" }}
       >
         <ArrowUp className="h-[18px] w-[18px]" strokeWidth={2.4} />
       </button>

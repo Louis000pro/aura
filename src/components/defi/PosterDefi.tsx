@@ -166,7 +166,7 @@ export default function PosterDefi({
                 letterSpacing: "0.12em",
                 textIndent: "0.12em",
                 color: "#FBF4E6",
-                textShadow: "0 2px 18px rgba(0,0,0,.45)",
+                textShadow: "none",
                 whiteSpace: "nowrap",
               }}
             >

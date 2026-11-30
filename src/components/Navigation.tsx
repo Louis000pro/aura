@@ -212,10 +212,10 @@ function OngletNav({
           >
             {isActive && (
               <motion.div layoutId="desktop-pill" className="absolute inset-0 rounded-2xl"
-                style={{ background: "rgba(var(--surface-rgb),0.5)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", border: "1px solid rgba(var(--accent-rgb),0.14)", boxShadow: "0 2px 10px rgba(0,0,0,0.10)" }}
+                style={{ background: "rgba(var(--surface-rgb),0.5)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)", border: "1px solid rgba(var(--accent-rgb),0.14)", boxShadow: "none" }}
                 transition={{ type: "spring", stiffness: 500, damping: 35 }} />
             )}
-            <Icon size={18} strokeWidth={isActive ? 2 : 1.5} style={{ color: isActive ? "var(--nav-fg-active)" : "var(--nav-fg-inactive)", filter: "drop-shadow(0 1px 2px rgba(var(--surface-rgb),0.55))", position: "relative", zIndex: 1, transition: "color 0.2s ease" }} />
+            <Icon size={18} strokeWidth={isActive ? 2 : 1.5} style={{ color: isActive ? "var(--nav-fg-active)" : "var(--nav-fg-inactive)", filter: "none", position: "relative", zIndex: 1, transition: "color 0.2s ease" }} />
           </motion.div>
         </Link>
 
@@ -229,8 +229,8 @@ function OngletNav({
               transition={{ type: "spring", bounce: 0.2, duration: 0.25 }}
               className="absolute left-[56px] top-0 rounded-2xl overflow-hidden z-50 min-w-[200px]"
               style={{
-                background: "rgba(var(--surface-rgb),0.97)",
-                boxShadow: "0 8px 32px rgba(var(--accent-rgb),0.18), 0 2px 8px rgba(0,0,0,0.08)",
+                background: "rgb(var(--surface-rgb))",
+                boxShadow: "none",
                 border: "1px solid rgba(196,168,255,0.2)",
               }}
             >
@@ -266,11 +266,11 @@ function OngletNav({
       >
         {isActive && (
           <motion.div layoutId="desktop-pill" className="absolute inset-0 rounded-2xl"
-            style={{ background: "rgba(var(--tint-violet-rgb),0.9)", boxShadow: "0 2px 12px -2px rgba(var(--accent-rgb),0.22)" }}
+            style={{ background: "rgba(var(--tint-violet-rgb),0.9)", boxShadow: "none" }}
             transition={{ type: "spring", stiffness: 500, damping: 35 }} />
         )}
         <div className="relative z-10">
-          <Icon size={18} strokeWidth={isActive ? 2 : 1.5} style={{ color: isActive ? "var(--nav-fg-active)" : "var(--nav-fg-inactive)", filter: "drop-shadow(0 1px 2px rgba(var(--surface-rgb),0.55))" }} />
+          <Icon size={18} strokeWidth={isActive ? 2 : 1.5} style={{ color: isActive ? "var(--nav-fg-active)" : "var(--nav-fg-inactive)", filter: "none" }} />
           {badge && !isActive && (
             <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }}
               transition={{ type: "spring", bounce: 0.6 }}
@@ -483,7 +483,7 @@ export default function Navigation() {
                 className="h-9 w-9 rounded-full object-cover" unoptimized />
             ) : (
               <div className="flex h-9 w-9 items-center justify-center rounded-full text-[13px] font-bold text-white"
-                style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}>
+                style={{ background: "#8B5CF6" }}>
                 {(user.pseudo ?? "?").charAt(0).toUpperCase()}
               </div>
             )}
@@ -569,8 +569,8 @@ export default function Navigation() {
                     transition={{ type: "spring", bounce: 0.2, duration: 0.25 }}
                     className="absolute bottom-[52px] left-0 rounded-2xl overflow-hidden z-50 min-w-[200px]"
                     style={{
-                      background: "rgba(var(--surface-rgb),0.98)",
-                      boxShadow: "0 -4px 32px rgba(var(--accent-rgb),0.18), 0 8px 32px rgba(0,0,0,0.1)",
+                      background: "rgb(var(--surface-rgb))",
+                      boxShadow: "none",
                       border: "1px solid rgba(196,168,255,0.2)",
                     }}
                   >
@@ -589,7 +589,7 @@ export default function Navigation() {
                     ? "linear-gradient(135deg,#C4A8FF,var(--accent))"
                     : "linear-gradient(135deg,var(--violet-mid),var(--cream-mid))",
                   color: "var(--text-1)",
-                  boxShadow: userMenu ? "0 4px 16px rgba(124,92,250,0.35)" : "0 2px 8px rgba(0,0,0,0.08)",
+                  boxShadow: userMenu ? "none" : "none",
                   border: userMenu ? "2px solid rgba(124,92,250,0.3)" : "2px solid rgba(var(--surface-rgb),0.8)",
                 }}
                 aria-label="Menu utilisateur"

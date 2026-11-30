@@ -74,7 +74,7 @@ export default function ExerciseDetailSheet({
         style={{
           background: "rgb(var(--surface-rgb))",
           border: "1px solid rgba(var(--accent-rgb),0.14)",
-          boxShadow: "0 -14px 44px rgba(0,0,0,0.4)",
+          boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)",
           maxHeight: "min(90dvh, 780px)",
         }}
         onClick={e => e.stopPropagation()}
@@ -165,7 +165,7 @@ export default function ExerciseDetailSheet({
               className="w-full py-3.5 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2"
               style={choisi
                 ? { background: "rgba(var(--tint-violet-rgb),0.7)", color: "var(--text-2)" }
-                : { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "0 8px 24px rgba(139,92,246,0.28)" }
+                : { background: "#8B5CF6", color: "#fff", boxShadow: "none" }
               }>
               {choisi
                 ? <><X size={15} strokeWidth={2.4} /> Retirer de ma sélection</>

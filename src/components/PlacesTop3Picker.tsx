@@ -49,12 +49,12 @@ export default function PlacesTop3Picker({
             <div className="absolute inset-0" style={{ background: "var(--voile-carte)" }} />
             {on && (
               <span className="absolute top-1 right-1 w-4 h-4 rounded-full flex items-center justify-center text-[11px] font-semibold"
-                style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff" }}>
+                style={{ background: "#8B5CF6", color: "#fff" }}>
                 {rank + 1}
               </span>
             )}
             <span className="absolute inset-x-0 bottom-0 px-1 pb-1 text-[11px] font-semibold leading-tight text-center block"
-              style={{ color: "#fff", textShadow: "0 1px 3px rgba(0,0,0,0.7)" }}>
+              style={{ color: "#fff", textShadow: "none" }}>
               {label}
             </span>
           </motion.button>

@@ -293,7 +293,7 @@ export default function ConversationListPane({
           {nombreDemandes > 0 && (
             <span
               className="absolute -right-1 -top-1 flex min-w-4.5 items-center justify-center rounded-full px-1 py-0.5 text-[11px] font-bold text-white"
-              style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+              style={{ background: "#8B5CF6" }}
             >
               {nombreDemandes > 9 ? "9+" : nombreDemandes}
             </span>
@@ -304,7 +304,7 @@ export default function ConversationListPane({
           onClick={() => setSheet("choix")}
           aria-label="Nouvelle discussion"
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white"
-          style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+          style={{ background: "#8B5CF6" }}
         >
           <Plus className="h-5 w-5" />
         </button>
@@ -321,7 +321,7 @@ export default function ConversationListPane({
               return pastille && (
                 <span className="vy-nombre flex min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] text-white"
                   aria-label={o === "messages" ? `${pastille} non lus` : `${pastille} nouveautés`}
-                  style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", fontWeight: 700 }}>
+                  style={{ background: "#8B5CF6", fontWeight: 700 }}>
                   {pastille}
                 </span>
               );
@@ -487,7 +487,7 @@ export default function ConversationListPane({
               onClick={ouvrirAvecQui}
               disabled={occupe}
               className="flex w-full items-center justify-center gap-2 px-5 py-4 text-[16px] font-semibold text-white disabled:opacity-60"
-              style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", boxShadow: "var(--ombre-action)" }}
+              style={{ borderRadius: "var(--r-controle)", background: "#8B5CF6", boxShadow: "none" }}
             >
               {occupe ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
               Lancer un relais
@@ -653,7 +653,7 @@ function Liste({ convs, moi, activeId, onPrefetch, onActions }: {
                 {c.nonLus > 0 && (
                   <span
                     className="flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold text-white"
-                    style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+                    style={{ background: "#8B5CF6" }}
                   >
                     {c.nonLus > 99 ? "99+" : c.nonLus}
                   </span>
@@ -704,7 +704,7 @@ function CarteRelais({ conversation, moi, onPrefetch }: {
     >
       <div
         className="relative w-[58px] shrink-0 overflow-hidden"
-        style={{ aspectRatio: "9 / 16", borderRadius: "var(--r-controle)", boxShadow: "var(--ombre-pose)" }}
+        style={{ aspectRatio: "9 / 16", borderRadius: "var(--r-controle)", boxShadow: "none" }}
       >
         <Image src={imageEtat(serie.slug, etat)} alt="" fill sizes="58px" className="object-cover" />
       </div>
@@ -745,7 +745,7 @@ function Vide({ onRelais, onDiscussion, occupe }: {
 }) {
   return (
     <div className="flex flex-col items-center px-8 pt-6 text-center">
-      <div className="relative w-[128px] overflow-hidden" style={{ borderRadius: "var(--r-affiche)", boxShadow: "var(--ombre-pose)", aspectRatio: "9 / 16" }}>
+      <div className="relative w-[128px] overflow-hidden" style={{ borderRadius: "var(--r-affiche)", boxShadow: "none", aspectRatio: "9 / 16" }}>
         <Image src={imageEtat("sillage", 1)} alt="" fill sizes="128px" className="object-cover" priority />
       </div>
 
@@ -761,7 +761,7 @@ function Vide({ onRelais, onDiscussion, occupe }: {
         onClick={onRelais}
         disabled={occupe}
         className="mt-6 flex w-full max-w-[320px] items-center justify-center gap-2 px-5 py-4 text-[16px] font-semibold text-white transition-transform active:scale-[.98] disabled:opacity-60"
-        style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", boxShadow: "var(--ombre-action)" }}
+        style={{ borderRadius: "var(--r-controle)", background: "#8B5CF6", boxShadow: "none" }}
       >
         {occupe ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
         Lancer un relais
@@ -890,7 +890,7 @@ function NouvelleDiscussion({ moi, onFermer, onCree }: {
         onClick={creer}
         disabled={!choisis.length || occupe}
         className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-4 text-[16px] font-semibold text-white disabled:opacity-40"
-        style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+        style={{ background: "#8B5CF6" }}
       >
         {occupe ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
         {choisis.length > 1 ? `Créer le groupe (${choisis.length})` : "Ouvrir la discussion"}

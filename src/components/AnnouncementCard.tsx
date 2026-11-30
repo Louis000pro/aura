@@ -36,7 +36,7 @@ export default function AnnouncementCard({
       style={{
         background: "linear-gradient(135deg, rgba(var(--violet-mid-rgb),0.32) 0%, rgba(var(--cream-mid-rgb),0.28) 100%)",
         border: "1px solid rgba(var(--accent-rgb),0.3)",
-        boxShadow: "inset 0 1px 0 rgba(var(--surface-rgb),0.9), 0 4px 20px rgba(var(--accent-rgb),0.14)",
+        boxShadow: "none",
       }}
     >
       {/* Halo décoratif */}
@@ -54,7 +54,7 @@ export default function AnnouncementCard({
               width: compact ? 30 : 36,
               height: compact ? 30 : 36,
               background: "linear-gradient(135deg,var(--accent),var(--cream-mid))",
-              boxShadow: "0 3px 12px rgba(var(--accent-rgb),0.4)",
+              boxShadow: "none",
             }}
           >
             <Sparkles size={compact ? 15 : 18} strokeWidth={2} style={{ color: "#fff" }} />
@@ -73,7 +73,7 @@ export default function AnnouncementCard({
           {unseen && (
             <span
               className="text-[11px] font-bold px-2 py-0.5 rounded-full flex-shrink-0"
-              style={{ background: "var(--accent)", color: "#fff", boxShadow: "0 2px 8px rgba(var(--accent-rgb),0.4)" }}
+              style={{ background: "var(--accent)", color: "#fff", boxShadow: "none" }}
             >
               NOUVEAU
             </span>
@@ -113,7 +113,7 @@ export default function AnnouncementCard({
                   height: compact ? 26 : 30,
                   background: "rgba(var(--surface-rgb),0.65)",
                   fontSize: compact ? 13 : 15,
-                  boxShadow: "inset 0 1px 0 rgba(var(--surface-rgb),0.9)",
+                  boxShadow: "none",
                 }}
               >
                 {item.emoji}

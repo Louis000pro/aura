@@ -71,7 +71,7 @@ export default function GeneratedRecipeSheet({
             onFermer={onClose}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] overflow-hidden flex flex-col"
-            style={{ background: "rgb(var(--surface-rgb))", maxHeight: "88vh", boxShadow: "0 -8px 40px rgba(var(--accent-rgb),0.18)" }}
+            style={{ background: "rgb(var(--surface-rgb))", maxHeight: "88vh", boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)" }}
           >
             <PoigneeFeuille onFermer={onClose} />
             <div className="flex items-center justify-between px-5 pt-5 pb-3" style={{ borderBottom: "1px solid rgba(var(--violet-mid-rgb),0.4)" }}>

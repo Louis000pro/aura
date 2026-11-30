@@ -131,7 +131,7 @@ function Sheet({ children, onFermer }: { children: React.ReactNode; onFermer: ()
         style={{
           background: "rgb(var(--surface-rgb))",
           paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))",
-          boxShadow: "var(--ombre-flottant)",
+          boxShadow: "none",
         }}
       >
         <PoigneeFeuille onFermer={onFermer} />
@@ -187,7 +187,7 @@ function NavigationAmis({
         style={{
           color: vue === "ajouter" ? "var(--text-0)" : "var(--text-3)",
           background: vue === "ajouter" ? "rgb(var(--surface-rgb))" : "transparent",
-          boxShadow: vue === "ajouter" ? "0 2px 10px rgba(17, 10, 34, .08)" : "none",
+          boxShadow: vue === "ajouter" ? "none" : "none",
         }}
       >
         <UserPlus className="h-4 w-4" />
@@ -201,7 +201,7 @@ function NavigationAmis({
         style={{
           color: vue === "demandes" ? "var(--text-0)" : "var(--text-3)",
           background: vue === "demandes" ? "rgb(var(--surface-rgb))" : "transparent",
-          boxShadow: vue === "demandes" ? "0 2px 10px rgba(17, 10, 34, .08)" : "none",
+          boxShadow: vue === "demandes" ? "none" : "none",
         }}
       >
         <Users className="h-4 w-4" />
@@ -209,7 +209,7 @@ function NavigationAmis({
         {nombreDemandes > 0 && (
           <span
             className="flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold text-white"
-            style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+            style={{ background: "#8B5CF6" }}
           >
             {nombreDemandes > 99 ? "99+" : nombreDemandes}
           </span>
@@ -456,7 +456,7 @@ function AjouterAmi({
               onClick={() => void agir(personne)}
               disabled={actionId === personne.id || personne.relation === "envoyee"}
               className="flex min-w-[92px] items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-white disabled:opacity-55"
-              style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+              style={{ background: "#8B5CF6" }}
             >
               {actionId === personne.id ? <Loader2 className="h-4 w-4 animate-spin" />
                 : personne.relation === "envoyee" ? <Check className="h-4 w-4" />
@@ -572,7 +572,7 @@ function DemandesAmi({
                 onClick={() => void accepter(personne)}
                 disabled={!!occupe}
                 className="rounded-xl px-3 py-2 text-[13px] font-semibold text-white disabled:opacity-50"
-                style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+                style={{ background: "#8B5CF6" }}
               >
                 {occupe === personne.id ? <Loader2 className="h-4 w-4 animate-spin" /> : "Accepter"}
               </button>

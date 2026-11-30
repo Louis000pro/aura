@@ -88,7 +88,7 @@ export default function TasteProfileModal({ onClose, onSaved }: { onClose: () =>
         initial={{ opacity: 0, y: 80, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 40, scale: 0.97 }}
         transition={{ type: "spring", bounce: 0.28, duration: 0.5 }}
         className="w-full max-w-md rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] overflow-hidden flex flex-col"
-        style={{ background: "rgba(var(--surface-rgb),0.97)", backdropFilter: "blur(12px)", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "var(--ombre-flottant), inset 0 1px 0 rgba(var(--surface-rgb),0.9)", maxHeight: "90dvh" }}
+        style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none", maxHeight: "90dvh" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -111,7 +111,7 @@ export default function TasteProfileModal({ onClose, onSaved }: { onClose: () =>
             </div>
           ) : success ? (
             <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-col items-center gap-3 py-10">
-              <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }}>
+              <div className="w-14 h-14 rounded-full flex items-center justify-center" style={{ background: "#8B5CF6" }}>
                 <Check size={24} strokeWidth={2.5} style={{ color: "#fff" }} />
               </div>
               <p className="text-[16px] font-semibold" style={{ color: "var(--text-1)" }}>Goûts mis à jour.</p>
@@ -186,7 +186,7 @@ export default function TasteProfileModal({ onClose, onSaved }: { onClose: () =>
               onClick={save}
               disabled={saving || !canSave}
               className="w-full py-3.5 rounded-2xl text-[16px] font-semibold cursor-pointer disabled:opacity-50"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action), inset 0 1px 0 rgba(var(--surface-rgb),0.9)" }}
+              style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}
             >
               {saving ? "Enregistrement…" : "Enregistrer mes goûts"}
             </motion.button>
@@ -216,7 +216,7 @@ function Segmented({ options, value, onSelect }: { options: string[]; value: str
           <motion.button key={o} whileTap={{ scale: 0.95 }} onClick={() => onSelect(o)} type="button"
             className="flex-1 py-2.5 rounded-2xl text-[13px] font-semibold cursor-pointer transition-all"
             style={on
-              ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action), inset 0 1px 0 rgba(var(--surface-rgb),0.9)" }
+              ? { background: "#8B5CF6", color: "#fff", boxShadow: "none" }
               : { background: "rgba(var(--tint-violet-rgb),0.5)", color: "var(--text-3)", border: "1px solid rgba(var(--accent-rgb),0.12)" }
             }>
             {o}
@@ -232,7 +232,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
     <motion.button whileTap={{ scale: 0.93 }} onClick={onClick} type="button"
       className="flex items-center gap-1 px-2 py-1 rounded-full cursor-pointer select-none text-[13px] font-medium"
       style={on
-        ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }
+        ? { background: "#8B5CF6", color: "#fff", boxShadow: "none" }
         : { background: "rgba(var(--tint-violet-rgb),0.6)", color: "var(--text-2)", border: "1px solid rgba(var(--accent-rgb),0.15)" }
       }>
       {children}

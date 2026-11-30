@@ -117,7 +117,7 @@ function ExerciseTutorial({ exercise, onClose }: { exercise: string; onClose: ()
         transition={{ type: "spring", damping: 28, stiffness: 280 }}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-md rounded-3xl overflow-hidden"
-        style={{ background: "rgba(var(--surface-rgb),0.97)", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "var(--ombre-flottant)" }}
+        style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none" }}
       >
         <div className="flex items-center justify-between px-5 pt-4 pb-3">
           <div className="min-w-0">
@@ -216,7 +216,7 @@ function DayDetail({ day, onTuto, onStart }: { day: PlanningDay; onTuto: (ex: st
             whileTap={{ scale: 0.98 }}
             onClick={onStart}
             className="mt-1 w-full flex items-center justify-center gap-2 py-3 rounded-2xl cursor-pointer"
-            style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}
+            style={{ background: "#8B5CF6", boxShadow: "none" }}
           >
             <Play size={13} strokeWidth={2.5} style={{ color: "#fff", marginLeft: 1 }} fill="currentColor" />
             <span className="text-[16px] font-semibold" style={{ color: "#fff" }}>Commencer</span>
@@ -529,7 +529,7 @@ export default function WeeklyProgramme({ cycle = null }: { cycle?: CycleSemaine
           style={{
             borderRadius: "var(--r-bloc)",
             background: "rgba(var(--surface-rgb),0.7)",
-            boxShadow: "var(--ombre-pose), inset 0 1px 0 rgba(var(--surface-rgb),0.8)",
+            boxShadow: "none",
           }}
         >
           <div
@@ -553,7 +553,7 @@ export default function WeeklyProgramme({ cycle = null }: { cycle?: CycleSemaine
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl"
               style={{
                 background: "linear-gradient(135deg,var(--violet-mid) 0%,var(--cream-mid) 100%)",
-                boxShadow: "inset 0 1px 0 rgba(var(--surface-rgb),0.9)",
+                boxShadow: "none",
               }}
             >
               <Settings size={12} strokeWidth={2} style={{ color: "var(--text-1)" }} />

@@ -99,7 +99,7 @@ function Carte({ p, lancementId, enregistree, marge }: { p: PropositionSeance; l
           disabled={!enregistree || !cible || !marge || etat.genre === "envoi"}
           onClick={() => void envoyer(etat.genre === "preparee" ? etat.intentionId : null)}
           className="flex-[2] py-3 rounded-xl text-[13px] font-bold cursor-pointer text-white disabled:opacity-40"
-          style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)" }}>
+          style={{ background: "#8B5CF6" }}>
           {!enregistree ? "Enregistrement…" : etat.genre === "preparee" ? `Ajuster ${jourCourt(etat.date)}` : "Accepter"}
         </button>
         <button type="button" onClick={() => setEtat({ genre: "gardee" })}

@@ -101,7 +101,7 @@ export default function FeuilleAjoutRepas({
 
         <button type="button" onClick={() => onPhoto(type)}
           className="flex items-center gap-3.5 p-4 text-left text-white cursor-pointer"
-          style={{ minHeight: 104, borderRadius: "var(--r-bloc)", background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+          style={{ minHeight: 104, borderRadius: "var(--r-bloc)", background: "#8B5CF6", boxShadow: "none" }}>
           <span className="flex flex-shrink-0 items-center justify-center rounded-full"
             style={{ width: 52, height: 52, background: "rgba(255,255,255,0.22)", border: "1px solid rgba(255,255,255,0.4)" }}>
             <Camera size={24} strokeWidth={2} />

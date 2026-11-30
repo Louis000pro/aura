@@ -295,7 +295,7 @@ export default function AdaptationSheet({
         style={{
           background: "rgb(var(--surface-rgb))",
           border: "1px solid rgba(var(--accent-rgb),0.14)",
-          boxShadow: "0 -14px 44px rgba(0,0,0,0.35)",
+          boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)",
           maxHeight: "88dvh",
         }}
         onClick={(e) => e.stopPropagation()}
@@ -553,8 +553,8 @@ export default function AdaptationSheet({
                 aria-disabled={!peutActiver}
                 className="w-full py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer text-[16px] font-extrabold text-white border-none mb-2"
                 style={{
-                  background: "linear-gradient(135deg,#8B5CF6,#C13BC1)",
-                  boxShadow: "var(--ombre-action)",
+                  background: "#8B5CF6",
+                  boxShadow: "none",
                   opacity: peutActiver ? 1 : 0.45,
                 }}>
                 {occupe ? "…" : "Activer l’adaptation"}

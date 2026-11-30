@@ -272,7 +272,7 @@ export default function TrouverSeance<S extends S0>({
           style={{
             background: "rgb(var(--surface-rgb))",
             border: enRecherche ? "1.5px solid var(--accent)" : "1px solid rgba(var(--accent-rgb),0.16)",
-            boxShadow: enRecherche ? "0 0 0 4px rgba(var(--accent-rgb),0.12)" : "var(--ombre-pose)",
+            boxShadow: enRecherche ? "0 0 0 4px rgba(var(--accent-rgb),0.12)" : "none",
           }}>
           <Search size={18} strokeWidth={2.2} aria-hidden className="flex-shrink-0" style={{ color: "var(--text-3)" }} />
           <input
@@ -301,11 +301,11 @@ export default function TrouverSeance<S extends S0>({
           <button type="button" onClick={page.onMesSeances}
             aria-label={page.nbMesSeances > 0 ? `Mes séances, ${page.nbMesSeances} gardées` : "Mes séances"}
             className="relative ml-1 w-12 h-12 flex-shrink-0 rounded-full flex items-center justify-center cursor-pointer"
-            style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--accent-rgb),0.16)", boxShadow: "var(--ombre-pose)", color: "var(--text-0)" }}>
+            style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--accent-rgb),0.16)", boxShadow: "none", color: "var(--text-0)" }}>
             <Bookmark size={19} strokeWidth={2.1} aria-hidden />
             {page.nbMesSeances > 0 && (
               <span className="vy-nombre absolute -top-1 -right-1 min-w-[18px] h-[18px] px-[5px] rounded-full inline-flex items-center justify-center text-[11px] text-white"
-                style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", fontWeight: 700 }}>
+                style={{ background: "#8B5CF6", fontWeight: 700 }}>
                 {page.nbMesSeances}
               </span>
             )}
@@ -523,11 +523,11 @@ function GrilleCollections({ collections, onCollection }: { collections: Collect
               {collections.map((c) => (
                 <motion.button key={c.id} whileTap={{ scale: 0.97 }} onClick={() => onCollection(c.id)}
                   className="relative overflow-hidden block p-0 border-none cursor-pointer"
-                  style={{ aspectRatio: "5 / 6", borderRadius: "var(--r-bloc)", boxShadow: "var(--ombre-pose)" }}
+                  style={{ aspectRatio: "5 / 6", borderRadius: "var(--r-bloc)", boxShadow: "none" }}
                   aria-label={`Collection : ${c.name}`}>
                   <Photo img={c.img} pos={c.pos} style={{ position: "absolute", inset: 0 }} />
                   <span className="absolute inset-x-0 bottom-0 px-2.5 pb-2.5 pt-10 text-left" style={{ background: "var(--voile-affiche)" }}>
-                    <span className="block text-[13px] font-semibold leading-tight text-white" style={{ textShadow: "0 2px 8px rgba(0,0,0,0.5)" }}>{c.name}</span>
+                    <span className="block text-[13px] font-semibold leading-tight text-white" style={{ textShadow: "none" }}>{c.name}</span>
                   </span>
                 </motion.button>
               ))}
@@ -570,7 +570,7 @@ function Puce({ children, onClick, actif = false, icone, badge, label }: {
       {children}
       {badge != null && (
         <span className="vy-nombre min-w-[18px] h-[18px] px-[5px] rounded-full inline-flex items-center justify-center text-[11px] text-white"
-          style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", fontWeight: 700 }}>
+          style={{ background: "#8B5CF6", fontWeight: 700 }}>
           {badge}
         </span>
       )}
@@ -605,7 +605,7 @@ function Cadre({ classe = "", children }: { classe?: string; children: ReactNode
   return (
     <div className={`overflow-hidden ${classe}`} style={{
       borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))",
-      border: "1px solid rgba(var(--accent-rgb),0.1)", boxShadow: "var(--ombre-pose)",
+      border: "1px solid rgba(var(--accent-rgb),0.1)", boxShadow: "none",
     }}>
       {children}
     </div>

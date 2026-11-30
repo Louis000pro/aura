@@ -18,7 +18,7 @@
   border-radius: var(--r-bloc);
   background: var(--verre-carte);
   border: 1px solid var(--verre-carte-bord);
-  box-shadow: var(--verre-carte-ombre);
+  box-shadow: none;
   color: var(--text-0);
   text-align: left;
   cursor: pointer;
@@ -133,7 +133,7 @@
   border-radius: var(--r-bloc);
   background: var(--verre-carte);
   border: 1px solid var(--verre-carte-bord);
-  box-shadow: var(--verre-carte-ombre);
+  box-shadow: none;
 }
 .ligne {
   display: flex;
@@ -226,7 +226,7 @@
     height: 92dvh;
     border-radius: var(--r-affiche);
     border: 1px solid var(--verre-carte-bord);
-    box-shadow: var(--ombre-flottant);
+    box-shadow: none;
   }
 }
 .progres {
@@ -259,7 +259,7 @@
   border-radius: 999px;
   background: var(--verre-carte);
   border: 1px solid var(--verre-carte-bord);
-  box-shadow: var(--verre-carte-ombre);
+  box-shadow: none;
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
   color: var(--text-0);

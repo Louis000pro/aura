@@ -38,7 +38,7 @@ export default function RangeeBadges({ badges, debloques }: {
                   background: b.degrade,
                   filter: ouvert ? "none" : "grayscale(1)",
                   opacity: ouvert ? 1 : 0.42,
-                  boxShadow: ouvert ? "0 4px 18px -4px rgba(139,92,246,.55)" : "none",
+                  boxShadow: ouvert ? "none" : "none",
                   border: ouvert ? "2px solid #D7A62A" : "2px solid rgba(160,174,192,.35)",
                 }}
               >

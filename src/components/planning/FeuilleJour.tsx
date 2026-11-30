@@ -277,7 +277,7 @@ export default function FeuilleJour({
                         className="flex flex-col items-center justify-center border-none cursor-pointer"
                         style={{
                           width: 36, height: 46, borderRadius: 13, lineHeight: 1.1,
-                          background: actif ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--text-3-rgb),0.14)",
+                          background: actif ? "#8B5CF6" : "rgba(var(--text-3-rgb),0.14)",
                           boxShadow: estPris ? "inset 0 0 0 1.5px rgba(139,92,246,.45)" : undefined,
                           opacity: ferme ? 0.35 : 1,
                         }}>
@@ -413,7 +413,7 @@ function BoutonAction({ onClick, disabled, children }: { onClick: () => void; di
   return (
     <motion.button whileTap={{ scale: 0.97 }} disabled={disabled} onClick={onClick}
       className="w-full mt-4 py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer border-none"
-      style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", opacity: disabled ? 0.6 : 1 }}>
+      style={{ background: "#8B5CF6", boxShadow: "none", opacity: disabled ? 0.6 : 1 }}>
       {children}
     </motion.button>
   );

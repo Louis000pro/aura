@@ -82,7 +82,7 @@
   padding: 7px 12px;
   border-radius: 999px;
   color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #c13bc1);
+  background: #8B5CF6;
   font-size: 13px;
   font-weight: 800;
 }
@@ -107,7 +107,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #8b5cf6, #c13bc1);
+  background: #8B5CF6;
 }
 
 .avance small {
@@ -173,7 +173,7 @@
 .etapes li[data-faite] .marque {
   border-color: transparent;
   color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #c13bc1);
+  background: #8B5CF6;
 }
 
 .note {
@@ -195,8 +195,8 @@
   border: 0;
   border-radius: var(--r-bloc);
   color: #fff;
-  background: linear-gradient(135deg, #8b5cf6, #c13bc1);
-  box-shadow: var(--ombre-action);
+  background: #8B5CF6;
+  box-shadow: none;
   font-size: 16px;
   font-weight: 800;
   cursor: pointer;

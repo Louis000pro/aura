@@ -97,10 +97,10 @@ function Toast({ message }: { message: string }) {
       transition={{ type: "spring", bounce: 0.4, duration: 0.5 }}
       className="fixed bottom-32 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl flex items-center gap-2"
       style={{
-        background: "rgba(var(--surface-rgb),0.95)",
+        background: "rgb(var(--surface-rgb))",
         backdropFilter: "blur(10px)",
         border: "1px solid rgba(var(--tint-violet-rgb),0.9)",
-        boxShadow: "var(--ombre-flottant)",
+        boxShadow: "none",
         color: "var(--text-1)",
         whiteSpace: "nowrap",
       }}
@@ -179,7 +179,7 @@ function AvatarCropper({ src, onCancel, onCropped }: {
         transition={{ type: "spring", damping: 28, stiffness: 280 }}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-sm rounded-3xl p-6 flex flex-col items-center"
-        style={{ background: "rgba(var(--surface-rgb),0.98)", boxShadow: "var(--ombre-flottant)" }}
+        style={{ background: "rgb(var(--surface-rgb))", boxShadow: "none" }}
       >
         <p className="text-[16px] font-semibold mb-1" style={{ color: "var(--text-1)" }}>Recadre ta photo</p>
         <p className="text-[11px] mb-4" style={{ color: "var(--text-3)" }}>Glisse pour déplacer · zoome avec le curseur</p>
@@ -227,7 +227,7 @@ function AvatarCropper({ src, onCancel, onCropped }: {
           </motion.button>
           <motion.button whileTap={{ scale: 0.96 }} onClick={confirm}
             className="flex-1 py-3 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-1.5"
-            style={{ background: "linear-gradient(135deg,var(--violet-mid) 0%,var(--accent) 100%)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+            style={{ background: "linear-gradient(135deg,var(--violet-mid) 0%,var(--accent) 100%)", color: "#fff", boxShadow: "none" }}>
             <Check size={15} strokeWidth={2.5} /> Valider
           </motion.button>
         </div>
@@ -311,9 +311,8 @@ function EditProfileModal({
         onFermer={onClose}
         className="w-full max-w-md rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] p-6 pb-8 md:pb-6"
         style={{
-          background: "rgba(var(--surface-rgb),0.98)",
-          backdropFilter: "blur(12px)",
-          boxShadow: "0 -12px 60px rgba(var(--accent-rgb),0.18)",
+          background: "rgb(var(--surface-rgb))",
+          boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)",
           maxHeight: "100dvh",
           overflowY: "auto",
           overscrollBehavior: "contain",
@@ -344,7 +343,7 @@ function EditProfileModal({
             className="w-24 h-24 rounded-full flex items-center justify-center text-[26px] font-light cursor-pointer relative overflow-hidden"
             style={{
               background: "linear-gradient(135deg,var(--violet-mid) 0%,var(--cream-mid) 100%)",
-              boxShadow: "var(--ombre-action)",
+              boxShadow: "none",
               color: "var(--text-1)",
             }}
           >
@@ -449,7 +448,7 @@ function EditProfileModal({
           style={{
             background: "linear-gradient(135deg,var(--violet-mid) 0%,var(--cream-mid) 100%)",
             color: "var(--text-1)",
-            boxShadow: "var(--ombre-action)",
+            boxShadow: "none",
             opacity: saving || uploading ? 0.7 : 1,
           }}
         >
@@ -786,14 +785,14 @@ export default function ProfilPage() {
         <div className="flex items-center justify-between">
           <span className="vy-label" style={{ color: "var(--text-2)" }}>Ton profil</span>
           <div className="flex items-center gap-2.5">
-            <span className="w-11 h-11 rounded-full flex items-center justify-center" style={{ background: "rgba(var(--surface-rgb),0.62)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "var(--ombre-pose)" }}>
+            <span className="w-11 h-11 rounded-full flex items-center justify-center" style={{ background: "rgba(var(--surface-rgb),0.62)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "none" }}>
               <NotificationBell side="top" />
             </span>
             <Link
               href="/parametres"
               aria-label="Paramètres"
               className="w-11 h-11 rounded-full flex items-center justify-center"
-              style={{ background: "rgba(var(--surface-rgb),0.62)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "var(--ombre-pose)" }}
+              style={{ background: "rgba(var(--surface-rgb),0.62)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "none" }}
             >
               <Settings size={19} strokeWidth={1.8} style={{ color: "var(--text-0)" }} />
             </Link>
@@ -963,7 +962,7 @@ export default function ProfilPage() {
              annoncerait « Bronze · 0 EXP » à quelqu'un qui est peut-être Diamant. */
           onClick={() => { if (aura) setShowRangs(true); }}
           className="w-full flex items-center gap-4 mt-4 p-4 pl-3.5 cursor-pointer text-left"
-          style={{ borderRadius: "var(--r-affiche)", background: "rgba(var(--surface-rgb),0.66)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "var(--ombre-pose)" }}
+          style={{ borderRadius: "var(--r-affiche)", background: "rgba(var(--surface-rgb),0.66)", border: "1px solid rgba(255,255,255,0.6)", boxShadow: "none" }}
         >
           {aura ? (
             <>
@@ -978,7 +977,7 @@ export default function ProfilPage() {
                 <div className="h-2 rounded-full overflow-hidden" style={{ background: "rgba(139,92,246,0.14)" }}>
                   <div className="h-full rounded-full" style={{
                     width: `${Math.max(4, (progression?.part ?? 0) * 100)}%`,
-                    background: "linear-gradient(90deg,#8B5CF6,#C13BC1)",
+                    background: "#8B5CF6",
                   }} />
                 </div>
                 {rangSuivant ? (
@@ -1200,7 +1199,7 @@ export default function ProfilPage() {
                 {amis.map((ami) => (
                   <Link key={ami.id} href={`/profil/${ami.pseudo}`} className="flex flex-col items-center gap-2">
                     <div className="w-14 h-14 rounded-full overflow-hidden flex items-center justify-center text-[20px] font-bold"
-                      style={{ background: ami.avatar_url ? "transparent" : "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", border: "2px solid rgba(var(--surface-rgb),1)" }}>
+                      style={{ background: ami.avatar_url ? "transparent" : "linear-gradient(#8B5CF6, #8B5CF6)", color: "#fff", border: "2px solid rgba(var(--surface-rgb),1)" }}>
                       {ami.avatar_url
                         // eslint-disable-next-line @next/next/no-img-element
                         ? <img loading="lazy" decoding="async" src={ami.avatar_url} alt={ami.pseudo} className="w-full h-full object-cover" />

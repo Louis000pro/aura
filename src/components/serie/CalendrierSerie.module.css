@@ -137,7 +137,7 @@
 
 .rond[data-actif] {
   background: var(--rond);
-  box-shadow: var(--halo);
+  box-shadow: none;
   color: var(--encre);
 }
 
@@ -149,9 +149,7 @@
 /* Aujourd'hui compté : la tête de la traînée, qui brûle. */
 .rond[data-actif][data-aujourdhui] {
   box-shadow:
-    0 0 0 2px var(--verre-fond-epais),
-    0 0 0 4px var(--profond),
-    0 0 16px 4px var(--lueur);
+    0 0 0 2px var(--verre-fond-epais), 0 0 0 4px var(--profond);
 }
 
 /* Le jour où la flamme suivante naîtrait, si la série continue. */
@@ -178,7 +176,5 @@
   right: -7px;
   display: block;
   filter:
-    drop-shadow(0 0 1.2px var(--verre-fond-epais))
-    drop-shadow(0 0 1.2px var(--verre-fond-epais))
-    drop-shadow(0 0 0.6px var(--verre-fond-epais));
+    none;
 }

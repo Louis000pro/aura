@@ -159,7 +159,7 @@ export default function FilPotes({ moi, monPseudo, monAvatar, onAjouterAmi }: {
               className="flex w-[62px] flex-shrink-0 flex-col items-center gap-1.5">
               <span
                 className="flex items-center justify-center rounded-full p-[3px]"
-                style={{ background: actif ? "linear-gradient(135deg, #8B5CF6, #C13BC1)" : "rgba(var(--text-3-rgb), .2)" }}
+                style={{ background: actif ? "#8B5CF6" : "rgba(var(--text-3-rgb), .2)" }}
                 aria-label={actif ? `${p.moi ? monPseudo : p.pseudo} a fait sa séance aujourd’hui` : undefined}
               >
                 <span className="rounded-full p-[2px]" style={{ background: "rgb(var(--bg-rgb))" }}>
@@ -206,7 +206,7 @@ export default function FilPotes({ moi, monPseudo, monAvatar, onAjouterAmi }: {
           {amis.length === 0 && (
             <button onClick={onAjouterAmi}
               className="mt-4 px-5 py-3 text-[16px] font-semibold text-white"
-              style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", boxShadow: "var(--ombre-action)" }}>
+              style={{ borderRadius: "var(--r-controle)", background: "#8B5CF6", boxShadow: "none" }}>
               Ajouter un ami
             </button>
           )}
@@ -214,14 +214,14 @@ export default function FilPotes({ moi, monPseudo, monAvatar, onAjouterAmi }: {
       ) : (
         <div className="flex flex-col gap-4">
           {moments.map((m) => m.k === "evts" ? (
-            <div key={m.cle} style={{ borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-pose)" }}>
+            <div key={m.cle} style={{ borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))", boxShadow: "none" }}>
               {m.liste.map((e) => (
                 <LigneEvenement key={e.id} e={e} moi={moi} prenoms={prenoms} onBravo={() => void direBravo(e)} />
               ))}
             </div>
           ) : ((a) => (
             <article key={a.id} className="overflow-hidden"
-              style={{ borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-pose)" }}>
+              style={{ borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))", boxShadow: "none" }}>
               <header className="flex items-center gap-2.5 px-3.5 pb-2.5 pt-3">
                 <Link href={lienProfil(a.auteur.id, a.auteur.pseudo, moi)} className="flex min-w-0 flex-1 items-center gap-2.5">
                   <PersonAvatar personne={a.auteur} taille={34} />
@@ -259,7 +259,7 @@ export default function FilPotes({ moi, monPseudo, monAvatar, onAjouterAmi }: {
                     <button key={s.id} onClick={() => void reagir(a, s.id)} aria-pressed={mien}
                       className="flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors"
                       style={mien
-                        ? { background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", color: "#fff" }
+                        ? { background: "#8B5CF6", color: "#fff" }
                         : { background: "rgba(var(--tint-violet-rgb), .5)", color: "var(--exp-encre)" }}>
                       {s.libelle}
                       {qui.length > 0 && <span className="vy-nombre" style={{ fontWeight: 700 }}>{qui.length}</span>}
@@ -298,7 +298,7 @@ export default function FilPotes({ moi, monPseudo, monAvatar, onAjouterAmi }: {
             <span className="block text-[11px]" style={{ color: "var(--text-3)" }}>Une ligne dans leur fil quand tu finis une séance.</span>
           </span>
           <span aria-hidden className="relative h-6 w-10 flex-shrink-0 rounded-full transition-colors"
-            style={{ background: montrer ? "linear-gradient(135deg, #8B5CF6, #C13BC1)" : "rgba(var(--text-3-rgb), .3)" }}>
+            style={{ background: montrer ? "#8B5CF6" : "rgba(var(--text-3-rgb), .3)" }}>
             <span className="absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all" style={{ left: montrer ? 18 : 2 }} />
           </span>
         </button>
@@ -344,7 +344,7 @@ function FeuilleMonAffiche({ affiche, moi, onFermer, onMot, onRetiree }: {
       {mot.trim() !== affiche.mot && (
         <button onClick={() => void faire(() => ecrireMot(moi, affiche.id, mot), () => onMot(mot.trim()))} disabled={occupe}
           className="mt-2 min-h-11 w-full text-[16px] font-semibold text-white disabled:opacity-60"
-          style={{ borderRadius: "var(--r-controle)", background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", boxShadow: "var(--ombre-action)" }}>
+          style={{ borderRadius: "var(--r-controle)", background: "#8B5CF6", boxShadow: "none" }}>
           Enregistrer le mot
         </button>
       )}
@@ -441,7 +441,7 @@ function LigneEvenement({ e, moi, prenoms, onBravo }: {
         <button onClick={onBravo} aria-pressed={mien}
           className="flex min-h-9 flex-shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold"
           style={mien
-            ? { background: "linear-gradient(135deg, #8B5CF6, #C13BC1)", color: "#fff" }
+            ? { background: "#8B5CF6", color: "#fff" }
             : { background: "rgba(var(--tint-violet-rgb), .5)", color: "var(--exp-encre)" }}>
           Bravo
           {e.bravos.length > 0 && <span className="vy-nombre" style={{ fontWeight: 700 }}>{e.bravos.length}</span>}
@@ -458,7 +458,7 @@ function SigneEvenement({ e }: { e: EvenementFil }) {
     if (rang) return <GemmeRang rang={rang} size={22} flotte={false} />;
   }
   if (e.sorte === "flamme") return <FlammeSerie palier={e.data.palier as IdFlamme} taille={18} />;
-  const violet = "linear-gradient(135deg, #8B5CF6, #C13BC1)";
+  const violet = "linear-gradient(#8B5CF6, #8B5CF6)";
   return (
     <span aria-hidden className="flex h-[22px] w-[22px] items-center justify-center rounded-full"
       style={{ background: violet, border: "2px solid rgb(var(--surface-rgb))" }}>
@@ -477,7 +477,7 @@ function MiniAffiche({ affiche }: { affiche: AfficheDuFil }) {
   const chiffres = (d.metrics ?? []).slice(0, 3);
   return (
     <div className="mx-3 overflow-hidden" style={{ borderRadius: "var(--r-controle)", background: "#120C22", color: "#F4F1FB" }}>
-      <div aria-hidden style={{ height: 3, background: "linear-gradient(90deg, #8B5CF6, #C13BC1)" }} />
+      <div aria-hidden style={{ height: 3, background: "#8B5CF6" }} />
       <div className="px-4 pb-3.5 pt-3">
         <p className="truncate text-[11px]" style={{ color: "rgba(244,241,251,.65)" }}>{d.title}</p>
         <div ref={boite} aria-hidden className="relative mt-1 overflow-hidden">

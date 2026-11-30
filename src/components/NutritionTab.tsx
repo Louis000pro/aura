@@ -752,7 +752,7 @@ export default function NutritionTab() {
               background: "rgba(var(--surface-rgb),0.92)",
               backdropFilter: "blur(10px)",
               border: "1px solid rgba(var(--surface-rgb),0.9)",
-              boxShadow: "var(--ombre-flottant)",
+              boxShadow: "none",
               maxWidth: "calc(100vw - 32px)",
             }}>
             <Check size={14} strokeWidth={2.5} className="flex-shrink-0" style={{ color: "var(--teal-encre)" }} />

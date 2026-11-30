@@ -60,7 +60,7 @@ export default function CollectionRecettes({ titre, sousTitre, heros, recettes, 
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="relative overflow-hidden" style={{ height: 320, borderRadius: "var(--r-affiche)", boxShadow: "var(--ombre-pose)" }}>
+      <section className="relative overflow-hidden" style={{ height: 320, borderRadius: "var(--r-affiche)", boxShadow: "none" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={heros} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <span aria-hidden className="absolute inset-0"

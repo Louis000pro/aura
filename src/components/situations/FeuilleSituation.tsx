@@ -191,7 +191,7 @@ export default function FeuilleSituation({
           </p>
           <button type="button" onClick={onMesJours}
             className="w-full mt-4 py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer border-none"
-            style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+            style={{ background: "#8B5CF6", boxShadow: "none" }}>
             Choisir mes jours
           </button>
         </div>
@@ -265,7 +265,7 @@ export default function FeuilleSituation({
                   <button key={j} type="button" aria-pressed={actif} onClick={() => basculeJour(j)}
                     aria-label={["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"][i]}
                     className="flex-1 h-10 rounded-[12px] text-[13px] font-bold border-none cursor-pointer"
-                    style={{ background: actif ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--text-3-rgb),0.14)", color: actif ? "#fff" : "var(--text-1)" }}>
+                    style={{ background: actif ? "#8B5CF6" : "rgba(var(--text-3-rgb),0.14)", color: actif ? "#fff" : "var(--text-1)" }}>
                     {l}
                   </button>
                 );
@@ -351,7 +351,7 @@ export default function FeuilleSituation({
 
         <motion.button whileTap={{ scale: 0.97 }} disabled={envoi} onClick={() => void valider()}
           className="w-full mt-4 py-3 rounded-2xl text-[16px] font-extrabold text-white cursor-pointer border-none"
-          style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)", opacity: envoi ? 0.6 : 1 }}>
+          style={{ background: "#8B5CF6", boxShadow: "none", opacity: envoi ? 0.6 : 1 }}>
           {libelleBouton}
         </motion.button>
 
@@ -460,7 +460,7 @@ function Segment({ valeur, options, onChange }: { valeur: string; options: { v: 
         return (
           <button key={o.v} type="button" role="radio" aria-checked={actif} onClick={() => onChange(o.v)}
             className="flex-1 py-2 px-1.5 rounded-[10px] text-[13px] font-semibold text-center border-none cursor-pointer"
-            style={{ background: actif ? "rgb(var(--surface-rgb))" : "transparent", color: actif ? "var(--text-0)" : "var(--text-2)", boxShadow: actif ? "0 1px 3px rgba(45,55,72,.14)" : undefined }}>
+            style={{ background: actif ? "rgb(var(--surface-rgb))" : "transparent", color: actif ? "var(--text-0)" : "var(--text-2)", boxShadow: actif ? "none" : undefined }}>
             {o.l}
           </button>
         );

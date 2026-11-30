@@ -47,9 +47,9 @@ const E = {
   t1: "#1D1530", t2: "#6B6580", t3: "#9A93AE", feu: "#B4470A", feuVif: "#E8620C", orange: "#FF7A1A",
   teal: "#2BD4A0", tealEncre: "#0B8A68", lav: "#6B4BD6",
 };
-const DEGRADE = "linear-gradient(100deg,#8B5CF6,#C13BC1)";
+const DEGRADE = "linear-gradient(#8B5CF6, #8B5CF6)";
 const TEXTE_DEGRADE: React.CSSProperties = {
-  background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent",
+  background: "#8B5CF6", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent",
 };
 const NB = String.fromCharCode(160);
 const CHIFFRE: React.CSSProperties = { fontWeight: 800 };
@@ -316,7 +316,7 @@ export default function TunnelClassique({
               </div>
               {(c.sorte === "tours" || c.sorte === "reps") && (derniereMinute || avance > 0) && (
                 <div className="absolute right-0 top-3 rounded-[18px] px-3.5 py-3 pointer-events-none"
-                  style={{ width: 128, background: "rgba(255,255,255,0.88)", border: "1px solid rgba(193,59,193,0.24)", boxShadow: "var(--ombre-pose)" }}>
+                  style={{ width: 128, background: "rgba(255,255,255,0.88)", border: "1px solid rgba(193,59,193,0.24)", boxShadow: "none" }}>
                   {derniereMinute ? (
                     <>
                       <p className="text-[13px] font-semibold" style={{ color: E.t2 }}>Ton score</p>
@@ -438,7 +438,7 @@ function RondBouton({ onClick, label, children }: { onClick: () => void; label: 
   return (
     <button type="button" onClick={onClick} aria-label={label}
       className="flex items-center justify-center rounded-full cursor-pointer"
-      style={{ width: 44, height: 44, background: "rgba(255,255,255,0.78)", color: E.t1, boxShadow: "var(--ombre-pose)" }}>
+      style={{ width: 44, height: 44, background: "rgba(255,255,255,0.78)", color: E.t1, boxShadow: "none" }}>
       {children}
     </button>
   );
@@ -449,7 +449,7 @@ function BoutonViolet({ onClick, eteint = false, children }: { onClick?: () => v
     <motion.button type="button" whileTap={eteint ? undefined : { scale: 0.97 }} onClick={eteint ? undefined : onClick}
       aria-disabled={eteint || undefined}
       className="w-full flex items-center justify-center text-white font-bold text-[20px] cursor-pointer"
-      style={{ height: 58, borderRadius: 22, background: DEGRADE, boxShadow: eteint ? "none" : "0 10px 30px -6px rgba(193,59,193,0.45)", opacity: eteint ? 0.45 : 1 }}>
+      style={{ height: 58, borderRadius: 22, background: DEGRADE, boxShadow: eteint ? "none" : "none", opacity: eteint ? 0.45 : 1 }}>
       {children}
     </motion.button>
   );
@@ -466,7 +466,7 @@ function Piste({ minutes, t }: { minutes: number; t: number }) {
           return (
             <span key={i} className="flex-1 overflow-hidden rounded-full" style={{ height: 8, background: "rgba(26,32,44,0.09)" }}>
               <span className="block h-full rounded-full origin-left"
-                style={{ transform: `scaleX(${part})`, background: "linear-gradient(90deg,#FFD34E,#FF7A1A)", boxShadow: part > 0 ? "0 0 8px rgba(255,122,26,0.45)" : "none" }} />
+                style={{ transform: `scaleX(${part})`, background: "linear-gradient(90deg,#FFD34E,#FF7A1A)", boxShadow: part > 0 ? "none" : "none" }} />
             </span>
           );
         })}
@@ -655,7 +655,7 @@ function Sonnerie({ c, passages, partiel, setPartiel, correction, setCorrection,
         <div className={`${styles.temps} mt-4`}>
           <TexteAjuste plafond={120} texte={`TEMPS${NB}!`} style={{ ...MOT, fontVariationSettings: "'wdth' 125", lineHeight: 0.95, color: E.t1 }} />
         </div>
-        <div className="mt-6 rounded-[26px] bg-white px-5 py-5" style={{ boxShadow: "var(--ombre-pose)", border: "1px solid rgba(26,32,44,0.06)" }}>
+        <div className="mt-6 rounded-[26px] bg-white px-5 py-5" style={{ boxShadow: "none", border: "1px solid rgba(26,32,44,0.06)" }}>
           <p className="text-[13px] font-semibold" style={{ color: E.t2 }}>Un oubli ? Corrige le compte.</p>
           <div className="flex items-center justify-between mt-3">
             <button type="button" onClick={() => setCorrection(Math.max(0, n - 1))} aria-label="Un de moins"
@@ -699,7 +699,7 @@ function Sonnerie({ c, passages, partiel, setPartiel, correction, setCorrection,
       </p>
       <p className="text-[16px] mt-2" style={{ color: E.t2 }}>Déjà comptés{avec}.</p>
 
-      <div className="mt-4 rounded-[26px] bg-white px-5 py-4" style={{ boxShadow: "var(--ombre-pose)", border: "1px solid rgba(26,32,44,0.06)" }}>
+      <div className="mt-4 rounded-[26px] bg-white px-5 py-4" style={{ boxShadow: "none", border: "1px solid rgba(26,32,44,0.06)" }}>
         <p className="text-[13px] font-semibold" style={{ color: E.t2 }}>Tu étais aux {unite(enCours.exercice, 2)} du tour {toursFinis + 1}</p>
         <p className="text-[26px] leading-tight mt-1" style={{ ...MOT, color: E.t1 }}>{typo("Combien en as-tu faits ?")}</p>
         <div className="grid gap-2 mt-3" style={{ gridTemplateColumns: "repeat(6, minmax(0, 1fr))" }} role="radiogroup" aria-label="Répétitions faites">
@@ -711,7 +711,7 @@ function Sonnerie({ c, passages, partiel, setPartiel, correction, setCorrection,
                 style={{
                   ...CHIFFRE, aspectRatio: "1 / 1",
                   background: choisi ? DEGRADE : "#FFFFFF", color: choisi ? "#FFFFFF" : E.t1,
-                  border: choisi ? "none" : "1px solid rgba(26,32,44,0.12)", boxShadow: choisi ? "0 8px 20px -6px rgba(193,59,193,0.5)" : "none",
+                  border: choisi ? "none" : "1px solid rgba(26,32,44,0.12)", boxShadow: choisi ? "none" : "none",
                 }}>
                 {n}
               </button>

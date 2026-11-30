@@ -169,7 +169,7 @@ export default function TodayHero({
   /* Skeleton — même silhouette que la carte, aucune culpabilité d'attente */
   if (state === "loading" && photoVue) {
     return (
-      <Photo img={photoVue} fichier={photoVue} prioritaire style={{ height: 400, borderRadius: "var(--r-affiche)", boxShadow: "var(--ombre-pose)" }}>
+      <Photo img={photoVue} fichier={photoVue} prioritaire style={{ height: 400, borderRadius: "var(--r-affiche)", boxShadow: "none" }}>
         <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,8,20,0) 45%, rgba(10,8,20,0.55) 100%)" }} />
       </Photo>
     );
@@ -192,7 +192,7 @@ export default function TodayHero({
       initial={photoVue ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45 }}
       className="overflow-hidden relative"
-      style={{ minHeight: state === "seance" || state === "etape" || state === "parcours" ? 400 : 320, borderRadius: "var(--r-affiche)", boxShadow: "var(--ombre-pose)" }}
+      style={{ minHeight: state === "seance" || state === "etape" || state === "parcours" ? 400 : 320, borderRadius: "var(--r-affiche)", boxShadow: "none" }}
     >
       <Photo img={viz.img} pos={viz.pos} prioritaire style={{ position: "absolute", inset: 0 }} />
 
@@ -207,7 +207,7 @@ export default function TodayHero({
         </span>
         {state === "done" && (
           <span className="w-10 h-10 rounded-full flex items-center justify-center"
-            style={{ background: "linear-gradient(135deg,#4FE8B8,#1FBF8C)", boxShadow: "var(--ombre-pose)" }}>
+            style={{ background: "linear-gradient(135deg,#4FE8B8,#1FBF8C)", boxShadow: "none" }}>
             <Check size={18} strokeWidth={3.2} style={{ color: "#06281E" }} />
           </span>
         )}
@@ -233,7 +233,7 @@ export default function TodayHero({
               whileTap={{ scale: 0.97 }}
               onClick={onStart}
               className="w-full py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer text-[16px] font-extrabold text-white"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}
+              style={{ background: "#8B5CF6", boxShadow: "none" }}
             >
               <Play size={14} strokeWidth={2.5} fill="#fff" /> {recouvrement ? "La faire comme prévu" : <>C&apos;est parti</>}
             </motion.button>
@@ -292,7 +292,7 @@ export default function TodayHero({
               whileTap={{ scale: 0.97 }}
               onClick={onStart}
               className="w-full py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer text-[16px] font-extrabold text-white"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}
+              style={{ background: "#8B5CF6", boxShadow: "none" }}
             >
               <Play size={14} strokeWidth={2.5} fill="#fff" /> {recouvrement ? "La faire comme prévu" : <>C&apos;est parti</>}
             </motion.button>
@@ -353,7 +353,7 @@ export default function TodayHero({
               whileTap={{ scale: 0.97 }}
               onClick={parcours.prochain.genre === "seance" ? onStart : onTest}
               className="w-full py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer text-[16px] font-extrabold text-white"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}
+              style={{ background: "#8B5CF6", boxShadow: "none" }}
             >
               <Play size={14} strokeWidth={2.5} fill="#fff" /> {parcours.prochain.genre === "seance" ? <>C&apos;est parti</> : "Faire le test"}
             </motion.button>
@@ -514,7 +514,7 @@ export default function TodayHero({
               whileTap={{ scale: 0.97 }}
               onClick={onOrganise}
               className="w-full py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer text-[16px] font-extrabold text-white"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}
+              style={{ background: "#8B5CF6", boxShadow: "none" }}
             >
               ✦ Créer mon planning
             </motion.button>

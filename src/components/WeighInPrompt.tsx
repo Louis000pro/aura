@@ -121,7 +121,7 @@ export default function WeighInPrompt({ ouvert, onFermer }: {
             className="w-full md:max-w-sm rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] px-6 pt-3 md:pt-6"
             style={{
               background: "rgb(var(--surface-rgb))",
-              boxShadow: "0 -12px 40px rgba(0,0,0,0.14)",
+              boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)",
               paddingBottom: "calc(20px + env(safe-area-inset-bottom))",
             }}
           >
@@ -175,7 +175,7 @@ export default function WeighInPrompt({ ouvert, onFermer }: {
               onClick={save}
               disabled={saving || !valide}
               className="mt-5 w-full rounded-2xl py-3.5 text-[16px] font-semibold text-white disabled:opacity-50"
-              style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}
+              style={{ background: "#8B5CF6", boxShadow: "none" }}
             >
               {saving ? "Enregistrement…" : "Enregistrer"}
             </button>

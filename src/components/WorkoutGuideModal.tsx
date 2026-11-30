@@ -1390,13 +1390,13 @@ export default function WorkoutGuideModal({
           : "relative w-full sm:max-w-md rounded-t-[var(--r-feuille)] sm:rounded-[var(--r-feuille)] flex flex-col overflow-hidden"}
         style={tunnelActif ? {
           background: CLAIR.fond,
-          boxShadow: "0 -4px 60px rgba(0,0,0,0.3)",
+          boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)",
         } : {
-          background: isTunnel ? CLAIR.fond : "rgba(var(--surface-rgb),0.98)",
+          background: isTunnel ? CLAIR.fond : "rgb(var(--surface-rgb))",
           backdropFilter: "blur(24px)",
           boxShadow: isTunnel
-            ? "0 -4px 60px rgba(0,0,0,0.3)"
-            : "0 -4px 60px rgba(var(--accent-rgb),0.12), 0 0 0 1px rgba(var(--surface-rgb),0.9)",
+            ? "0 -10px 40px rgba(20, 16, 40, .12)"
+            : "0 -10px 40px rgba(20, 16, 40, .12), 0 0 0 1px rgba(var(--surface-rgb),0.9)",
           maxHeight: "94dvh",
         }}
       >
@@ -1434,7 +1434,7 @@ export default function WorkoutGuideModal({
                       style={{ background: done ? CLAIR.teal : CLAIR.piste }}>
                       {curSeg && (
                         <motion.span className="block h-full rounded-full"
-                          style={{ background: "linear-gradient(90deg,#8B5CF6,#C13BC1)" }}
+                          style={{ background: "#8B5CF6" }}
                           animate={{ width: `${fill}%` }} transition={{ duration: 0.5 }} />
                       )}
                     </span>
@@ -1579,7 +1579,7 @@ export default function WorkoutGuideModal({
                                   onPlus={() => setRepsSaisie({ emplacement: exerciseIdx, serie: setIdx, reps: crancherReps(repsCur, 1) })} />
                                 <button type="button" onClick={() => setEditReps(false)}
                                   className="ml-1 px-3.5 py-2 rounded-full text-[13px] font-bold cursor-pointer text-white"
-                                  style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)" }}>
+                                  style={{ background: "#8B5CF6" }}>
                                   OK
                                 </button>
                               </div>
@@ -1612,7 +1612,7 @@ export default function WorkoutGuideModal({
                           la série en cours le dépasse. Elle ne dit rien avant. */}
                       {battuCur && phase === "exercising" && (
                         <span className="inline-flex items-center gap-1.5 self-start mt-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold text-white"
-                          style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }}>
+                          style={{ background: "#8B5CF6" }}>
                           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.6 6.8L12 17l-5.6 3.5L8 13.7 3 9.3l6.4-.7z" /></svg>
                           Nouveau record · avant {valeurRecord(recordCur!.mesure, battuCur.avant)}
                         </span>
@@ -1629,7 +1629,7 @@ export default function WorkoutGuideModal({
                               style={{
                                 background: isDone ? "rgba(43,212,160,0.16)" : "transparent",
                                 border: isDone ? `1.5px solid ${CLAIR.teal}` : isCur ? "2px solid #8B5CF6" : "1.5px solid rgba(26,32,44,0.16)",
-                                boxShadow: isCur ? "0 0 10px rgba(139,92,246,0.35)" : "none",
+                                boxShadow: isCur ? "none" : "none",
                               }}>
                               {isDone && <Check size={10} strokeWidth={3.4} style={{ color: CLAIR.tealEncre }} />}
                             </span>
@@ -1725,7 +1725,7 @@ export default function WorkoutGuideModal({
                         transform: `scaleX(${restTotal > 0 ? Math.max(0, restCountdown) / restTotal : 0})`,
                         transition: "transform 1s linear",
                         background: "linear-gradient(90deg,#FF7A1A,#F5B120)",
-                        boxShadow: "0 0 10px rgba(255,122,26,0.4)",
+                        boxShadow: "none",
                       }} />
                   </div>
 
@@ -1759,7 +1759,7 @@ export default function WorkoutGuideModal({
                             <button onClick={() => setCorrection(null)} className="flex-1 py-3 rounded-xl text-[13px] font-semibold cursor-pointer"
                               style={{ color: CLAIR.t2, background: "rgba(26,32,44,0.05)" }}>Annuler</button>
                             <button onClick={enregistrerCorrection} className="flex-[2] py-3 rounded-xl text-[13px] font-bold cursor-pointer text-white"
-                              style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)" }}>
+                              style={{ background: "#8B5CF6" }}>
                               {restCountdown <= 0 ? "Enregistrer et reprendre" : "Enregistrer"}
                             </button>
                           </div>
@@ -1812,7 +1812,7 @@ export default function WorkoutGuideModal({
               {paused ? (
                 <motion.button whileTap={{ scale: 0.97 }} onClick={togglePause}
                   className="w-full h-[58px] rounded-[22px] flex items-center justify-center gap-2 font-extrabold text-[16px] cursor-pointer text-white"
-                  style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)", boxShadow: "0 10px 30px -6px rgba(193,59,193,0.45)" }}>
+                  style={{ background: "#8B5CF6", boxShadow: "none" }}>
                   <Play size={16} fill="#fff" aria-hidden="true" /> Reprendre
                 </motion.button>
               ) : phase === "resting" ? (
@@ -1829,7 +1829,7 @@ export default function WorkoutGuideModal({
               ) : phase === "exercising" && !isTimered ? (
                 <motion.button whileTap={{ scale: 0.97 }} onClick={() => completeSet("bouton")}
                   className="w-full h-[58px] rounded-[22px] flex items-center justify-center gap-2 font-extrabold text-[16px] cursor-pointer text-white"
-                  style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)", boxShadow: "0 10px 30px -6px rgba(193,59,193,0.45)" }}
+                  style={{ background: "#8B5CF6", boxShadow: "none" }}
                 >
                   {/* R3 · le bouton dit ce qui sera enregistré. */}
                   {declare && repsCur !== null ? libelleFait(repsCur, chargeCur, typeCharge) : "Série terminée ✓"}
@@ -1843,7 +1843,7 @@ export default function WorkoutGuideModal({
                     setAutoCountdown(0);
                   }}
                   className="w-full h-[58px] rounded-[22px] flex items-center justify-center gap-2 font-extrabold text-[16px] cursor-pointer text-white"
-                  style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)", boxShadow: "0 10px 30px -6px rgba(193,59,193,0.45)" }}
+                  style={{ background: "#8B5CF6", boxShadow: "none" }}
                 >
                   {isHiit && hiitSub === "work" ? "Passer l’effort" : "Valider ✓"}
                 </motion.button>
@@ -1914,7 +1914,7 @@ export default function WorkoutGuideModal({
                           )}
                           <button disabled={!changer.choisi} onClick={() => changer.choisi && appliquerRemplacement(ouvert, changer.choisi)}
                             className="w-full mt-4 py-4 rounded-2xl font-bold text-[16px] text-white cursor-pointer disabled:opacity-40"
-                            style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)" }}>
+                            style={{ background: "#8B5CF6" }}>
                             Remplacer
                           </button>
                         </div>
@@ -1959,7 +1959,7 @@ export default function WorkoutGuideModal({
                   {heroImage ? (
                     <img src={cheminDuGuide(heroImage, guide)} alt="" className="w-full h-full object-cover" style={{ objectPosition: "50% 28%" }} />
                   ) : (
-                    <div className="w-full h-full" style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }} />
+                    <div className="w-full h-full" style={{ background: "#8B5CF6" }} />
                   )}
                   <div className="absolute inset-0"
                     style={{ background: "var(--voile-affiche)" }} />
@@ -1977,7 +1977,7 @@ export default function WorkoutGuideModal({
                   </div>
                   <div className="absolute left-[18px] right-[18px] bottom-4">
                     <h2 className="font-black uppercase leading-[0.98] tracking-tight text-white"
-                      style={{ fontSize: 26, textShadow: "0 2px 14px rgba(0,0,0,0.45)" }}>{title}</h2>
+                      style={{ fontSize: 26, textShadow: "none" }}>{title}</h2>
                     {muscleSummary && (
                       <p className="text-[11px] font-extrabold tracking-[0.14em] mt-1.5" style={{ color: "#C9B8FF" }}>{muscleSummary}</p>
                     )}
@@ -2031,7 +2031,7 @@ export default function WorkoutGuideModal({
                       /* Les lignes d'un bloc se tiennent derrière un trait, sous leur en-tête. */
                       const style = {
                         borderTop: i > 0 && !enTete ? filet : "none",
-                        ...(bloc || emomSeul ? { paddingLeft: 10, boxShadow: "inset 2px 0 0 rgba(var(--accent-rgb),0.22)" } : {}),
+                        ...(bloc || emomSeul ? { paddingLeft: 10, boxShadow: "none" } : {}),
                       };
                       return (
                         <Fragment key={i}>
@@ -2212,7 +2212,7 @@ export default function WorkoutGuideModal({
                 whileTap={{ scale: 0.97 }}
                 onClick={lancerSeance}
                 className="w-full py-4 rounded-2xl flex items-center justify-center gap-2 font-bold text-[16px] cursor-pointer text-white"
-                style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)", boxShadow: "0 10px 30px -6px rgba(193,59,193,0.45)" }}
+                style={{ background: "#8B5CF6", boxShadow: "none" }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4.09 12.11a.6.6 0 0 0 .45 1h5.56l-1.1 8.89L17.91 11.9a.6.6 0 0 0-.45-1h-5.56z" /></svg>
                 C&apos;est parti
@@ -2276,7 +2276,7 @@ export default function WorkoutGuideModal({
                               finally { gardeEnCours.current = false; }
                             }}
                             className="flex-1 py-2.5 rounded-xl flex items-center justify-center gap-1.5 font-bold text-[13px] cursor-pointer text-white"
-                            style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)", boxShadow: "0 8px 22px -6px rgba(193,59,193,0.5)" }}>
+                            style={{ background: "#8B5CF6", boxShadow: "none" }}>
                             <Plus size={14} strokeWidth={2.6} /> {garde === "en_cours" ? "Un instant…" : "Garder la séance"}
                           </motion.button>
                           <motion.button whileTap={{ scale: 0.97 }}
@@ -2298,7 +2298,7 @@ export default function WorkoutGuideModal({
                     ne se propose qu'une fois gardée. */}
                 <motion.button whileTap={{ scale: 0.97 }} onClick={quitter}
                   className="w-full py-4 rounded-2xl flex items-center justify-center font-extrabold text-[16px] cursor-pointer text-white"
-                  style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}
+                  style={{ background: "#8B5CF6", boxShadow: "none" }}
                 >
                   Continuer
                 </motion.button>
@@ -2338,7 +2338,7 @@ export default function WorkoutGuideModal({
             <ExerciseDetailSheet exo={fiche} onClose={fermerFiche} action={
               <motion.button whileTap={{ scale: 0.97 }} onClick={fermerFiche}
                 className="w-full py-3.5 rounded-2xl text-[16px] font-bold cursor-pointer text-white"
-                style={{ background: "linear-gradient(100deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }}>
+                style={{ background: "#8B5CF6", boxShadow: "none" }}>
                 {phase === "intro" ? "Fermer" : "Revenir à la séance"}
               </motion.button>
             } />

@@ -65,7 +65,7 @@ function Billet({ bande, titre, sous, onClick }: { bande: React.CSSProperties; t
   return (
     <button type="button" onClick={onClick}
       className="flex-none flex items-stretch gap-[9px] text-left border-none cursor-pointer rounded-[14px]"
-      style={{ padding: "8px 12px 8px 9px", minHeight: 48, background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-pose)" }}>
+      style={{ padding: "8px 12px 8px 9px", minHeight: 48, background: "rgb(var(--surface-rgb))", boxShadow: "none" }}>
       <span aria-hidden className="rounded-[3px] flex-none" style={{ width: 5, ...bande }} />
       <span className="min-w-0">
         <b className="block text-[13px] font-bold leading-tight whitespace-nowrap" style={{ color: "var(--text-0)" }}>{titre}</b>

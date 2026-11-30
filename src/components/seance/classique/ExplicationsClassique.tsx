@@ -22,7 +22,7 @@ import { VisageGuide, AssistantSpark } from "@/components/AssistantMark";
 import { voix, type GuideRef } from "@/lib/guides";
 import { feuillePremiereFois, regleComplete, surtitre, typo, type Classique, type FormatClassique } from "@/lib/classiques";
 
-const DEGRADE = "linear-gradient(100deg,#8B5CF6,#C13BC1)";
+const DEGRADE = "linear-gradient(#8B5CF6, #8B5CF6)";
 const MOT: React.CSSProperties = { fontWeight: 900, fontVariationSettings: "var(--w-voix)" };
 const E = { t1: "#1F1B2E", t2: "#6B6580", lav: "#6B4BD6" };
 
@@ -99,7 +99,7 @@ export function FeuillePremiereFois({ classique: c, guide, ouverte, onFermer, on
             </div>
             <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={onFermer}
               className="w-full mt-5 flex items-center justify-center text-white font-bold text-[20px] cursor-pointer"
-              style={{ height: 58, borderRadius: 22, background: DEGRADE, boxShadow: "0 10px 30px -6px rgba(193,59,193,0.45)" }}>
+              style={{ height: 58, borderRadius: 22, background: DEGRADE, boxShadow: "none" }}>
               J’ai compris
             </motion.button>
             <button type="button" onClick={onRegle} className="w-full mt-1 min-h-[44px] text-[16px] font-bold cursor-pointer" style={{ color: E.lav }}>
@@ -160,7 +160,7 @@ export function PageRegle({ classique: c, ouverte, onFermer, onLancer }: {
               <div className="px-5 pb-6 pt-3 flex-shrink-0" style={{ borderTop: "1px solid rgba(31,27,46,0.08)" }}>
                 <motion.button type="button" whileTap={{ scale: 0.97 }} onClick={onLancer}
                   className="w-full flex items-center justify-center text-white font-bold text-[20px] cursor-pointer"
-                  style={{ height: 58, borderRadius: 22, background: DEGRADE, boxShadow: "0 10px 30px -6px rgba(193,59,193,0.45)" }}>
+                  style={{ height: 58, borderRadius: 22, background: DEGRADE, boxShadow: "none" }}>
                   C’est parti
                 </motion.button>
               </div>

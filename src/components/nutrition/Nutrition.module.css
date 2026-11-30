@@ -16,7 +16,7 @@
   border-radius: var(--r-affiche);
   background: var(--verre-carte);
   border: 1px solid var(--verre-carte-bord);
-  box-shadow: var(--verre-carte-ombre);
+  box-shadow: none;
   color: var(--text-0);
 }
 
@@ -28,7 +28,7 @@
   border-radius: var(--r-bloc);
   background: var(--verre-carte);
   border: 1px solid var(--verre-carte-bord);
-  box-shadow: var(--verre-carte-ombre);
+  box-shadow: none;
   color: var(--text-0);
   text-align: left;
 }
@@ -55,8 +55,8 @@
   min-height: 48px;
   padding: 0 20px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #8b5cf6, #c13bc1);
-  box-shadow: var(--ombre-action);
+  background: #8B5CF6;
+  box-shadow: none;
   color: #fff;
   font-size: 16px;
   font-weight: 700;
@@ -72,7 +72,7 @@
   border-radius: 10px;
   border: 4px solid var(--polaroid-bord);
   background: var(--polaroid-bord);
-  box-shadow: 0 10px 22px -10px rgba(45, 25, 90, 0.45);
+  box-shadow: none;
 }
 :global([data-theme="dark"]) .polaroid {
   --polaroid-bord: #2a2140;
@@ -89,7 +89,7 @@
   border-radius: 999px;
   background: var(--verre-carte);
   border: 1px solid var(--verre-carte-bord);
-  box-shadow: var(--verre-carte-ombre);
+  box-shadow: none;
   color: var(--text-0);
   cursor: pointer;
 }
@@ -110,8 +110,8 @@
 .puce[aria-checked="true"],
 .puce[aria-pressed="true"] {
   border-color: transparent;
-  background: linear-gradient(135deg, #8b5cf6, #c13bc1);
-  box-shadow: var(--ombre-action);
+  background: #8B5CF6;
+  box-shadow: none;
   color: #fff;
 }
 
@@ -135,7 +135,7 @@
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: var(--r-bloc);
-  box-shadow: var(--ombre-pose);
+  box-shadow: none;
   background: rgba(var(--accent-rgb), 0.1);
   text-align: left;
   cursor: pointer;

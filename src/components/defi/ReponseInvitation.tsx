@@ -65,7 +65,7 @@ export default function ReponseInvitation({ runId, moi, onFini }: {
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); void repondre(true); }}
           disabled={occupe !== null}
           className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-white disabled:opacity-60"
-          style={{ background: "linear-gradient(135deg, #8B5CF6, #C13BC1)" }}
+          style={{ background: "#8B5CF6" }}
         >
           {occupe === "oui" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           Accepter

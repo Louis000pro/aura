@@ -71,7 +71,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: linear-gradient(135deg, #8b5cf6, #c13bc1);
+  background: #8B5CF6;
   box-shadow: 0 0 0 2px var(--html-bg, #fff);
   color: #fff;
   font-size: 11px;

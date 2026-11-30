@@ -79,7 +79,7 @@ export default function EtatVideGuide({
             // Violet plein = l'action, partout dans l'app (système D).
             background: "linear-gradient(135deg,var(--violet-mid),var(--accent))",
             color: "#fff",
-            boxShadow: "0 8px 24px -8px rgba(var(--accent-rgb),0.7)",
+            boxShadow: "none",
           }}
         >
           {action.libelle}

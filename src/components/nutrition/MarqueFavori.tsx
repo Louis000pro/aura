@@ -8,7 +8,7 @@ export default function MarqueFavori({ taille = 30, ecart = 10 }: { taille?: num
   return (
     <span role="img" aria-label="Dans tes favoris"
       className="absolute flex items-center justify-center rounded-full"
-      style={{ top: ecart, right: ecart, width: taille, height: taille, background: "rgba(255,255,255,0.92)", boxShadow: "var(--ombre-pose)" }}>
+      style={{ top: ecart, right: ecart, width: taille, height: taille, background: "rgba(255,255,255,0.92)", boxShadow: "none" }}>
       <Heart size={Math.round(taille / 2)} strokeWidth={2.2} aria-hidden style={{ color: "#8B5CF6", fill: "#8B5CF6" }} />
     </span>
   );

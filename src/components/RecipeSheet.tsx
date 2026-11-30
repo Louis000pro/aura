@@ -167,7 +167,7 @@ export default function RecipeSheet({
                 aria-label={favori ? "Retirer de mes favoris" : "Mettre dans mes favoris"}
                 className="absolute top-3 right-3 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
                 style={favori
-                  ? { background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", boxShadow: "var(--ombre-action)" }
+                  ? { background: "#8B5CF6", boxShadow: "none" }
                   : { background: "rgba(20,12,24,0.42)", backdropFilter: "blur(6px)" }}>
                 <Heart size={19} strokeWidth={2.2} aria-hidden style={{ color: "#fff", fill: favori ? "#fff" : "transparent" }} />
               </button>
@@ -218,7 +218,7 @@ export default function RecipeSheet({
               <span className="text-[16px] font-semibold tabular-nums" style={{ color: "var(--text-1)", minWidth: 16, textAlign: "center" }}>{portions}</span>
               <button onClick={() => setPortions((p) => Math.min(12, p + 1))} aria-label="Plus"
                 className="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer"
-                style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)" }}>
+                style={{ background: "#8B5CF6" }}>
                 <Plus size={14} strokeWidth={2.5} style={{ color: "#fff" }} />
               </button>
             </div>
@@ -281,7 +281,7 @@ export default function RecipeSheet({
         <div className="flex gap-2 px-5 pt-3" style={{ borderTop: "1px solid rgba(var(--violet-mid-rgb),0.35)", paddingBottom: "calc(0.9rem + env(safe-area-inset-bottom))" }}>
           <button onClick={() => { onLog({ name: recipe.nom, calories: recipe.calories, proteins: recipe.proteins, carbs: recipe.carbs, fats: recipe.fats }); onClose(); }}
             className="flex-1 py-3 rounded-2xl text-[16px] font-semibold cursor-pointer flex items-center justify-center gap-2"
-            style={{ background: "linear-gradient(135deg,#8B5CF6,#C13BC1)", color: "#fff", boxShadow: "var(--ombre-action)" }}>
+            style={{ background: "#8B5CF6", color: "#fff", boxShadow: "none" }}>
             <Check size={17} strokeWidth={2.5} /> Je fais ça
           </button>
           {hasOther && onOther && (

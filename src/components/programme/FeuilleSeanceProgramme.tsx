@@ -79,7 +79,7 @@ export default function FeuilleSeanceProgramme({ etape, ctx, lignes, tousLes, ce
         {!ajout && (
           <button type="button" onClick={() => void enregistrer()} disabled={envoi}
             className="px-4 py-2 rounded-full text-[13px] font-bold border-none cursor-pointer"
-            style={{ background: texte ? "linear-gradient(135deg,#8B5CF6,#C13BC1)" : "rgba(var(--text-3-rgb),0.14)", color: texte ? "#fff" : "var(--text-2)" }}>
+            style={{ background: texte ? "#8B5CF6" : "rgba(var(--text-3-rgb),0.14)", color: texte ? "#fff" : "var(--text-2)" }}>
             {texte ? "Enregistrer" : "Fermer"}
           </button>
         )}
@@ -166,7 +166,7 @@ export default function FeuilleSeanceProgramme({ etape, ctx, lignes, tousLes, ce
                                 <button key={a.cle} type="button"
                                   onClick={() => changer(i, (x) => ({ ...x, exercice_cle: a.cle, exercice_nom: a.nom, charge_type: a.chargeType ?? x.charge_type }))}
                                   className="flex-none flex flex-col items-center gap-1 p-2 rounded-2xl border-none cursor-pointer"
-                                  style={{ width: 92, background: "rgba(var(--surface-rgb),1)", boxShadow: "var(--ombre-pose)" }}>
+                                  style={{ width: 92, background: "rgba(var(--surface-rgb),1)", boxShadow: "none" }}>
                                   <ExerciseThumb name={a.nom} size={52} />
                                   <span className="text-[11px] leading-tight text-center" style={{ color: "var(--text-0)" }}>{a.nom}</span>
                                 </button>

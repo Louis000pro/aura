@@ -13,9 +13,9 @@ import { lockBodyModal } from "@/lib/bodyModal";
 /* Le violet → magenta est l'action, partout (système D). Le bouton qui
    n'est pas encore prêt reste neutre, sans dégradé. */
 const ACTION: React.CSSProperties = {
-  background: "linear-gradient(135deg,#8B5CF6,#C13BC1)",
+  background: "#8B5CF6",
   color: "#fff",
-  boxShadow: "var(--ombre-action)",
+  boxShadow: "none",
 };
 const ACTION_ATTENTE: React.CSSProperties = { ...ACTION, opacity: 0.75 };
 const SECONDAIRE: React.CSSProperties = {
@@ -97,10 +97,10 @@ export default function ManualModal({ onClose, onAdd, typeInitial }: {
         transition={{ type: "spring", damping: 26, stiffness: 280 }}
         className="w-full max-w-sm rounded-3xl p-5 overflow-x-hidden"
         style={{
-          background: "rgba(var(--surface-rgb),0.96)",
+          background: "rgb(var(--surface-rgb))",
           backdropFilter: "blur(12px)",
           border: "1px solid rgba(var(--surface-rgb),0.9)",
-          boxShadow: "var(--ombre-flottant)",
+          boxShadow: "none",
           maxHeight: "90dvh",
           overflowY: "auto",
         }}
