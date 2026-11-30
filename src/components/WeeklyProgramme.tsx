@@ -16,6 +16,7 @@ import {
   weekDatesForOffset, weekOffsetOf, weekdayIndex, todayWeekIndex, parDate, principale, supplements,
   type PlanningDay, type GenInput, type CycleSemaine,
 } from "@/lib/planning";
+import { FENETRE } from "@/lib/animationsFenetre";
 
 /** Nombre max de semaines en avant qu'on autorise à consulter. */
 const MAX_WEEK_AHEAD = 6;
@@ -110,11 +111,10 @@ function ExerciseTutorial({ exercise, onClose }: { exercise: string; onClose: ()
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       onClick={onClose}
       className="fixed inset-0 z-[120] flex items-center justify-center px-4"
-      style={{ background: "rgba(40,30,70,0.55)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(40,30,70,.6)" }}
     >
       <motion.div
-        initial={{ opacity: 0, y: 24, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: 0.97 }}
-        transition={{ type: "spring", damping: 28, stiffness: 280 }}
+        {...FENETRE}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-md rounded-3xl overflow-hidden"
         style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none" }}

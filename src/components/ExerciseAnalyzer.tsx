@@ -6,6 +6,7 @@ import {
   Camera, CameraOff, Play, Square, RotateCcw,
   TrendingUp, Target, Zap, CheckCircle, AlertTriangle, XCircle, Loader2,
 } from "lucide-react";
+import { FENETRE } from "@/lib/animationsFenetre";
 
 /* ─── Types ─────────────────────────────────────────────────────── */
 type Landmark   = { x: number; y: number; z: number; visibility?: number };
@@ -457,7 +458,7 @@ export default function ExerciseAnalyzer() {
         {/* Overlay démarrage / erreur */}
         {!running && !loading && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3"
-            style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)" }}>
+            style={{ background: "rgba(0,0,0,.65)" }}>
             {camError ? (
               <>
                 <CameraOff size={26} style={{ color: "#F87171" }} />
@@ -611,12 +612,11 @@ export default function ExerciseAnalyzer() {
           <motion.div
             className="fixed inset-0 z-[9998] flex items-center justify-center px-5"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            style={{ background: "rgba(30,24,60,0.55)", backdropFilter: "blur(8px)" }}
+            style={{ background: "rgba(30,24,60,.6)" }}
             onClick={() => setShowPlacement(false)}
           >
             <motion.div onClick={(e) => e.stopPropagation()}
-              initial={{ scale: 0.9, y: 24, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }} transition={{ type: "spring", damping: 22, stiffness: 300 }}
+              {...FENETRE}
               className="w-full max-w-sm rounded-[26px] p-6 text-center"
               style={{ background: "rgb(var(--surface-rgb))", boxShadow: "none" }}
             >

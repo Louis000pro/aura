@@ -3,6 +3,7 @@ import { Archivo, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import MainWrapper from "@/components/MainWrapper";
+import ConfigMouvement from "@/components/ConfigMouvement";
 import { AuthProvider } from "@/context/AuthContext";
 import RappelProfil from "@/components/RappelProfil";
 import GardeGuide from "@/components/GardeGuide";
@@ -227,8 +228,11 @@ export default function RootLayout({
             le paint. Priorité au réglage manuel (Paramètres → vaiiya-quality) ;
             sinon mode auto = détection de l'appareil (m = Go RAM, c = cœurs CPU,
             ou préférence système « réduire les animations »). Le CSS + l'orbe
-            s'allègent en conséquence. Seuils auto à garder synchro avec perfMode.ts. */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var q;try{q=localStorage.getItem('vaiiya-quality');}catch(e){}var lite;if(q==='high'){lite=false;}else if(q==='lite'){lite=true;}else{var n=navigator,m=n.deviceMemory,c=n.hardwareConcurrency,r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;lite=!!(r||(typeof m==='number'&&m<=4)||(typeof c==='number'&&c<=4));}if(lite){document.documentElement.classList.add('perf-lite');}}catch(e){}})();` }} />
+            s'allègent en conséquence. Seuils auto à garder synchro avec perfMode.ts.
+            Le second bout (2026-11-30) écoute `touchstart` sans rien faire : sur
+            iPhone, Safari n'applique `:active` (le retour au toucher des boutons)
+            que si une page écoute le toucher. Passif, il ne retarde aucun geste. */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var q;try{q=localStorage.getItem('vaiiya-quality');}catch(e){}var lite;if(q==='high'){lite=false;}else if(q==='lite'){lite=true;}else{var n=navigator,m=n.deviceMemory,c=n.hardwareConcurrency,r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;lite=!!(r||(typeof m==='number'&&m<=4)||(typeof c==='number'&&c<=4));}if(lite){document.documentElement.classList.add('perf-lite');}}catch(e){}})();(function(){try{document.addEventListener('touchstart',function(){},{passive:true});}catch(e){}})();` }} />
 
         {/* UNE APP OUVERTE NE MÉLANGE JAMAIS DEUX VERSIONS (2026-10-27).
             Voir `DEPLOIEMENT` dans next.config.ts : chaque réponse porte la
@@ -419,6 +423,7 @@ export default function RootLayout({
       <body className="min-h-full notranslate" translate="no">
         {/* Voile léger derrière la barre d'état (lisibilité de l'horloge en mode plein écran) */}
         <div aria-hidden style={{ position: "fixed", top: 0, left: 0, right: 0, height: "env(safe-area-inset-top)", zIndex: 1, pointerEvents: "none", background: "linear-gradient(to bottom, rgba(45,33,80,0.18), transparent)" }} />
+        <ConfigMouvement>
         <AuthProvider>
           <PresenceDuJour />
           {/* ⚠️ `GuideProvider` ENGLOBE `AssistantProvider`, et l'ordre n'est
@@ -471,6 +476,7 @@ export default function RootLayout({
           </AssistantProvider>
           </GuideProvider>
         </AuthProvider>
+        </ConfigMouvement>
         <Analytics />
         <SpeedInsights />
       </body>

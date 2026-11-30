@@ -78,7 +78,7 @@ export default function ExerciseLibrarySheet({
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[104] flex items-end md:items-center justify-center md:px-4"
-      style={{ background: "rgba(0,0,0,0.35)", backdropFilter: "blur(6px)" }}
+      style={{ background: "rgba(0,0,0,.47)" }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
       <motion.div

@@ -14,6 +14,7 @@ import { AssistantSpark } from "@/components/AssistantMark";
 import MacroTiles from "@/components/MacroTiles";
 import { MEAL_META, heureMaintenant, type MealType, type MealEntry } from "@/lib/repas";
 import { lockBodyModal } from "@/lib/bodyModal";
+import { FENETRE } from "@/lib/animationsFenetre";
 
 type AnalysisResult = {
   foodName: string;
@@ -183,14 +184,11 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[100] flex items-end md:items-center justify-center px-4 pb-6 md:pb-0"
-      style={{ background: "rgba(var(--tint-violet-rgb),0.5)", backdropFilter: "blur(16px)" }}
+      style={{ background: "rgba(var(--tint-violet-rgb),.72)" }}
       onClick={onClose}>
 
       <motion.div
-        initial={{ opacity: 0, y: 50, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 30 }}
-        transition={{ type: "spring", damping: 26, stiffness: 280 }}
+        {...FENETRE}
         className="w-full max-w-sm rounded-3xl overflow-x-hidden"
         style={CARD_STYLE}
         onClick={e => e.stopPropagation()}>
@@ -228,7 +226,7 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
             {/* SELECT — viseur immersif (tap = caméra) */}
             {phase === "select" && (
               <motion.div key="select"
-                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
                 {error && (
                   <div className="mb-3 px-3 py-2.5 rounded-2xl text-[13px] font-medium"
                     style={{ background: "rgba(242,109,109,0.12)", color: "#F2685F", border: "1px solid rgba(242,109,109,0.28)" }}>
@@ -319,7 +317,7 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
             {/* ANALYZING — l'IA regarde (balayage lumineux) */}
             {phase === "analyzing" && (
               <motion.div key="analyzing"
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}
                 className="flex flex-col gap-4">
                 {photoUrl && (
                   <div className="w-full rounded-2xl overflow-hidden relative" style={{ height: 300 }}>
@@ -327,10 +325,12 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
                     <img loading="lazy" decoding="async" src={photoUrl} alt="repas" className="w-full h-full object-cover" />
                     <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,rgba(var(--voile-photo-rgb),0.05),rgba(var(--voile-photo-rgb),0.5))" }} />
                     {/* balayage */}
-                    <motion.div className="absolute left-0 right-0"
-                      style={{ height: 56, background: "linear-gradient(180deg,transparent,rgba(139,92,246,0.55) 60%,transparent)", boxShadow: "none" }}
-                      animate={{ top: ["4%", "82%", "4%"] }}
-                      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }} />
+                    <motion.div className="absolute inset-0 pointer-events-none"
+                      animate={{ transform: ["translateY(4%)", "translateY(82%)", "translateY(4%)"] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}>
+                      <div className="absolute left-0 right-0 top-0"
+                        style={{ height: 56, background: "linear-gradient(180deg,transparent,rgba(139,92,246,0.55) 60%,transparent)", boxShadow: "none" }} />
+                    </motion.div>
                     <div className="absolute left-0 right-0 flex items-center justify-center gap-2" style={{ bottom: 16 }}>
                       <motion.div animate={{ rotate: 360 }} transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}>
                         <AssistantSpark px={16} />
@@ -353,7 +353,7 @@ export default function PhotoAnalysisModal({ onClose, onAdd, onBack, typeInitial
             {/* RESULT */}
             {phase === "result" && editData && (
               <motion.div key="result"
-                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}
                 className="flex flex-col gap-3">
 
                 {photoUrl && (

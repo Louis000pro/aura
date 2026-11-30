@@ -286,7 +286,7 @@ export default function AdaptationSheet({
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[100] flex items-end md:items-center justify-center md:px-4"
-      style={{ background: "rgba(12,8,22,0.5)", backdropFilter: "blur(3px)" }}
+      style={{ background: "rgba(12,8,22,.6)" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <PanneauFeuille

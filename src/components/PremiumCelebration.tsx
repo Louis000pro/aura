@@ -35,7 +35,7 @@ export default function PremiumCelebration({ onClose }: { onClose: () => void })
       className="fixed inset-0 z-[9999] flex items-center justify-center px-6 overflow-hidden"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
-      style={{ background: "radial-gradient(circle at 50% 40%, rgba(76,52,140,0.72) 0%, rgba(35,24,66,0.88) 100%)", backdropFilter: "blur(6px)" }}
+      style={{ background: "radial-gradient(circle at 50% 40%, rgba(76,52,140,.72) 0%, rgba(35,24,66,0.88) 100%)" }}
       onClick={() => onClose()}
     >
       {/* Rayons lumineux */}
@@ -113,9 +113,9 @@ export default function PremiumCelebration({ onClose }: { onClose: () => void })
             className="relative w-full py-3.5 rounded-2xl text-[16px] font-bold text-white cursor-pointer overflow-hidden"
             style={{ background: "linear-gradient(135deg,#A78BFA,#7C5CFA)", boxShadow: "0 10px 28px rgba(124,92,250,0.45)" }}
             initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
-            <motion.span className="absolute top-0 bottom-0 w-1/3 pointer-events-none"
+            <motion.span className="absolute top-0 bottom-0 left-0 w-1/3 pointer-events-none"
               style={{ background: "linear-gradient(105deg, transparent, rgba(255,255,255,0.55), transparent)" }}
-              animate={{ left: ["-40%", "140%"] }} transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 1.2, ease: "easeInOut" }} />
+              animate={{ transform: ["translateX(-120%)", "translateX(420%)"] }} transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 1.2, ease: "easeInOut" }} />
             <span className="relative">Voir ce qui est débloqué</span>
           </motion.button>
         </div>

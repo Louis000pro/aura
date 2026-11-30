@@ -64,7 +64,7 @@ export default function GeneratedRecipeSheet({
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           className="fixed inset-0 z-[110] flex items-end md:items-center justify-center px-4"
-          style={{ background: "rgba(0,0,0,0.25)", backdropFilter: "blur(8px)" }}
+          style={{ background: "rgba(0,0,0,.37)" }}
           onClick={onClose}
         >
           <PanneauFeuille

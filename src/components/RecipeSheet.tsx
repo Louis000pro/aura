@@ -102,7 +102,7 @@ export default function RecipeSheet({
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[110] flex items-end md:items-center justify-center"
-      style={{ background: "rgba(0,0,0,0.4)", backdropFilter: "blur(6px)" }}
+      style={{ background: "rgba(0,0,0,.52)" }}
       onClick={onClose}
     >
       <PanneauFeuille

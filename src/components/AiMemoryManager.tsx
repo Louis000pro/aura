@@ -88,7 +88,7 @@ export default function AiMemoryManager({ onClose }: { onClose: () => void }) {
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center px-4 pb-0 md:pb-0"
-      style={{ background: "rgba(0,0,0,0.25)", backdropFilter: "blur(10px)" }}
+      style={{ background: "rgba(0,0,0,.37)" }}
       onClick={onClose}
     >
       <motion.div
@@ -132,8 +132,8 @@ export default function AiMemoryManager({ onClose }: { onClose: () => void }) {
             style={{ background: active ? "#8B5CF6" : "rgba(var(--violet-mid-rgb),0.45)" }}
           >
             <span
-              className="absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all"
-              style={{ left: active ? 22 : 2, boxShadow: "none" }}
+              className="absolute top-0.5 w-5 h-5 rounded-full bg-white transition-transform"
+              style={{ left: 2, transform: `translateX(${active ? 20 : 0}px)`, boxShadow: "none" }}
             />
           </button>
         </div>

@@ -1379,7 +1379,7 @@ export default function WorkoutGuideModal({
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center"
-      style={{ background: "rgba(8,5,16,0.62)", backdropFilter: "blur(12px)" }}
+      style={{ background: "rgba(8,5,16,.62)" }}
     >
       {introOuverte && guide && <IntroSeance guide={guide} onFin={finIntro} />}
       <motion.div
@@ -1434,8 +1434,9 @@ export default function WorkoutGuideModal({
                       style={{ background: done ? CLAIR.teal : CLAIR.piste }}>
                       {curSeg && (
                         <motion.span className="block h-full rounded-full"
-                          style={{ background: "#8B5CF6" }}
-                          animate={{ width: `${fill}%` }} transition={{ duration: 0.5 }} />
+                          style={{ background: "#8B5CF6", width: "100%" }}
+                          initial={false}
+                          animate={{ clipPath: `inset(0 ${100 - fill}% 0 0 round 99px)` }} transition={{ duration: 0.5 }} />
                       )}
                     </span>
                   );

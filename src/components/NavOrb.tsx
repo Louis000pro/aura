@@ -131,8 +131,11 @@ export default function NavOrb({ size = 48, glyph }: { size?: number; glyph?: nu
               <motion.span key="rec" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
                 className="flex items-end gap-[2px]">
                 {voice.levels.map((lvl, i) => (
-                  <motion.span key={i} className="block w-[2px] rounded-full" style={{ background: "var(--accent)" }}
-                    animate={{ height: `${Math.max(5, lvl * (px * 0.65))}px` }} transition={{ duration: 0.08, ease: "linear" }} />
+                  <motion.span key={i} className="block w-[2px] rounded-full"
+                    /* Une barre pleine qui s’étire (scaleY) au lieu d’une hauteur qui change :
+                       le vumètre bouge douze fois par seconde, sans mise en page. */
+                    style={{ background: "var(--accent)", height: px * 0.65, originY: 1 }}
+                    animate={{ scaleY: Math.max(5, lvl * (px * 0.65)) / (px * 0.65) }} transition={{ duration: 0.08, ease: "linear" }} />
                 ))}
               </motion.span>
             ) : processing ? (

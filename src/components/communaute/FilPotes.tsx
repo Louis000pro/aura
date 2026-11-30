@@ -299,7 +299,7 @@ export default function FilPotes({ moi, monPseudo, monAvatar, onAjouterAmi }: {
           </span>
           <span aria-hidden className="relative h-6 w-10 flex-shrink-0 rounded-full transition-colors"
             style={{ background: montrer ? "#8B5CF6" : "rgba(var(--text-3-rgb), .3)" }}>
-            <span className="absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all" style={{ left: montrer ? 18 : 2 }} />
+            <span className="absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform" style={{ left: 2, transform: `translateX(${montrer ? 16 : 0}px)` }} />
           </span>
         </button>
       )}

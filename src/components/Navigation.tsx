@@ -96,6 +96,7 @@ function BulleNavigation({ pathname }: { pathname: string }) {
   const bulle = useRef<HTMLSpanElement>(null);
   const cible = useRef<number | null>(null);
   const glissement = useRef<Animation | null>(null);
+  const arrondi = useRef<Animation | null>(null);
 
   useLayoutEffect(() => {
     const pastille = bulle.current;
@@ -108,6 +109,8 @@ function BulleNavigation({ pathname }: { pathname: string }) {
       if (!onglet || !barre.offsetWidth) {
         glissement.current?.cancel();
         glissement.current = null;
+        arrondi.current?.cancel();
+        arrondi.current = null;
         cible.current = null;
         pastille.hidden = true;
         return;
@@ -135,13 +138,27 @@ function BulleNavigation({ pathname }: { pathname: string }) {
       const rayon = direction > 0 ? "66% 38% 40% 64% / 54% 48% 52% 46%" : "38% 66% 64% 40% / 48% 54% 46% 52%";
       const forme = (x: number, largeur: number, hauteur: number, inclinaison: number) =>
         `${pose(x)} scale(${largeur},${hauteur}) skewX(${inclinaison}deg)`;
+      /* ⚠️ DEUX ANIMATIONS, PAS UNE (2026-11-30). Un `border-radius` mêlé au
+         `transform` dans les mêmes images clés fait tourner TOUT le glissement
+         sur le fil principal, qui est justement occupé à dessiner la nouvelle
+         page à cet instant : la pastille saccadait. Seule, l'animation du
+         `transform` passe au compositeur et glisse quoi que fasse la page. */
+      const reglage = { duration: Math.min(490, 365 + Math.abs(distance) * .35), easing: "cubic-bezier(.23,.56,.30,1)" };
       glissement.current = pastille.animate([
-        { transform: transformation === "none" ? pose(depart) : transformation, borderRadius: rayonInitial },
-        { transform: forme(depart + distance * .22, extension, .76, -direction * 6), borderRadius: rayon, offset: .26 },
-        { transform: forme(depart + distance * .76, extension - .12, .86, -direction * 2), borderRadius: rayon, offset: .58 },
-        { transform: forme(arrivee + direction * 3, .94, 1.035, 0), borderRadius: "999px", offset: .84 },
-        { transform: pose(arrivee), borderRadius: "999px" },
-      ], { duration: Math.min(490, 365 + Math.abs(distance) * .35), easing: "cubic-bezier(.23,.56,.30,1)" });
+        { transform: transformation === "none" ? pose(depart) : transformation },
+        { transform: forme(depart + distance * .22, extension, .76, -direction * 6), offset: .26 },
+        { transform: forme(depart + distance * .76, extension - .12, .86, -direction * 2), offset: .58 },
+        { transform: forme(arrivee + direction * 3, .94, 1.035, 0), offset: .84 },
+        { transform: pose(arrivee) },
+      ], reglage);
+      arrondi.current?.cancel();
+      arrondi.current = pastille.animate([
+        { borderRadius: rayonInitial },
+        { borderRadius: rayon, offset: .26 },
+        { borderRadius: rayon, offset: .58 },
+        { borderRadius: "999px", offset: .84 },
+        { borderRadius: "999px" },
+      ], reglage);
     }
 
     positionner(true);
@@ -150,13 +167,13 @@ function BulleNavigation({ pathname }: { pathname: string }) {
     return () => observation.disconnect();
   }, [pathname]);
 
-  useEffect(() => () => glissement.current?.cancel(), []);
+  useEffect(() => () => { glissement.current?.cancel(); arrondi.current?.cancel(); }, []);
 
   return <span ref={bulle} className="vy-nav-liquid-active" aria-hidden="true" hidden />;
 }
 
 function OngletNav({
-  href, label, icon: Icon, sub, mobile, tourAnchor, pathname, progMenu, setProgMenu, pastille = null,
+  href, label, icon: Icon, sub, mobile, tourAnchor, pathname, progMenu, setProgMenu, pastille = null, onViser,
 }: {
   href: string; label: string; icon: LucideIcon;
   sub?: { href: string; label: string; icon?: LucideIcon }[];
@@ -167,14 +184,22 @@ function OngletNav({
   setProgMenu: (ouvert: boolean) => void;
   /** « 1 » à « 9 », puis « 9+ » ; `null` = rien à montrer. */
   pastille?: string | null;
+  /** Prévenu au toucher, AVANT que la page change : l'onglet s'allume tout de suite. */
+  onViser?: (href: string) => void;
 }) {
   const isProgActive = pathname === "/progression";
   const isActive = sub ? isProgActive : pathname === href;
   const badge    = pastille;
+  /* Un clic ordinaire (pas le bouton du milieu, ni Ctrl ou Cmd, qui ouvrent un
+     autre onglet du navigateur) allume l'onglet visé tout de suite. */
+  const viser = (e: React.MouseEvent) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    onViser?.(href);
+  };
 
   if (mobile) {
     return (
-      <Link href={href} className="flex-1" aria-label={badge ? `${label}, ${badge} nouveautés` : label} aria-current={isActive ? "page" : undefined} data-tour-anchor={tourAnchor}>
+      <Link href={href} onClick={viser} className="flex-1" aria-label={badge ? `${label}, ${badge} nouveautés` : label} aria-current={isActive ? "page" : undefined} data-tour-anchor={tourAnchor}>
         <motion.div
           className="vy-nav-liquid-tab flex h-12 items-center justify-center cursor-pointer relative"
           whileTap={{ scale: 0.88 }} transition={{ duration: 0.12 }}
@@ -204,7 +229,7 @@ function OngletNav({
       <div className="relative"
         onMouseEnter={() => setProgMenu(true)}
         onMouseLeave={() => setProgMenu(false)}>
-        <Link href={href} aria-label={label} data-tour-anchor={tourAnchor}>
+        <Link href={href} onClick={viser} aria-label={label} data-tour-anchor={tourAnchor}>
           <motion.div
             className="relative flex items-center justify-center w-10 h-10 rounded-2xl cursor-pointer mx-auto"
             whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.88 }}
@@ -258,7 +283,7 @@ function OngletNav({
   }
 
   return (
-    <Link href={href} aria-label={badge ? `${label}, ${badge} nouveautés` : label} data-tour-anchor={tourAnchor}>
+    <Link href={href} onClick={viser} aria-label={badge ? `${label}, ${badge} nouveautés` : label} data-tour-anchor={tourAnchor}>
       <motion.div
         className="relative flex items-center justify-center w-10 h-10 rounded-2xl cursor-pointer mx-auto"
         whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.88 }}
@@ -297,6 +322,23 @@ export default function Navigation() {
   const [userMenu,    setUserMenu]    = useState(false);
   const [progMenu,    setProgMenu]    = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
+
+  /* ── L'onglet s'allume AU TOUCHER, pas à l'arrivée de la page (2026-11-30).
+     Avant, la pastille ne bougeait qu'une fois la nouvelle page rendue : rien
+     ne répondait au doigt pendant ce temps, et le glissement démarrait pile
+     quand le téléphone était le plus occupé. On retient l'onglet visé avec la
+     page d'où il a été touché : dès que la page change, `pathname` reprend la
+     main tout seul ; si la navigation n'aboutit pas, on oublie après 4 s. ── */
+  const [vise, setVise] = useState<{ depuis: string; href: string } | null>(null);
+  const actif = vise && vise.depuis === pathname ? vise.href : pathname;
+  const viserOnglet = (href: string) => {
+    if (href !== pathname) setVise({ depuis: pathname, href });
+  };
+  useEffect(() => {
+    if (!vise) return;
+    const oubli = setTimeout(() => setVise(null), 4000);
+    return () => clearTimeout(oubli);
+  }, [vise]);
 
   /* ── Fermer le menu user si clic extérieur ── */
   useEffect(() => {
@@ -508,11 +550,11 @@ export default function Navigation() {
         <div
           className="vy-nav-liquid relative flex items-center justify-around rounded-full"
         >
-          <BulleNavigation pathname={pathname} />
+          <BulleNavigation pathname={actif} />
           {/* 1. Accueil */}
-          <OngletNav pathname={pathname} progMenu={progMenu} setProgMenu={setProgMenu} href={TABS[0].href} label={TABS[0].label} icon={TABS[0].icon} sub={TABS[0].sub} mobile tourAnchor={TABS[0].tourAnchor} />
+          <OngletNav pathname={actif} onViser={viserOnglet} progMenu={progMenu} setProgMenu={setProgMenu} href={TABS[0].href} label={TABS[0].label} icon={TABS[0].icon} sub={TABS[0].sub} mobile tourAnchor={TABS[0].tourAnchor} />
           {/* 2. Progression */}
-          <OngletNav pathname={pathname} progMenu={progMenu} setProgMenu={setProgMenu} href={TABS[1].href} label={TABS[1].label} icon={TABS[1].icon} sub={TABS[1].sub} mobile tourAnchor={TABS[1].tourAnchor} />
+          <OngletNav pathname={actif} onViser={viserOnglet} progMenu={progMenu} setProgMenu={setProgMenu} href={TABS[1].href} label={TABS[1].label} icon={TABS[1].icon} sub={TABS[1].sub} mobile tourAnchor={TABS[1].tourAnchor} />
 
           {/* 3. Assistant — glyphe SVG, colonne calquée sur celle des onglets
                 (glyphe + hauteur de libellé réservée) → centres alignés. */}
@@ -521,9 +563,9 @@ export default function Navigation() {
           </div>
 
           {/* 4. Nutrition */}
-          <OngletNav pathname={pathname} progMenu={progMenu} setProgMenu={setProgMenu} href={TABS[2].href} label={TABS[2].label} icon={TABS[2].icon} sub={TABS[2].sub} mobile tourAnchor={TABS[2].tourAnchor} />
+          <OngletNav pathname={actif} onViser={viserOnglet} progMenu={progMenu} setProgMenu={setProgMenu} href={TABS[2].href} label={TABS[2].label} icon={TABS[2].icon} sub={TABS[2].sub} mobile tourAnchor={TABS[2].tourAnchor} />
           {/* 5. Communauté */}
-          <OngletNav pathname={pathname} progMenu={progMenu} setProgMenu={setProgMenu} href={TABS[3].href} label={TABS[3].label} icon={TABS[3].icon} sub={TABS[3].sub} mobile tourAnchor={TABS[3].tourAnchor} pastille={pastilleCommunaute} />
+          <OngletNav pathname={actif} onViser={viserOnglet} progMenu={progMenu} setProgMenu={setProgMenu} href={TABS[3].href} label={TABS[3].label} icon={TABS[3].icon} sub={TABS[3].sub} mobile tourAnchor={TABS[3].tourAnchor} pastille={pastilleCommunaute} />
         </div>
       </nav>
       )}
@@ -542,7 +584,7 @@ export default function Navigation() {
         >
           {/* Icônes de navigation */}
           {TABS.map(({ href, label, icon, sub, tourAnchor }) => (
-            <OngletNav pathname={pathname} progMenu={progMenu} setProgMenu={setProgMenu} key={href} href={href} label={label} icon={icon} sub={sub} tourAnchor={tourAnchor} pastille={href === "/communaute" ? pastilleCommunaute : null} />
+            <OngletNav pathname={actif} onViser={viserOnglet} progMenu={progMenu} setProgMenu={setProgMenu} key={href} href={href} label={label} icon={icon} sub={sub} tourAnchor={tourAnchor} pastille={href === "/communaute" ? pastilleCommunaute : null} />
           ))}
 
           {/* Assistant — glyphe SVG dans une case 40px comme les pastilles d'onglet */}

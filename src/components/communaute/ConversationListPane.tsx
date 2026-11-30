@@ -9,7 +9,7 @@
    social vide qu'on a supprimé le 20 juillet.
    ───────────────────────────────────────────────────────────── */
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useDeferredValue } from "react";
 import { ecrireMemoire, lireMemoire } from "@/lib/memoireSession";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -69,6 +69,9 @@ export default function ConversationListPane({
     if (typeof window === "undefined") return "fil";
     try { return sessionStorage.getItem("vaiiya:communaute:onglet") === "messages" ? "messages" : "fil"; } catch { return "fil"; }
   });
+  /* Le trait de l’onglet suit le doigt tout de suite ; le contenu (le fil et
+     ses lectures, ou la liste) se monte ensuite, sans bloquer l’appui. */
+  const ongletAffiche = useDeferredValue(onglet);
   const choisirOnglet = (o: "fil" | "messages") => {
     setOnglet(o);
     try { sessionStorage.setItem("vaiiya:communaute:onglet", o); } catch { /* stockage bloqué */ }
@@ -330,7 +333,7 @@ export default function ConversationListPane({
         ))}
       </div>
 
-      {onglet === "fil" && user ? (
+      {ongletAffiche === "fil" && user ? (
         <FilPotes
           moi={user.id}
           monPseudo={user.pseudo}

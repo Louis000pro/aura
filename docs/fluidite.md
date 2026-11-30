@@ -198,6 +198,67 @@ requête, donc une ouverture plus lente, l'inverse du but.
 
 **Pas vu sur un vrai téléphone**, ni derrière la connexion.
 
+## Les gestes et les animations (2026-11-30)
+
+Louis : « sur les transitions, les clics, les slides et toute animation, dans
+tous les onglets, une grosse fluidification ». Relu dans le code, tout ce qui
+bouge, avec trois questions : qu'est-ce qui répond au doigt avant que le
+travail commence ; qu'est-ce qui tourne sur le fil principal alors que le
+compositeur pourrait le faire ; qu'est-ce qui fait attendre pour rien.
+
+| Ce qui saccadait ou faisait attendre | Ce qui a changé | Où |
+| --- | --- | --- |
+| La pastille de la barre du bas ne bougeait qu'une fois la nouvelle page rendue : rien ne répondait au doigt pendant ce temps | L'onglet touché s'allume au clic (`vise`), la page suit ; oublié après 4 s si la navigation n'aboutit pas | `components/Navigation.tsx` |
+| Son glissement mêlait `border-radius` et `transform` : toute l'animation tournait sur le fil principal, occupé à dessiner la page | Deux animations : le `transform` part au compositeur, l'arrondi à côté | `components/Navigation.tsx` (`BulleNavigation`) |
+| Une trentaine de voiles plein écran floutés (`backdrop-filter`) derrière les feuilles, les modales et le tunnel : tout l'écran refloué à chaque image de l'ouverture, et pendant toute la séance derrière le tunnel | Un voile qui assombrit, sans flou, un peu plus dense pour séparer autant ; c'était déjà le voile de la feuille de la communauté. Même chose pour le flou posé sur des panneaux déjà opaques (il ne voyait rien) | 30 fichiers |
+| Un flou par bulle de discussion sur l'affiche du relais, recalculé à chaque défilement du fil | Retiré (le fond est déjà flou) | `app/communaute/[id]/page.tsx` |
+| Les lecteurs de cours (mini-cours et nutrition) passaient la barre de lecture par un état React : tout l'article se redessinait à chaque pixel de défilement | La barre s'écrit directement (`ref`, `scaleX`) | `AdviceReaderSheet.tsx`, `nutrition/LecteurCours.tsx` |
+| Les onglets internes attendaient le rendu du contenu pour s'allumer | Entraînement : l'onglet a son état à lui et la vue part en `startTransition` ; Communauté : le contenu suit par `useDeferredValue` | `planning/OngletsEntrainement.tsx`, `communaute/ConversationListPane.tsx` |
+| Les écrans des portes « On mange où ? » et les étapes des modales repas, dans un `AnimatePresence mode="wait"` sans durée : framer prenait 0,3 s et un ressort à la sortie, puis autant à l'entrée | 0,16 s, écrit | `MealSituationHero.tsx`, modales photo, carte, code-barres |
+| Les onglets du profil : 0,3 s de sortie, puis 0,3 s d'entrée | 0,18 s | `app/profil/page.tsx` |
+| Les modales centrées avaient chacune leur ressort mou (elles montaient trop haut puis redescendaient), et leurs `y` et `scale` tournaient en JavaScript | Une seule ouverture (`FENETRE`), en chaîne `transform` (jouée par le navigateur), sans rebond, la courbe des feuilles du bas | `lib/animationsFenetre.ts` |
+| Les barres de progression (rang de l'accueil, fin de séance, segments du tunnel) animaient leur largeur : une mise en page à chaque image | `clip-path` sur un trait plein (bouts ronds gardés) | `MaJournee.tsx`, `FinDeSeance.tsx`, `WorkoutGuideModal.tsx` |
+| Les lignes de balayage des scanners animaient `top`, en boucle, pendant que la caméra tourne | Un cadre qui glisse en `transform` | modales photo, carte, code-barres |
+| Les interrupteurs animaient `left` (`transition-all`), le vumètre du micro sa hauteur douze fois par seconde | `translateX`, `scaleY` | 6 interrupteurs, `NavOrb.tsx` |
+| « Réduire les animations » coupait les animations CSS, pas celles de framer-motion | `MotionConfig reducedMotion="user"` à la racine | `components/ConfigMouvement.tsx` |
+| Un rail horizontal arrivé au bout passait le geste à la page (rebond, retour en arrière sur Android) | `overscroll-behavior-x: contain` sur les rails | `app/globals.css` |
+| Sur iPhone, `:active` (le retour au toucher) ne s'applique que si la page écoute le toucher | Un écouteur `touchstart` passif, vide, dans le `<head>` | `app/layout.tsx` |
+
+**Règles ajoutées.**
+- **Ce qui répond au doigt ne doit pas attendre la page.** Un onglet, une
+  pastille, un trait d'onglet : leur état vit dans un petit composant ou se
+  pose au clic, et le travail lourd part en transition.
+- **Jamais de `backdrop-filter` sur un voile plein écran**, ni sur une surface
+  déjà opaque, ni sur un élément répété dans une liste qui défile. Le verre
+  reste pour ce qui flotte seul (la barre du bas, les ronds du haut, une
+  pastille sur une photo).
+- **Une animation framer qui doit glisser quoi qu'il arrive s'écrit en chaîne
+  `transform`** (avec `opacity`) : `y`, `x` et `scale` sont recalculés en
+  JavaScript à chaque image. Ne jamais mêler une propriété non accélérée
+  (`border-radius`, `width`, `top`) aux images clés d'un `transform`.
+- **Jamais `width`, `height`, `top` ou `left` animés en boucle ou à chaque
+  geste** : `scaleX`, `scaleY`, `translate` ou `clip-path`.
+- **Un `AnimatePresence mode="wait"` écrit ses durées** (0,16 à 0,2 s) : la
+  valeur par défaut fait attendre l'utilisateur deux fois.
+- **Une valeur qui suit le défilement ne passe pas par un état React** : elle
+  s'écrit dans le style d'un élément tenu par une `ref`.
+
+**Pas fait, et pourquoi.**
+- Les pastilles floutées des cartes du catalogue (durée, niveau, ⋯ : jusqu'à
+  trois par carte) restent floutées : le verre clair sur la photo est une
+  décision de Louis du 2026-10-10, et sans flou une pastille blanche à 18 %
+  ne se lit plus sur une photo claire. À trancher avec lui (pastille sombre,
+  ou flou coupé seulement en mode allégé).
+- Les sections qui s'ouvrent en hauteur (`height: "auto"`, une dizaine) gardent
+  leur animation : courte et rare, et la remplacer ferait sauter le contenu
+  du dessous.
+- Le compilateur React reste coupé (`next.config.ts`) : c'est lui qui éviterait
+  que chaque état redessine un écran entier, mais il avait cassé les vidéos et
+  l'auth ; c'est un chantier à part, à tester écran par écran.
+
+**Pas vu sur un vrai téléphone**, ni derrière la connexion : types, build,
+lint (aucun avertissement neuf) et bancs seulement.
+
 ## La vitrine, mesurée le 2026-11-04
 
 Louis : « Elle doit être fluide et le slide naturel. » Sauf `:has()`, retiré tout de

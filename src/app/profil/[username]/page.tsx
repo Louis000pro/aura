@@ -728,7 +728,7 @@ export default function PublicProfilePage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[70] flex items-end justify-center p-0 md:items-center md:p-6"
-            style={{ background: "rgba(0,0,0,.48)", backdropFilter: "blur(5px)" }}
+            style={{ background: "rgba(0,0,0,.6)" }}
             onClick={() => setShowRemoveConfirm(false)}
           >
             <motion.div

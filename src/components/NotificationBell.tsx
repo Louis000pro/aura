@@ -239,7 +239,6 @@ export default function NotificationBell({ side = "right" }: { side?: "right" | 
             flexDirection: "column",
             zIndex: 99999,
             background: "rgb(var(--surface-rgb))",
-            backdropFilter: "blur(16px)",
             border: "1px solid rgba(var(--violet-mid-rgb),0.4)",
             boxShadow: "none",
             borderRadius: 24,

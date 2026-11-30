@@ -242,7 +242,10 @@
   display: block;
   height: 100%;
   background: #2bd4a0;
-  transition: width 150ms linear;
+  /* Étirée (scaleX), jamais élargie : elle suit le défilement sans mise en page. */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 150ms linear;
 }
 /* « Fermer » flotte au-dessus du texte qui défile : c’est le seul verre
    flouté de la page, parce que c’est le seul élément qui flotte. */

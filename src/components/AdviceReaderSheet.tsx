@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, BookOpen, Check, Clock, X } from "lucide-react";
 import { lockBodyModal } from "@/lib/bodyModal";
@@ -16,7 +16,9 @@ export default function AdviceReaderSheet({
   onClose: () => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
+  /* La barre de lecture s’écrit DIRECTEMENT (2026-11-30) : un état React ici
+     redessinait tout l’article à chaque pixel de défilement. */
+  const barre = useRef<HTMLDivElement>(null);
   const { guide } = useGuideActif();
 
   useEffect(() => {
@@ -32,7 +34,8 @@ export default function AdviceReaderSheet({
     const node = scroller.current;
     if (!node) return;
     const available = node.scrollHeight - node.clientHeight;
-    setProgress(available <= 0 ? 100 : Math.min(100, Math.max(0, (node.scrollTop / available) * 100)));
+    const part = available <= 0 ? 1 : Math.min(1, Math.max(0, node.scrollTop / available));
+    if (barre.current) barre.current.style.transform = `scaleX(${part})`;
   };
 
   return (
@@ -41,7 +44,7 @@ export default function AdviceReaderSheet({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-[155] flex items-end md:items-center justify-center md:p-4"
-      style={{ background: "rgba(8,5,16,0.7)", backdropFilter: "blur(5px)" }}
+      style={{ background: "rgba(8,5,16,.7)" }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
       <motion.article
@@ -62,8 +65,9 @@ export default function AdviceReaderSheet({
       >
         <div className="absolute top-0 inset-x-0 h-[3px] z-30" style={{ background: "rgba(255,255,255,0.12)" }}>
           <div
-            className="h-full transition-[width] duration-150"
-            style={{ width: `${progress}%`, background: "#2BD4A0" }}
+            ref={barre}
+            className="h-full w-full origin-left transition-transform duration-150"
+            style={{ transform: "scaleX(0)", background: "#2BD4A0" }}
           />
         </div>
 

@@ -267,8 +267,8 @@ export default function ResetPasswordPage() {
               </div>
               <motion.div className="w-40 h-0.5 rounded-full overflow-hidden" style={{ background:"rgba(var(--accent-rgb),0.15)" }}>
                 <motion.div className="h-full rounded-full"
-                  style={{ background:ACTION_BG }}
-                  initial={{ width:"100%" }} animate={{ width:"0%" }}
+                  style={{ background:ACTION_BG, originX:0 }}
+                  initial={{ scaleX:1 }} animate={{ scaleX:0 }}
                   transition={{ duration:2.5,ease:"linear" }} />
               </motion.div>
             </motion.div>

@@ -106,8 +106,8 @@ export default function FeuilleFiltres({ groupe, filtres, seances, onAppliquer, 
                   onClick={() => setBrouillon({ ...brouillon, sansSaut: !brouillon.sansSaut })}
                   className="relative flex-shrink-0 w-[52px] h-8 rounded-full cursor-pointer border-none p-0 transition-colors"
                   style={{ background: brouillon.sansSaut ? "#8B5CF6" : "rgba(var(--accent-rgb),0.18)" }}>
-                  <span className="absolute top-[3px] w-[26px] h-[26px] rounded-full bg-white transition-all"
-                    style={{ left: brouillon.sansSaut ? 23 : 3, boxShadow: "none" }} />
+                  <span className="absolute top-[3px] w-[26px] h-[26px] rounded-full bg-white transition-transform"
+                    style={{ left: 3, transform: `translateX(${brouillon.sansSaut ? 20 : 0}px)`, boxShadow: "none" }} />
                 </button>
               </div>
             </>

@@ -134,7 +134,7 @@ export default function EnvoyerAffiche({ data, moi, accessToken, seanceId, onFer
           </span>
           <span aria-hidden className="relative h-6 w-10 flex-shrink-0 rounded-full transition-colors"
             style={{ background: dansFil ? "#8B5CF6" : "rgba(var(--text-3-rgb), .3)" }}>
-            <span className="absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all" style={{ left: dansFil ? 18 : 2 }} />
+            <span className="absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform" style={{ left: 2, transform: `translateX(${dansFil ? 16 : 0}px)` }} />
           </span>
         </button>
       )}

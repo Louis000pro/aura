@@ -147,7 +147,7 @@ function Sheet({ onClose, children, maxHeight = "88vh", height }: {
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[100] flex items-end md:items-center justify-center md:px-4"
-      style={{ background: "rgba(12,8,22,0.5)", backdropFilter: "blur(3px)" }}
+      style={{ background: "rgba(12,8,22,.6)" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <PanneauFeuille
@@ -641,7 +641,7 @@ function PremiumPreviewSheet({ session, premiumCount, onClose, onUpgrade }: {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-[145] flex items-end md:items-center justify-center md:px-4"
-      style={{ background: "rgba(8,5,16,0.64)", backdropFilter: "blur(5px)" }}
+      style={{ background: "rgba(8,5,16,.64)" }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
       <motion.div
@@ -838,7 +838,7 @@ function ManageSheet({ session, onClose, onEdit, onDelete, onVisibilityChange, o
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[130] flex items-end md:items-center justify-center md:px-4"
-      style={{ background: "rgba(12,8,22,0.55)", backdropFilter: "blur(3px)" }}
+      style={{ background: "rgba(12,8,22,.6)" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <PanneauFeuille
@@ -1074,7 +1074,7 @@ function PleinSheet({ max, onVoir, onPremium, onClose }: {
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[150] flex items-end md:items-center justify-center md:px-4"
-      style={{ background: "rgba(8,5,16,0.6)", backdropFilter: "blur(4px)" }}
+      style={{ background: "rgba(8,5,16,.6)" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <motion.div
@@ -2004,8 +2004,8 @@ function ImproviseSheet({ defaultPlace, defaultHalteres, difficulty, onClose, on
                   {halteres ? "J’ai des haltères" : "Sans matériel, poids du corps"}
                 </span>
                 <span className="relative block w-[26px] h-[15px] rounded-full" style={{ background: halteres ? "#8B5CF6" : "#2BD4A0" }}>
-                  <span className="absolute top-[2px] w-[11px] h-[11px] rounded-full bg-white transition-all duration-150"
-                    style={{ left: halteres ? 13 : 2 }} />
+                  <span className="absolute top-[2px] w-[11px] h-[11px] rounded-full bg-white transition-transform duration-150"
+                    style={{ left: 2, transform: `translateX(${halteres ? 11 : 0}px)` }} />
                 </span>
               </button>
             </motion.div>

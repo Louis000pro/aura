@@ -48,7 +48,9 @@ export default function LecteurCours({ cours, uid, onFermer, onEnvie }: {
   const [texte, setTexte] = useState<TexteCours | null>(null);
   const [rate, setRate] = useState(false);
   const [essai, setEssai] = useState(0);
-  const [progres, setProgres] = useState(0);
+  /* La barre de lecture s’écrit DIRECTEMENT (2026-11-30) : un état React ici
+     redessinait tout le cours à chaque pixel de défilement. */
+  const barre = useRef<HTMLSpanElement>(null);
   const page = useRef<HTMLElement>(null);
   const defile = useRef<HTMLDivElement>(null);
   const retenir = useRef<HTMLElement>(null);
@@ -93,7 +95,8 @@ export default function LecteurCours({ cours, uid, onFermer, onEnvie }: {
     const n = defile.current;
     if (!n) return;
     const course = n.scrollHeight - n.clientHeight;
-    setProgres(course <= 0 ? 100 : Math.min(100, Math.max(0, (n.scrollTop / course) * 100)));
+    const part = course <= 0 ? 1 : Math.min(1, Math.max(0, n.scrollTop / course));
+    if (barre.current) barre.current.style.transform = `scaleX(${part})`;
   };
 
   const theme = THEMES_COURS.find((t) => t.id === cours.theme)?.nom ?? "";
@@ -109,7 +112,7 @@ export default function LecteurCours({ cours, uid, onFermer, onEnvie }: {
         className={`${c.page} outline-none`}
         initial={{ y: 48, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 36, opacity: 0 }}
         transition={{ type: "spring", stiffness: 370, damping: 34 }}>
-        <div className={c.progres} aria-hidden><span style={{ width: `${progres}%` }} /></div>
+        <div className={c.progres} aria-hidden><span ref={barre} /></div>
 
         <button type="button" onClick={onFermer} className={c.fermer} aria-label="Fermer le cours">
           <X size={15} strokeWidth={2.4} aria-hidden />

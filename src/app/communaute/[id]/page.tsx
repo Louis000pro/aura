@@ -555,7 +555,7 @@ export default function FilPage() {
 
   const c = surAffiche
     ? { t0: "#F4F1F9", t1: "#DCD6E6", t2: "#A79FB6", t3: "#807891",
-        carte: "rgba(255,255,255,.10)", trait: "rgba(255,255,255,.15)" }
+        carte: "rgba(255,255,255,.12)", trait: "rgba(255,255,255,.15)" }
     : { t0: "var(--text-0)", t1: "var(--text-1)", t2: "var(--text-2)", t3: "var(--text-3)",
         carte: "rgb(var(--surface-rgb))", trait: "rgba(var(--text-3-rgb), .18)" };
 
@@ -945,7 +945,7 @@ export default function FilPage() {
 /* ─── Une bulle ──────────────────────────────────────────────── */
 type Couleurs = { t0: string; t1: string; t2: string; t3: string; carte: string; trait: string };
 
-function Bulle({ message: m, moi, conv, couleur: c, surAffiche, cite, onMenu }: {
+function Bulle({ message: m, moi, conv, couleur: c, cite, onMenu }: {
   message: Message; moi: string; conv: Conversation; couleur: Couleurs;
   surAffiche: boolean; cite: Message | null; onMenu: (mode: "reactions" | "actions") => void;
 }) {
@@ -1012,8 +1012,7 @@ function Bulle({ message: m, moi, conv, couleur: c, surAffiche, cite, onMenu }: 
             ? { background: "#8B5CF6", color: "#fff",
                 borderRadius: "16px 16px 5px 16px" }
             : { background: c.carte, color: c.t1, border: `1px solid ${c.trait}`,
-                borderRadius: "16px 16px 16px 5px",
-                backdropFilter: surAffiche ? "blur(6px)" : undefined }
+                borderRadius: "16px 16px 16px 5px" }
         }
       >
         {cite && (
@@ -1100,7 +1099,7 @@ function LigneSysteme({ message, serie, etat, couleur: c }: {
   );
 }
 
-function EnTrainDEcrire({ noms, couleur: c, surAffiche }: {
+function EnTrainDEcrire({ noms, couleur: c }: {
   noms: string[]; couleur: Couleurs; surAffiche: boolean;
 }) {
   return (
@@ -1110,7 +1109,6 @@ function EnTrainDEcrire({ noms, couleur: c, surAffiche }: {
         style={{
           background: c.carte, border: `1px solid ${c.trait}`,
           borderRadius: "16px 16px 16px 5px",
-          backdropFilter: surAffiche ? "blur(6px)" : undefined,
         }}
       >
         {[0, 1, 2].map((i) => (

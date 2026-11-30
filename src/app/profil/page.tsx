@@ -86,6 +86,7 @@ import Link from "next/link";
 import { GOALS as GOALS_LIST, LEVELS as LEVELS_LIST } from "@/lib/profilOnboarding";
 import { useAuth } from "@/context/AuthContext";
 import { createClient } from "@/lib/supabase";
+import { FENETRE } from "@/lib/animationsFenetre";
 
 /* ─────────────── Toast ─────────────── */
 function Toast({ message }: { message: string }) {
@@ -171,12 +172,11 @@ function AvatarCropper({ src, onCancel, onCropped }: {
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[80] flex items-center justify-center px-4"
-      style={{ background: "rgba(30,22,55,0.7)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(30,22,55,.7)" }}
       onClick={onCancel}
     >
       <motion.div
-        initial={{ scale: 0.95, y: 16, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} exit={{ scale: 0.97, opacity: 0 }}
-        transition={{ type: "spring", damping: 28, stiffness: 280 }}
+        {...FENETRE}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-sm rounded-3xl p-6 flex flex-col items-center"
         style={{ background: "rgb(var(--surface-rgb))", boxShadow: "none" }}
@@ -304,7 +304,7 @@ function EditProfileModal({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-[90] flex items-end md:items-center justify-center px-0 md:px-4 overflow-y-auto"
-      style={{ background: "rgba(0,0,0,0.2)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(0,0,0,.32)" }}
       onClick={onClose}
     >
       <PanneauFeuille
@@ -1033,7 +1033,7 @@ export default function ProfilPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="px-5 md:px-8 max-w-3xl mx-auto"
           >
             {/* Les cartes : la vitrine, ce qui attend, la collection. Un toucher
@@ -1109,7 +1109,7 @@ export default function ProfilPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="px-5 md:px-8 max-w-3xl mx-auto"
           >
             {/* Lot 4 d'Entraînement (2026-11-21) : le poids, la constance et les
@@ -1177,7 +1177,7 @@ export default function ProfilPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="px-5 md:px-8 max-w-3xl mx-auto"
           >
             <Link href="/parrainage" className="block mb-5 rounded-2xl border p-4" style={{ borderColor: "var(--verre-carte-bord)", color: "var(--accent)", background: "var(--verre-carte)" }}>

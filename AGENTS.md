@@ -56,6 +56,26 @@ fonctionnalités ; ce document est la source de vérité de ce qu'on en dit deho
 - **Auth = Supabase, et rien d'autre.** Google passe par `supabase.auth.signInWithOAuth({ provider: "google" })` dans `AuthContext`, et les codes de confirmation par `/api/auth/send-otp` + `/api/auth/verify-otp` (envoi Resend, jeton scellé en HMAC avec `AUTH_SECRET`). `next-auth` figurait dans `package.json` sans être importé nulle part : retiré le 2026-08-11, **ne pas le réinstaller** en croyant réparer quelque chose. Plus Stripe et web-push. **L'app est auth-gated : non testable en local.** Vérification standard = `npx tsc --noEmit` + build qui passe ; la validation visuelle, c'est Louis sur Vercel.
 - Secrets : `.env.local` (`AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `COACH_AURA_KEY`) — à demander à Louis, jamais commité.
 
+## La fluidité des gestes et des animations — 2026-11-30
+
+Louis : « une grosse fluidification », sur les transitions, les clics, les
+slides, dans tous les onglets. Détail, mesures et règles : **`docs/fluidite.md`,
+section « Les gestes et les animations »**. L'essentiel : l'onglet de la barre
+du bas s'allume au clic (avant, seulement à l'arrivée de la page) et sa
+pastille glisse au compositeur ; plus aucun voile plein écran flouté derrière
+les feuilles, modales et le tunnel (un voile qui assombrit, comme celui de la
+communauté) ; les modales centrées partagent une ouverture sans rebond
+(`lib/animationsFenetre.ts`, `FENETRE`) ; les barres, balayages et
+interrupteurs bougent en `transform` ou `clip-path`, jamais en largeur ou
+position ; les lecteurs de cours ne redessinent plus l'article en défilant ;
+`MotionConfig reducedMotion="user"` à la racine. ⚠️ Règles : jamais de
+`backdrop-filter` sur un voile plein écran, une surface opaque ou un élément
+répété dans une liste ; un `AnimatePresence mode="wait"` écrit ses durées ;
+une animation framer qui doit glisser s'écrit en chaîne `transform`, sans
+propriété non accélérée dans les mêmes images clés. Restent à trancher avec
+Louis : les pastilles floutées des cartes du catalogue, et le compilateur
+React (coupé). Aucun SQL. Pas vu sur un vrai téléphone.
+
 ## Vaiiya sans ombres, EN MAQUETTE — 2026-11-29
 
 Louis : la disposition, les ombres, les onglets, les feuilles du bas et le

@@ -165,6 +165,12 @@ const PORTIONS: { key: PortionKey; label: string; sub: string; phrase: string }[
 
 type SubChoice = { key: string; label: string; sub: string; run: () => void };
 
+/* Un écran des portes en remplace un autre « sur place », et AnimatePresence
+   attend la sortie de l’ancien avant de montrer le nouveau. Sans durée écrite,
+   framer prenait ses valeurs par défaut (un ressort et 0,3 s) : on attendait
+   presque une demi-seconde après chaque toucher (2026-11-30). */
+const TRANSITION_PORTE = { duration: 0.16, ease: [0.22, 1, 0.36, 1] } as const;
+
 export default function MealSituationHero({
   userId, moment, goals, consumed, eatenToday, onPhoto, onBarcode, onMenuScan,
   plats, estPlatFavori, recettesFavorites, estRecetteFavorite,
@@ -494,6 +500,7 @@ export default function MealSituationHero({
         {sit === null && (
           <motion.div key="root"
             initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }}
+            transition={TRANSITION_PORTE}
             className="grid grid-cols-3 gap-1.5">
             {SITUATIONS.map((p) => (
               <Porte key={p.key} label={p.label} sub={p.sub} img={p.img}
@@ -506,6 +513,7 @@ export default function MealSituationHero({
         {sit !== null && screen === "menu" && (
           <motion.div key={`menu-${sit}`}
             initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }}
+            transition={TRANSITION_PORTE}
             className="grid grid-cols-3 gap-1.5">
             {subChoices(sit).map((c) => (
               <Porte key={c.key} label={c.label} sub={c.sub} img={`/nutrition/${sit}-${c.key}.jpg`} onClick={c.run} />
@@ -517,6 +525,7 @@ export default function MealSituationHero({
         {sit !== null && screen === "classics" && (
           <motion.div key="classics"
             initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }}
+            transition={TRANSITION_PORTE}
             className="flex flex-col gap-4 px-1.5">
             {recettesClassiques.length > 0 && (
               <div className="flex flex-col gap-1">
@@ -571,6 +580,7 @@ export default function MealSituationHero({
         {sit !== null && screen === "finish" && (
           <motion.div key="finish"
             initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }}
+            transition={TRANSITION_PORTE}
             className="flex flex-col gap-3 px-1.5">
 
             {/* Bascule : cuisiner un plat / estimer un reste */}
@@ -758,6 +768,7 @@ export default function MealSituationHero({
         {sit !== null && screen === "livraison" && (
           <motion.div key="livraison"
             initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }}
+            transition={TRANSITION_PORTE}
             className="grid grid-cols-2 gap-1.5">
             <Porte label="Je sais ce que je prends" sub="je le note" img="/nutrition/livraison-jesais.jpg" ratio="4 / 5"
               onClick={() => { setFormStep(1); setScreen("livraison-form"); }} />
@@ -770,6 +781,7 @@ export default function MealSituationHero({
         {sit !== null && screen === "livraison-form" && (
           <motion.div key="livraison-form"
             initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }}
+            transition={TRANSITION_PORTE}
             className="px-1.5">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={`step-${formStep}`}
@@ -939,6 +951,7 @@ export default function MealSituationHero({
         {sit !== null && screen === "livraison-advisor" && (
           <motion.div key="livraison-advisor"
             initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }}
+            transition={TRANSITION_PORTE}
             className="px-1.5">
             {advice.length === 0 ? (
               <div className="flex flex-col items-center text-center gap-2 py-10">
@@ -1048,7 +1061,7 @@ export default function MealSituationHero({
             <motion.div key="empty"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               className="fixed inset-0 z-[110] flex items-center justify-center px-6"
-              style={{ background: "rgba(0,0,0,0.4)", backdropFilter: "blur(6px)" }}
+              style={{ background: "rgba(0,0,0,.52)" }}
               onClick={closeRecipe}>
               <motion.div initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 20, opacity: 0 }}
                 onClick={(e) => e.stopPropagation()}

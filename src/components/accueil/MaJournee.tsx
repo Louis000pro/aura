@@ -289,8 +289,12 @@ export default function MaJournee({
             {montee && partHier !== null ? (
               <motion.i
                 key="montee"
-                initial={{ width: `${partHier * 100}%` }}
-                animate={{ width: `${progres * 100}%` }}
+                /* Le trait se découpe (clip-path) au lieu de changer de largeur :
+                   aucune mise en page à chaque image, et les bouts restent ronds. Le
+                   dégradé garde la largeur finale, comme le trait au repos. */
+                style={{ width: "100%", backgroundSize: `${Math.max(progres, 0.001) * 100}% 100%`, backgroundRepeat: "no-repeat" }}
+                initial={{ clipPath: `inset(0 ${100 - partHier * 100}% 0 0 round 99px)` }}
+                animate={{ clipPath: `inset(0 ${100 - progres * 100}% 0 0 round 99px)` }}
                 transition={{ delay: T.rang, duration: 0.6, ease: "easeOut" }}
               />
             ) : (

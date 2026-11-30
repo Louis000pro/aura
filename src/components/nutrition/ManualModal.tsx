@@ -9,6 +9,7 @@ import { X, Check, Loader2 } from "lucide-react";
 import { aiFetch } from "@/lib/aiFetch";
 import { MEAL_META, heureMaintenant, momentActuel, type MealType, type MealEntry } from "@/lib/repas";
 import { lockBodyModal } from "@/lib/bodyModal";
+import { FENETRE } from "@/lib/animationsFenetre";
 
 /* Le violet → magenta est l'action, partout (système D). Le bouton qui
    n'est pas encore prêt reste neutre, sans dégradé. */
@@ -88,17 +89,13 @@ export default function ManualModal({ onClose, onAdd, typeInitial }: {
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[100] flex items-end md:items-center justify-center px-4 pb-6 md:pb-0"
-      style={{ background: "rgba(var(--tint-violet-rgb),0.45)", backdropFilter: "blur(12px)" }}
+      style={{ background: "rgba(var(--tint-violet-rgb),.72)" }}
       onClick={onClose}>
       <motion.div
-        initial={{ opacity: 0, y: 40, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20 }}
-        transition={{ type: "spring", damping: 26, stiffness: 280 }}
+        {...FENETRE}
         className="w-full max-w-sm rounded-3xl p-5 overflow-x-hidden"
         style={{
           background: "rgb(var(--surface-rgb))",
-          backdropFilter: "blur(12px)",
           border: "1px solid rgba(var(--surface-rgb),0.9)",
           boxShadow: "none",
           maxHeight: "90dvh",

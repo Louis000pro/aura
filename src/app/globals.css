@@ -265,6 +265,14 @@
     touch-action: manipulation;
   }
 
+  /* UN RAIL QUI ARRIVE AU BOUT S'ARRÊTE LÀ (2026-11-30). Sans ça, le geste
+     continuait sur la page (rebond, ou retour en arrière du navigateur sur
+     Android) au lieu de rester dans le rail. Le défilement vertical de la
+     page n'est pas touché. */
+  .overflow-x-auto, .overflow-x-scroll, .overflow-auto {
+    overscroll-behavior-x: contain;
+  }
+
   body {
     /* Essai « verre » (2026-10-10) : le fond vit dans body::before, fixe,
        pour que le verre des cartes ait toujours des couleurs à flouter. */

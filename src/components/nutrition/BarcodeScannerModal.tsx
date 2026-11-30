@@ -12,6 +12,7 @@ import { AssistantSpark } from "@/components/AssistantMark";
 import MacroTiles from "@/components/MacroTiles";
 import { MEAL_META, heureMaintenant, momentActuel, type MealType, type MealEntry } from "@/lib/repas";
 import { lockBodyModal } from "@/lib/bodyModal";
+import { FENETRE } from "@/lib/animationsFenetre";
 
 /* ─── BarcodeScannerModal ────────────────────────────────────────────── */
 type BarcodePhase = "scan" | "loading" | "result" | "fallback";
@@ -221,14 +222,11 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[100] flex items-end md:items-center justify-center px-4 pb-6 md:pb-0"
-      style={{ background: "rgba(var(--tint-violet-rgb),0.5)", backdropFilter: "blur(16px)" }}
+      style={{ background: "rgba(var(--tint-violet-rgb),.72)" }}
       onClick={onClose}>
 
       <motion.div
-        initial={{ opacity: 0, y: 50, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 30 }}
-        transition={{ type: "spring", damping: 26, stiffness: 280 }}
+        {...FENETRE}
         className="w-full max-w-sm rounded-3xl overflow-x-hidden"
         style={CARD_STYLE}
         onClick={e => e.stopPropagation()}>
@@ -260,7 +258,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
             {/* SCAN */}
             {phase === "scan" && (
               <motion.div key="scan"
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}
                 className="flex flex-col gap-3">
 
                 {error && (
@@ -285,12 +283,14 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
                     <div key={i} className={`absolute w-7 h-7 ${pos} ${cls} pointer-events-none`} style={{ borderColor: "rgba(255,255,255,0.85)" }} />
                   ))}
                   {/* Balayage lumineux violet↗or (signature Vaiiya) */}
-                  <motion.div
-                    className="absolute left-6 right-6 pointer-events-none"
-                    style={{ height: 2, background: "linear-gradient(90deg,transparent,#FFD98A,var(--accent),transparent)", boxShadow: "none" }}
-                    animate={{ top: ["12%", "88%", "12%"] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  />
+                  {/* Le cadre glisse (transform, au compositeur), pas la position `top` :
+                      aucune mise en page à chaque image pendant que la caméra tourne. */}
+                  <motion.div className="absolute inset-0 pointer-events-none"
+                    animate={{ transform: ["translateY(12%)", "translateY(88%)", "translateY(12%)"] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
+                    <div className="absolute left-6 right-6 top-0"
+                      style={{ height: 2, background: "linear-gradient(90deg,transparent,#FFD98A,var(--accent),transparent)", boxShadow: "none" }} />
+                  </motion.div>
                   <div className="absolute left-1/2 bottom-3 -translate-x-1/2 whitespace-nowrap text-[11px] font-semibold px-3 py-1.5 rounded-full pointer-events-none"
                     style={{ background: "var(--verre-photo)", color: "#fff", backdropFilter: "blur(16px) saturate(170%)", WebkitBackdropFilter: "blur(16px) saturate(170%)" }}>
                     Centre le code-barres
@@ -302,7 +302,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
             {/* LOADING */}
             {phase === "loading" && (
               <motion.div key="loading"
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}
                 className="flex flex-col items-center gap-4 py-8">
                 <motion.div
                   animate={{ rotate: 360 }}
@@ -319,7 +319,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
             {/* FALLBACK IA — produit non référencé ou sans nutrition */}
             {phase === "fallback" && (
               <motion.div key="fallback"
-                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}
                 className="flex flex-col gap-3">
 
                 {/* Bandeau d'info — ton positif, tokenisé (clair + sombre) */}
@@ -464,7 +464,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
             {/* RESULT */}
             {phase === "result" && product && computedMacros && (
               <motion.div key="result"
-                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}
                 className="flex flex-col gap-3">
 
                 {/* Product card */}

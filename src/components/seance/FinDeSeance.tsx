@@ -217,8 +217,9 @@ function LigneRang({ rang, suivant, part, restant, haut }: { rang: Rang; suivant
           {suivant && <span style={{ color: ENCRE.t2 }}>plus que <span className="vy-nombre" style={{ color: ENCRE.t1, fontWeight: 700 }}>{restant}</span> avant {suivant.nom}</span>}
         </div>
         <div className="mt-2 h-1.5 rounded-full overflow-hidden" style={{ background: "rgba(31,27,46,0.08)" }}>
-          <motion.div className="h-full rounded-full" style={{ background: "#8B5CF6" }}
-            initial={{ width: `${Math.max(0, part * 100 - 12)}%` }} animate={{ width: `${part * 100}%` }}
+          <motion.div className="h-full rounded-full" style={{ background: "#8B5CF6", width: "100%" }}
+            initial={{ clipPath: `inset(0 ${100 - Math.max(0, part * 100 - 12)}% 0 0 round 99px)` }}
+            animate={{ clipPath: `inset(0 ${100 - part * 100}% 0 0 round 99px)` }}
             transition={{ duration: 1.4, delay: 0.9, ease: [0.2, 0.8, 0.2, 1] }} />
         </div>
       </div>

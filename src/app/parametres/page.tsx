@@ -243,14 +243,14 @@ function GuideModal({ onClose, onChoisi }: { onClose: () => void; onChoisi: (g: 
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center px-4 pb-6 md:pb-0"
-      style={{ background: "rgba(0,0,0,0.2)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(0,0,0,.32)" }}
       onClick={onClose}
     >
       <motion.div
         initial={{ opacity: 0, y: 60, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
         transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
         className="w-full max-w-sm rounded-3xl p-6"
-        style={{ background: "rgb(var(--surface-rgb))", backdropFilter: "blur(12px)", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none" }}
+        style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-2">
@@ -354,14 +354,14 @@ function ChangePasswordModal({ onClose }: { onClose: () => void }) {
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center px-4 pb-6 md:pb-0"
-      style={{ background: "rgba(0,0,0,0.2)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(0,0,0,.32)" }}
       onClick={onClose}
     >
       <motion.div
         initial={{ opacity: 0, y: 60, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
         transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
         className="w-full max-w-sm rounded-3xl p-6"
-        style={{ background: "rgb(var(--surface-rgb))", backdropFilter: "blur(12px)", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none" }}
+        style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-5">
@@ -470,14 +470,14 @@ function DeleteAccountModal({ onClose }: { onClose: () => void }) {
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center px-4 pb-6 md:pb-0"
-      style={{ background: "rgba(0,0,0,0.3)", backdropFilter: "blur(8px)" }}
+      style={{ background: "rgba(0,0,0,.42)" }}
       onClick={onClose}
     >
       <motion.div
         initial={{ opacity: 0, y: 60, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
         transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
         className="w-full max-w-sm rounded-3xl p-6"
-        style={{ background: "rgb(var(--surface-rgb))", backdropFilter: "blur(12px)", border: "1px solid rgba(252,165,165,0.3)", boxShadow: "none" }}
+        style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(252,165,165,0.3)", boxShadow: "none" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
@@ -525,7 +525,7 @@ function DeleteAccountModal({ onClose }: { onClose: () => void }) {
             background: confirm === "SUPPRIMER" ? "linear-gradient(135deg, #FCA5A5, #EF4444)" : "rgba(var(--tint-violet-rgb),0.5)",
             color: confirm === "SUPPRIMER" ? "#FFFFFF" : "var(--text-3)",
             boxShadow: confirm === "SUPPRIMER" ? "none" : "none",
-            transition: "all 0.3s ease",
+            transition: "background 0.3s ease, color 0.3s ease",
           }}
         >
           {loading ? "Suppression…" : "Supprimer définitivement"}
