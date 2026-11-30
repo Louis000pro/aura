@@ -1,24 +1,10 @@
 // Retouches du 2026-11-30 : les vignettes d’ingrédients des derniers lots qui
 // n’étaient pas au niveau des autres, redessinées une par une avec le kit.
 import { M, dessiner, feuille, nervure, ell, capsule, arrondi, lisse, hasard, mix } from "../kit.mjs";
-import { sphere, assombrir, bolDome } from "../modeles.mjs";
+import { assombrir, bolDome, bosses, dans } from "../modeles.mjs";
 import { lireFluent, recolorer, hslVersHex as H } from "../fluent.mjs";
 
 const I = {};
-
-/* Forme bosselée : un cercle dont le rayon ondule (tubercules, noix, biscuits). */
-const bosses = (cx, cy, rx, ry, ondes, deg = 0, n = 48) => {
-  const pts = [];
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2;
-    const k = 1 + ondes.reduce((s, [amp, f, ph]) => s + amp * Math.sin(f * a + ph), 0);
-    const x = rx * k * Math.cos(a), y = ry * k * Math.sin(a);
-    const r = (deg * Math.PI) / 180;
-    pts.push([cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)]);
-  }
-  return lisse(pts, true, 0.16);
-};
-const dans = (d, forme, fn) => { const cl = d.clip(forme); d.brut(`<g clip-path="${cl}">`); fn(); d.brut("</g>"); };
 
 /* ── Cranberries : les myrtilles de Fluent, passées au rouge canneberge ── */
 I.cranberries = recolorer(lireFluent("blueberries"), (hex, [h, s, l]) => H(349 + (h - 257) * 0.4, Math.min(1, 0.55 + s * 0.4), Math.max(0.14, l * 0.86 - 0.04)));

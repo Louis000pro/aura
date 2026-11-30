@@ -114,3 +114,20 @@ export function sphere(d, cx, cy, r, m, o = {}) {
   d.aplat(ell(cx - r * 0.35, cy - r * 0.38, r * 0.26, r * 0.18, -30), "#FFFFFF", o.brillance ?? 0.55);
   return f;
 }
+
+/* Forme bosselée : un cercle dont le rayon ondule (tubercules, fruits, biscuits).
+   `ondes` = [[amplitude, fréquence, phase], …]. */
+export function bosses(cx, cy, rx, ry, ondes, deg = 0, n = 48) {
+  const pts = [];
+  const r = (deg * Math.PI) / 180;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const k = 1 + ondes.reduce((s, [amp, f, ph]) => s + amp * Math.sin(f * a + ph), 0);
+    const x = rx * k * Math.cos(a), y = ry * k * Math.sin(a);
+    pts.push([cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)]);
+  }
+  return lisse(pts, true, 0.16);
+}
+
+/* Dessine `fn` découpé dans la forme. */
+export function dans(d, forme, fn) { const cl = d.clip(forme); d.brut(`<g clip-path="${cl}">`); fn(); d.brut("</g>"); }

@@ -21,6 +21,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { RECIPES } from "@/lib/recipeBank";
 import { cheminIngredient, cheminUstensile, vignetteIngredient, vignetteUstensile } from "@/lib/vignettesRecettes";
+import { MATERIEL, cheminMateriel, materielDeSeance, materielDuMouvement } from "@/lib/materielSeances";
+import { EXERCISE_LIBRARY } from "@/lib/exerciseLibrary";
+import { exerciseData } from "@/lib/exercicesCatalogue";
 
 let echecs = 0;
 function verdict(nom: string, bon: boolean, detail: string) {
@@ -76,6 +79,14 @@ const fichierPublic = (chemin: string) => existsSync(new URL("../public" + chemi
     ["Fécule de maïs", "fecule"], ["Épi de maïs", "mais"],
     ["Prune rouge", "prune"], ["Pruneau dénoyauté", "pruneau"], ["Perles de couscous", "perles-couscous"],
     ["Maïs à pop-corn", "mais-popcorn"], ["Petit-beurre", "petit-beurre"], ["Beurre", "beurre"],
+    // extension du 2026-11-30
+    ["Champignons de Paris", "champignon"], ["Pignons de pin", "pignons"], ["Vinaigre de cidre", "vinaigre"], ["Cidre brut", "cidre"],
+    ["Farine de sarrasin", "farine"], ["Sarrasin", "quinoa"], ["Langoustines", "crevette"], ["Langouste", "homard"],
+    ["Betterave", "betterave"], ["Blettes", "blette"], ["Coquillettes", "pates"], ["Coques", "palourde"], ["Œufs de caille", "oeuf"],
+    ["Thé matcha", "matcha"], ["Thé vert", "the"], ["Pâte à tartiner", "pate-tartiner"], ["Bleu d’Auvergne", "fromage-bleu"],
+    ["Figues sèches", "figue-seche"], ["Figue", "figue"], ["Chou kale", "kale"], ["Chou rouge", "chou-rouge"],
+    ["Pousses de bambou", "pousses-bambou"], ["Crème de cassis", "cassis"], ["Filet mignon de porc", "porc"], ["Bar", "poisson-blanc"],
+    ["Sauce barbecue", "ketchup"], ["Piment d’Espelette", "epice-rouge"], ["Graines de lin", "graines-lin"], ["Pâte à pizza", "pate-pizza"],
   ];
   const fautes = ingredients.filter(([n, c]) => vignetteIngredient(n) !== c)
     .map(([n, c]) => `${n} → ${vignetteIngredient(n)} (attendu ${c})`);
@@ -86,6 +97,9 @@ const fichierPublic = (chemin: string) => existsSync(new URL("../public" + chemi
     ["Grande casserole", "faitout"], ["Casserole", "casserole"], ["Plat à gratin", "plat-gratin"],
     ["Plat à tajine (ou cocotte en fonte)", "cocotte"], ["Cuillère à glace", "cuillere-glace"], ["Moule à madeleines", "moule-madeleines"],
     ["Moule à charnière", "moule-rond"], ["Thermomètre de cuisine", "thermometre"],
+    // extension du 2026-11-30
+    ["Cocotte-minute", "autocuiseur"], ["Cocotte en fonte", "cocotte"], ["Poêle à crêpes", "crepiere"], ["Papier aluminium", "papier-alu"],
+    ["Papier cuisson", "papier-cuisson"], ["Moulin à poivre", "moulin-poivre"], ["Douille cannelée", "poche-douille"], ["Rouleau à pâtisserie", "rouleau"],
   ];
   const fautesU = ustensiles.filter(([n, c]) => vignetteUstensile(n) !== c)
     .map(([n, c]) => `${n} → ${vignetteUstensile(n)} (attendu ${c})`);
@@ -94,12 +108,24 @@ const fichierPublic = (chemin: string) => existsSync(new URL("../public" + chemi
     vignetteIngredient("Zzz inconnu") === null && cheminUstensile("Zzz inconnu") === null, "aucune vignette, donc le pictogramme");
 }
 
+/* ── 3 bis · La banque couvre aussi ce que les prochaines recettes demanderont ── */
+{
+  const courants = "Artichaut, Kale, Blette, Cresson, Gombo, Fèves, Tempeh, Seitan, Figue, Kaki, Litchi, Papaye, Physalis, Groseille, Cassis, Mûre, Mirabelle, Coing, Nectarine, Pomelo, Pignons de pin, Graines de tournesol, Graines de pavot, Baies de goji, Roquefort, Camembert, Brie, Raclette, Cottage cheese, Ghee, Saucisson, Chorizo, Foie gras, Crabe, Homard, Calamar, Poulpe, Huître, Palourde, Surimi, Dorade, Sole, Farfalle, Raviolis, Brioche, Croissant, Bagel, Naan, Meringue, Ketchup, Sriracha, Harissa, Aïoli, Tapenade, Guacamole, Tzatziki, Estragon, Cerfeuil, Matcha, Cidre, Rhum, Champagne, Kombucha, Smoothie, Algues nori, Cèpes, Girolles, Truffe, Wasabi, Tarama, Lapin, Entrecôte"
+    .split(", ");
+  const sans = courants.filter((n) => !vignetteIngredient(n));
+  verdict("les ingrédients courants hors banque ont déjà leur vignette", sans.length === 0, sans.join(", ") || `${courants.length} noms`);
+  const ust = "Ciseaux, Mandoline, Zesteur, Presse-ail, Robot pâtissier, Minuteur, Tamis, Essoreuse à salade, Film alimentaire, Tapis de cuisson, Autocuiseur, Crêpière, Barbecue, Friteuse à air, Cuiseur à riz, Panier vapeur, Appareil à fondue, Bouilloire, Ficelle de cuisine, Gourde, Manique, Tire-bouchon, Shaker"
+    .split(", ");
+  const sansU = ust.filter((n) => !vignetteUstensile(n));
+  verdict("les ustensiles courants hors banque ont déjà leur vignette", sansU.length === 0, sansU.join(", ") || `${ust.length} noms`);
+}
+
 /* ── 4 · Aucune image sans licence ── */
 {
-  const dossiers = ["ingredients", "utensils"]
+  const dossiers = ["ingredients", "utensils", "materiel"]
     .flatMap((d) => readdirSync(new URL(`../public/${d}`, import.meta.url)).map((f) => `${d}/${f}`));
   const autres = dossiers.filter((f) => !f.endsWith(".webp"));
-  verdict("les deux dossiers ne contiennent que les WebP fabriqués ici", autres.length === 0,
+  verdict("les dossiers de vignettes ne contiennent que les WebP fabriqués ici", autres.length === 0,
     autres.slice(0, 6).join(", ") || `${dossiers.length} fichiers`);
   const src = fileURLToPath(new URL("../src/", import.meta.url));
   const sources = (readdirSync(src, { recursive: true, encoding: "utf8" }) as string[]).filter((f) => /\.(tsx?|css)$/.test(f));
@@ -127,6 +153,33 @@ const fichierPublic = (chemin: string) => existsSync(new URL("../public" + chemi
   const css = lire("src/app/globals.css");
   const couleurs = (css.match(/--puce-vignette:/g) ?? []).length;
   verdict("la pastille a sa couleur en clair et en sombre", couleurs === 2, `${couleurs} définition(s)`);
+}
+
+/* ── 6 · Le matériel des séances ── */
+{
+  const absents = MATERIEL.filter((m) => !fichierPublic(cheminMateriel(m.id))).map((m) => m.id);
+  verdict("chaque matériel a sa vignette", absents.length === 0, absents.join(", ") || `${MATERIEL.length} matériels`);
+  const src = net(lire("src/lib/materielSeances.ts"));
+  const cites = [...new Set([...src.matchAll(/donne: \[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"([a-z-]+)"/g)].map((x) => x[1])))];
+  const inconnus = cites.filter((c) => !MATERIEL.some((m) => m.id === c));
+  verdict("chaque règle donne un matériel du catalogue", inconnus.length === 0 && cites.length > 20, inconnus.join(", ") || `${cites.length} matériels cités`);
+  const cas: [string, string[]][] = [
+    ["Développé couché", ["barre", "banc"]], ["Développé couché haltères", ["banc", "halteres"]], ["Élévations latérales", ["halteres"]],
+    ["Élévations latérales poulie", ["poulie"]], ["Bicycle crunch", ["tapis"]], ["Vélo · cadence régulière", ["velo"]],
+    ["Dips sur chaise", ["chaise"]], ["Chaise au mur", []], ["Dips barres parallèles", ["barres-paralleles"]], ["Dips machine", ["machine"]],
+    ["Tractions", ["barre-traction"]], ["Rowing inversé", ["barre-traction"]], ["Kettlebell swing", ["kettlebell"]],
+    ["Curl barre EZ", ["barre"]], ["Squat", []], ["Pompes", []], ["Step up banc", ["banc"]], ["Box jump", ["box"]],
+    ["Rameur · mise en route", ["rameur"]], ["Tapis de course", ["tapis-course"]], ["Hip thrust machine", ["machine"]],
+  ];
+  const tri = (l: string[]) => [...l].sort().join();
+  const fautes = cas.filter(([n, attendu]) => tri(materielDuMouvement(n)) !== tri(attendu))
+    .map(([n, a]) => `${n} → [${materielDuMouvement(n).join(", ")}] (attendu [${a.join(", ")}])`);
+  verdict("les mouvements piégés demandent le bon matériel", fautes.length === 0, fautes.join(" · ") || `${cas.length} mouvements`);
+  const sansMat = EXERCISE_LIBRARY.filter((e) => e.equip !== "corps" && materielDuMouvement(e.name).length === 0).map((e) => e.name);
+  verdict("aucun mouvement à matériel de la bibliothèque n'en reste sans", sansMat.length === 0, sansMat.join(", ") || `${EXERCISE_LIBRARY.length} mouvements`);
+  const seances = Object.values(exerciseData as Record<string, { name: string }[]>);
+  const avec = seances.filter((l) => materielDeSeance(l.map((e) => e.name)).length).length;
+  verdict("chaque séance du catalogue se lit", seances.length > 100, `${seances.length} séances, ${avec} avec du matériel`);
 }
 
 console.log(echecs ? `\n${echecs} échec(s).` : "\nTout passe.");

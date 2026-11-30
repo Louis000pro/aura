@@ -6,7 +6,7 @@
 // - nos propres dessins, dans scripts/vignettes/dessins/, peints avec le même kit.
 // Plus aucune image de TheMealDB : leur site ne donne aucune licence pour ses images.
 //
-// node scripts/build-vignettes.mjs          → écrit public/ingredients/*.webp et public/utensils/*.webp
+// node scripts/build-vignettes.mjs          → écrit public/ingredients, public/utensils et public/materiel (matériel des séances)
 // node scripts/build-vignettes.mjs --check  → vérifie que chaque vignette existe, et que ces deux dossiers ne
 //                                            contiennent rien d'autre (une image d'une autre source y passerait inaperçue)
 import sharp from "sharp";
@@ -14,13 +14,13 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { lireFluent } from "./vignettes/fluent.mjs";
 
-const MODULES = ["serie-1", "herbes", "declinaisons", "serie-2", "serie-3", "serie-4", "serie-5", "hiver-festif", "carte-blanche", "soirs-faciles", "cuisines-du-monde", "dejeuners-a-emporter", "poisson-quotidien", "tout-cuit-ensemble", "retouches", "ustensiles-retouches", "ustensiles-tout-cuit-ensemble", "ustensiles-classiques", "ustensiles-petits-plaisirs", "ustensiles-carte-blanche", "ustensiles-festif", "ustensiles-1", "ustensiles-2", "ustensiles-3"];
+const MODULES = ["serie-1", "herbes", "declinaisons", "serie-2", "serie-3", "serie-4", "serie-5", "hiver-festif", "carte-blanche", "soirs-faciles", "cuisines-du-monde", "dejeuners-a-emporter", "poisson-quotidien", "tout-cuit-ensemble", "retouches", "primeurs", "marche", "materiel", "ustensiles-retouches", "ustensiles-extension", "ustensiles-tout-cuit-ensemble", "ustensiles-classiques", "ustensiles-petits-plaisirs", "ustensiles-carte-blanche", "ustensiles-festif", "ustensiles-1", "ustensiles-2", "ustensiles-3"];
 const DESSINS = {};
 for (const m of MODULES) {
   const lot = (await import(`./vignettes/dessins/${m}.mjs`)).default;
   for (const [cle, svg] of Object.entries(lot)) {
     if (DESSINS[cle]) throw new Error(`« ${cle} » est dessiné deux fois (${m}).`);
-    DESSINS[cle] = { svg, ustensile: m.startsWith("ustensiles") };
+    DESSINS[cle] = { svg, dossier: m.startsWith("ustensiles") ? "utensils" : m === "materiel" ? "materiel" : "ingredients" };
   }
 }
 
@@ -44,11 +44,11 @@ const FLUENT_USTENSILES = { "couteau": "kitchen_knife", "cuillere": "spoon", "bo
 const DECLINAISONS_USTENSILES = new Set(["poele", "faitout", "assiette", "fourchette"]);
 
 /* Le catalogue complet : dossier → nom → SVG. */
-const CATALOGUE = { ingredients: {}, utensils: {} };
+const CATALOGUE = { ingredients: {}, utensils: {}, materiel: {} };
 for (const [cle, f] of Object.entries(FLUENT_INGREDIENTS)) CATALOGUE.ingredients[cle] = lireFluent(f);
 for (const [cle, f] of Object.entries(FLUENT_USTENSILES)) CATALOGUE.utensils[cle] = lireFluent(f);
-for (const [cle, { svg, ustensile }] of Object.entries(DESSINS)) {
-  const dossier = ustensile || DECLINAISONS_USTENSILES.has(cle) ? "utensils" : "ingredients";
+for (const [cle, { svg, dossier: d0 }] of Object.entries(DESSINS)) {
+  const dossier = DECLINAISONS_USTENSILES.has(cle) ? "utensils" : d0;
   if (CATALOGUE[dossier][cle]) throw new Error(`« ${cle} » existe déjà dans ${dossier} (emoji Fluent).`);
   CATALOGUE[dossier][cle] = svg;
 }
@@ -77,7 +77,7 @@ for (const [dossier, lot] of Object.entries(CATALOGUE)) {
 }
 if (verifier) {
   if (ecarts) process.exit(1);
-  console.log(`✓ ${Object.keys(CATALOGUE.ingredients).length} vignettes d'ingrédients et ${Object.keys(CATALOGUE.utensils).length} d'ustensiles présentes.`);
+  console.log(`✓ ${Object.keys(CATALOGUE.ingredients).length} vignettes d'ingrédients, ${Object.keys(CATALOGUE.utensils).length} d'ustensiles et ${Object.keys(CATALOGUE.materiel).length} de matériel présentes.`);
 } else {
-  console.log(`${ecrits} vignettes écrites (${(poids / 1024).toFixed(0)} Ko) : ${Object.keys(CATALOGUE.ingredients).length} ingrédients, ${Object.keys(CATALOGUE.utensils).length} ustensiles.`);
+  console.log(`${ecrits} vignettes écrites (${(poids / 1024).toFixed(0)} Ko) : ${Object.keys(CATALOGUE.ingredients).length} ingrédients, ${Object.keys(CATALOGUE.utensils).length} ustensiles, ${Object.keys(CATALOGUE.materiel).length} matériel.`);
 }
