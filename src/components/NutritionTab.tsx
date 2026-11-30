@@ -473,6 +473,17 @@ export default function NutritionTab() {
     [regime],
   );
   const nbEnvies = famillesEnvies.reduce((t, f) => t + f.envies.length, 0);
+  /* Une envie ouverte trie les recettes UNE fois par choix (2026-11-30). Écrit
+     dans le rendu, ce tri repassait sur toute la banque (et une fois par puce
+     possible) à chaque rendu de l’écran, un favori ou un toast compris. */
+  const vueEnvie = useMemo(
+    () => (envieVue ? {
+      heros: photoEnvie(envieVue.id, regime),
+      recettes: recettesDe(envieVue.id, regime, envieVue.filtres),
+      puces: pucesDe(envieVue.id, regime, envieVue.filtres),
+    } : null),
+    [envieVue, regime],
+  );
   const nbRecettes = useMemo(() => RECIPES.filter((r) => convient(r, regime)).length, [regime]);
 
   /* ── Le moment de l'année (lib/momentsSaison) ──
@@ -613,9 +624,9 @@ export default function NutritionTab() {
             key={envieVue.id}
             titre={envie(envieVue.id).label}
             sousTitre={envie(envieVue.id).sousTitre}
-            heros={photoEnvie(envieVue.id, regime)}
-            recettes={recettesDe(envieVue.id, regime, envieVue.filtres)}
-            puces={pucesDe(envieVue.id, regime, envieVue.filtres)}
+            heros={vueEnvie?.heros ?? ""}
+            recettes={vueEnvie?.recettes ?? []}
+            puces={vueEnvie?.puces ?? []}
             onPuce={basculerPuce}
             guide={guide}
             estFavori={favoris.estRecette}

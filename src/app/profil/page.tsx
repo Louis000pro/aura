@@ -800,10 +800,9 @@ export default function ProfilPage() {
         </div>
 
         {/* Le nom à gauche, en héros ; la photo à droite, dans son cadre de rang. */}
+        {/* Là dès l’arrivée, comme le reste de la page (2026-11-30). */}
         <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          initial={false}
           className="flex items-start gap-4 mt-6"
         >
           <div className="flex-1 min-w-0 flex flex-col gap-2 pt-1">

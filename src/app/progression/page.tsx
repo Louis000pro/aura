@@ -3046,8 +3046,10 @@ export default function ProgressionPage() {
       <div className="w-full max-w-xl flex flex-col">
 
         {/* ── En-tête : le titre, puis les quatre vues ── */}
+        {/* Le titre est là dès l’arrivée sur l’onglet, comme le reste de la page
+            (2026-11-30) : il réapparaissait en fondu d’une demi-seconde à chaque visite. */}
         <motion.div
-          initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
+          initial={false}
           className="mb-1"
         >
           <h1 className="text-[34px] leading-none" style={{ color: "var(--text-1)", fontWeight: 800, fontVariationSettings: "var(--w-voix)" }}>

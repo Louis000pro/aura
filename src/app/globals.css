@@ -803,6 +803,12 @@ html:not(.a-session) .mobile-nav { display: none !important; }
   /* Sans ombres (Louis, 2026-11-30) : une seule ombre, montante. */
   box-shadow: 0 -10px 40px rgba(20, 16, 40, .12);
 }
+/* L'entrée d'une feuille du bas (`PanneauFeuille`), jouée par le compositeur
+   (2026-11-30). Sans remplissage : à sa fin, le style en ligne de framer
+   (le glissement au doigt, la sortie) reprend la main. */
+@keyframes vy-feuille-entree { from { transform: translateY(48px); } }
+.vy-feuille-entree { animation: vy-feuille-entree .18s cubic-bezier(.22, 1, .36, 1); }
+
 /* Liquid Glass — maquette validée par Louis le 2026-11-14.
    Matériau propre à la navigation mobile : les autres surfaces gardent
    leur verre. Reflets neutres et goutte translucide. */

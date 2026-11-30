@@ -24,7 +24,7 @@ function contenuDejaDefile(cible: Element, panneau: HTMLElement) {
   return false;
 }
 
-export function PanneauFeuille({ onFermer, children, style, ...props }: HTMLMotionProps<"div"> & {
+export function PanneauFeuille({ onFermer, children, style, className, ...props }: HTMLMotionProps<"div"> & {
   onFermer: () => void;
 }) {
   const panneau = useRef<HTMLDivElement>(null);
@@ -176,13 +176,20 @@ export function PanneauFeuille({ onFermer, children, style, ...props }: HTMLMoti
       {...props}
       data-feuille
       ref={panneau}
+      /* ⚠️ L’ENTRÉE EST UNE ANIMATION CSS, PAS UN VARIANT (2026-11-30). La
+         montée de 48 px était jouée par framer sur `y`, donc en JavaScript,
+         pendant que la feuille montait tout son contenu : elle sautait au lieu
+         de glisser. La classe `vy-feuille-entree` (globals.css) la confie au
+         compositeur ; une animation CSS passe devant le style en ligne de
+         `y`, et sans remplissage elle rend la main à framer dès sa fin, pour
+         le glissement au doigt et la sortie. */
+      className={reduit ? className : `vy-feuille-entree ${className ?? ""}`}
       style={{ ...style, y }}
-      initial="entree"
+      initial={false}
       animate="enPlace"
       exit="sortie"
       variants={{
-        entree: { y: reduit ? 0 : 48 },
-        enPlace: { y: 0, transition: { duration: reduit ? 0 : 0.18, ease: EASE } },
+        enPlace: { y: 0 },
         sortie: () => {
           const rect = panneau.current?.getBoundingClientRect();
           const horsEcran = rect ? window.innerHeight - rect.top + y.get() + 8 : y.get();
