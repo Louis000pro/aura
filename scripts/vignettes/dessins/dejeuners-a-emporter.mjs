@@ -34,18 +34,6 @@ I.orge = dessiner("orge", (d) => {
   }
 });
 
-I.pistache = dessiner("pistache", (d) => {
-  for (const [x,y] of [[2,8],[13,4],[16,15],[4,19]]) {
-    d.vol(`M${x} ${y+3}q6 -6 11 -1q2 4 -4 8q-5 2 -7 -2Z`, M.olive);
-    d.trait(`M${x+2} ${y+6}q4 -1 6 -3`, "#866144", .7);
-  }
-});
 
-I["graines-de-courge"] = dessiner("graines-de-courge", (d) => {
-  for (const [x,y] of [[2,9],[10,5],[19,8],[7,15],[17,16],[11,23]]) {
-    d.vol(`M${x} ${y+5}q4 -5 10 -4q-1 5 -6 6q-3 0 -4 -2Z`, M.olive);
-    d.trait(`M${x+1} ${y+5}l6 -3`, "#647C35", .55);
-  }
-});
 
 export default I;
