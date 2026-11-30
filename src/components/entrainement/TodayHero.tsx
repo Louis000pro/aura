@@ -180,7 +180,7 @@ export default function TodayHero({
         <motion.div
           className="absolute inset-0"
           style={{ background: "linear-gradient(100deg, transparent 30%, rgba(var(--accent-rgb),0.08) 50%, transparent 70%)" }}
-          animate={{ x: ["-100%", "100%"] }}
+          animate={{ transform: ["translateX(-100%)", "translateX(100%)"] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>

@@ -34,7 +34,7 @@ function Sk({ w = "100%", h, circle = false, r = 8 }: { w?: number | string; h: 
       style={{ width: circle ? h : w, height: h, borderRadius: circle ? 999 : r, background: "rgba(var(--violet-mid-rgb),0.22)", flexShrink: 0 }}>
       <motion.span aria-hidden className="absolute inset-y-0 pointer-events-none"
         style={{ width: "60%", background: "linear-gradient(90deg,transparent,rgba(var(--violet-mid-rgb),0.55),transparent)" }}
-        initial={{ x: "-100%" }} animate={{ x: "200%" }}
+        initial={{ transform: "translateX(-100%)" }} animate={{ transform: "translateX(200%)" }}
         transition={{ duration: 1.45, repeat: Infinity, ease: "easeInOut" }} />
     </span>
   );
@@ -118,7 +118,7 @@ export default function RecipeSheet({
             <div className="relative overflow-hidden" style={{ height: 200, background: "rgba(var(--violet-mid-rgb),0.22)" }}>
               <motion.span aria-hidden className="absolute inset-y-0 pointer-events-none"
                 style={{ width: "60%", background: "linear-gradient(90deg,transparent,rgba(var(--violet-mid-rgb),0.55),transparent)" }}
-                initial={{ x: "-100%" }} animate={{ x: "200%" }}
+                initial={{ transform: "translateX(-100%)" }} animate={{ transform: "translateX(200%)" }}
                 transition={{ duration: 1.45, repeat: Infinity, ease: "easeInOut" }} />
               <button onClick={onClose} aria-label="Fermer"
                 className="absolute top-3 left-3 w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"

@@ -486,7 +486,7 @@ export default function ExerciseAnalyzer() {
         {loading && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3"
             style={{ background: "rgba(0,0,0,0.72)" }}>
-            <motion.div animate={{ rotate: 360 }} transition={{ duration: 0.75, repeat: Infinity, ease: "linear" }}>
+            <motion.div animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 0.75, repeat: Infinity, ease: "linear" }}>
               <Loader2 size={24} style={{ color: "var(--accent)" }} />
             </motion.div>
             <p className="text-[16px] font-light" style={{ color: "rgba(255,255,255,0.5)" }}>Caméra en cours…</p>
@@ -568,7 +568,7 @@ export default function ExerciseAnalyzer() {
             <motion.div key="loading-mp" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl"
               style={{ background: "rgba(var(--tint-violet-rgb),0.4)", border: "1px solid rgba(var(--violet-mid-rgb),0.22)" }}>
-              <motion.div animate={{ rotate: 360 }} transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}>
+              <motion.div animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}>
                 <Loader2 size={13} style={{ color: "var(--accent)" }} />
               </motion.div>
               <p className="text-[16px] font-light" style={{ color: "var(--text-2)" }}>Chargement du modèle IA…</p>

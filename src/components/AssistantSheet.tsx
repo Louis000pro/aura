@@ -182,7 +182,7 @@ function PointPresence() {
     <span aria-hidden className="relative flex-shrink-0" style={{ width: 9, height: 9 }}>
       {!reduire && (
         <motion.span className="absolute inset-0 rounded-full" style={{ background: "#8B5CF6" }}
-          animate={{ scale: [1, 2.4], opacity: [0.5, 0] }}
+          animate={{ transform: ["scale(1)", "scale(2.4)"], opacity: [0.5, 0] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} />
       )}
       <span className="absolute inset-0 rounded-full" style={{ background: "#8B5CF6" }} />

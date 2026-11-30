@@ -86,7 +86,7 @@ export default function NavOrb({ size = 48, glyph }: { size?: number; glyph?: nu
           <>
             <motion.span key="p1" className="absolute rounded-full pointer-events-none"
               style={{ width: px, height: px, border: "1.5px solid rgba(var(--accent-rgb),0.5)" }}
-              animate={{ scale: [1, 2.1], opacity: [0.6, 0] }}
+              animate={{ transform: ["scale(1)", "scale(2.1)"], opacity: [0.6, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }} />
             <motion.span key="p2" className="absolute rounded-full pointer-events-none"
               style={{ width: px, height: px, border: "1.5px solid rgba(var(--gold-rgb),0.5)" }}
@@ -139,8 +139,8 @@ export default function NavOrb({ size = 48, glyph }: { size?: number; glyph?: nu
                 ))}
               </motion.span>
             ) : processing ? (
-              <motion.span key="proc" initial={{ opacity: 0 }} animate={{ opacity: 1, rotate: 360 }} exit={{ opacity: 0 }}
-                transition={{ rotate: { duration: 1.4, repeat: Infinity, ease: "linear" }, opacity: { duration: 0.2 } }}
+              <motion.span key="proc" initial={{ opacity: 0 }} animate={{ opacity: 1, transform: ["rotate(0deg)", "rotate(360deg)"] }} exit={{ opacity: 0 }}
+                transition={{ transform: { duration: 1.4, repeat: Infinity, ease: "linear" }, opacity: { duration: 0.2 } }}
                 className="rounded-full"
                 style={{ width: px * 0.65, height: px * 0.65, border: "2px solid rgba(var(--accent-rgb),0.3)", borderTopColor: "var(--accent)" }} />
             ) : pressing ? (

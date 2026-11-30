@@ -134,7 +134,7 @@ function EmptyState() {
       {/* Simple illustration */}
       <motion.div
         className="relative w-24 h-24"
-        animate={{ y: [0, -6, 0] }}
+        animate={{ transform: ["translateY(0px)", "translateY(-6px)", "translateY(0px)"] }}
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
       >
         <div

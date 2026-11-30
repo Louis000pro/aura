@@ -67,7 +67,7 @@ export function PointsSaisie() {
     <>
       {[0, 1, 2].map((i) => (
         <motion.span key={i} className="block w-1.5 h-1.5 rounded-full" style={{ background: "var(--exp-encre)" }}
-          animate={{ y: [0, -4, 0], opacity: [0.35, 1, 0.35] }}
+          animate={{ transform: ["translateY(0px)", "translateY(-4px)", "translateY(0px)"], opacity: [0.35, 1, 0.35] }}
           transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }} />
       ))}
     </>

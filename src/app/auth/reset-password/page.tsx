@@ -157,7 +157,7 @@ export default function ResetPasswordPage() {
             <div className="flex flex-col items-center gap-4 py-10">
               <motion.div className="w-8 h-8 rounded-full border-2"
                 style={{ borderColor:"rgba(var(--accent-rgb),0.2)",borderTopColor:"var(--accent)" }}
-                animate={{ rotate:360 }} transition={{ duration:0.8,repeat:Infinity,ease:"linear" }} />
+                animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration:0.8,repeat:Infinity,ease:"linear" }} />
               <p className="text-[16px] font-light" style={{ color:"var(--text-2)" }}>Vérification du lien…</p>
             </div>
           )}
@@ -238,11 +238,11 @@ export default function ResetPasswordPage() {
                   style={{ background:ACTION_BG,color:"#fff",boxShadow:"0 4px 24px rgba(139,92,246,0.42),inset 0 1px 0 rgba(255,255,255,0.28)",opacity:(!password||!confirm)?0.6:1 }}>
                   <motion.div className="absolute inset-0 pointer-events-none"
                     style={{ background:"linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.3) 50%,transparent 60%)" }}
-                    animate={{ x:["-120%","120%"] }} transition={{ duration:2.5,repeat:Infinity,repeatDelay:1.2 }} />
+                    animate={{ transform:["translateX(-120%)","translateX(120%)"] }} transition={{ duration:2.5,repeat:Infinity,repeatDelay:1.2 }} />
                   {loading ? (
                     <motion.div className="w-4 h-4 rounded-full border-2 mx-auto relative z-10"
                       style={{ borderColor:"rgba(255,255,255,0.3)",borderTopColor:"#fff" }}
-                      animate={{ rotate:360 }} transition={{ duration:0.8,repeat:Infinity,ease:"linear" }} />
+                      animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration:0.8,repeat:Infinity,ease:"linear" }} />
                   ) : (
                     <span className="relative z-10">Enregistrer le nouveau mot de passe</span>
                   )}

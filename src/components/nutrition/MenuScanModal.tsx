@@ -269,7 +269,7 @@ export default function MenuScanModal({ objectiveLine, objectiveChip, goalKnown,
                         style={{ height: 56, background: "linear-gradient(180deg,transparent,rgba(139,92,246,0.55) 60%,transparent)", boxShadow: "none" }} />
                     </motion.div>
                     <div className="absolute left-0 right-0 flex items-center justify-center gap-2" style={{ bottom: 16 }}>
-                      <motion.div animate={{ rotate: 360 }} transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}>
+                      <motion.div animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}>
                         <AssistantSpark px={16} />
                       </motion.div>
                       <motion.span animate={{ opacity: [0.6, 1, 0.6] }} transition={{ duration: 1.6, repeat: Infinity }}

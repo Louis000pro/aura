@@ -222,7 +222,7 @@ export default function NutritionCalendar({ onDayClick }: { onDayClick: (date: D
         <div className="flex justify-center py-16">
           <motion.div className="w-5 h-5 rounded-full border-2"
             style={{ borderColor: "rgba(var(--accent-rgb),0.2)", borderTopColor: "var(--accent)" }}
-            animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }} />
+            animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }} />
         </div>
       ) : (
         <>

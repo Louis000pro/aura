@@ -306,7 +306,7 @@ export default function AdminPage() {
       <div className="min-h-screen flex items-center justify-center">
         <motion.div className="w-8 h-8 rounded-full border-2"
           style={{ borderColor: "rgba(var(--accent-rgb),0.25)", borderTopColor: "var(--accent)" }}
-          animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }} />
+          animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }} />
       </div>
     );
   }

@@ -32,12 +32,21 @@ export default function ExerciseThumb({
   /* Navigateur sans IntersectionObserver : on affiche tout de suite. */
   const [visible, setVisible] = useState(() => typeof IntersectionObserver === "undefined");
   const [frame, setFrame] = useState(0);
+  /* Les poses restent montées une fois vues, mais la boucle ne tourne que
+     tant que la vignette est près de l’écran (2026-11-30) : dans la
+     bibliothèque, après un défilement, les cent personnages tournaient
+     tous en même temps, chacun avec son rendu toutes les 0,9 s. */
+  const [enVue, setEnVue] = useState(() => typeof IntersectionObserver === "undefined");
 
   useEffect(() => {
     const el = boite.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
-      entries => { if (entries.some(e => e.isIntersecting)) setVisible(true); },
+      entries => {
+        const vue = entries.some(e => e.isIntersecting);
+        setEnVue(vue);
+        if (vue) setVisible(true);
+      },
       { rootMargin: "240px" },
     );
     io.observe(el);
@@ -45,7 +54,7 @@ export default function ExerciseThumb({
   }, []);
 
   useEffect(() => {
-    if (!visible || !guide || guide.frames < 2) return;
+    if (!visible || !enVue || !guide || guide.frames < 2) return;
     if (typeof window !== "undefined" &&
         window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     let boucle: ReturnType<typeof setInterval> | null = null;
@@ -53,7 +62,7 @@ export default function ExerciseThumb({
       boucle = setInterval(() => setFrame(f => (f + 1) % guide.frames), 900);
     }, delay % 900);
     return () => { clearTimeout(depart); if (boucle) clearInterval(boucle); };
-  }, [visible, guide, delay]);
+  }, [visible, enVue, guide, delay]);
 
   const g = guide ? pickGenre(guide, genre) : "f";
 

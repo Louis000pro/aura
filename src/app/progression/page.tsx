@@ -2026,7 +2026,7 @@ function ImproviseSheet({ defaultPlace, defaultHalteres, difficulty, onClose, on
         >
           {loading ? (
             <>
-              <motion.span animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} className="flex">
+              <motion.span animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} className="flex">
                 <Sparkles size={15} strokeWidth={2} />
               </motion.span>
               Ta séance se prépare…

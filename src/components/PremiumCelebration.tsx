@@ -63,7 +63,7 @@ export default function PremiumCelebration({ onClose }: { onClose: () => void })
         {/* Bordure dégradée signature + reflet rotatif (DA "Du Jour") */}
         <div className="absolute inset-0 rounded-[30px]" style={{ background: "linear-gradient(130deg,#A78BFA 0%,#C4A8FF 30%,#F5E6A3 65%,#FFB088 100%)", opacity: 0.9 }} />
         <motion.div className="absolute" style={{ top: "-60%", left: "-60%", width: "220%", height: "220%", background: "conic-gradient(from 0deg, transparent 0deg, transparent 300deg, rgba(255,255,255,0.9) 340deg, transparent 360deg)" }}
-          animate={{ rotate: 360 }} transition={{ duration: 3, repeat: Infinity, ease: "linear" }} />
+          animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 3, repeat: Infinity, ease: "linear" }} />
 
         {/* Contenu */}
         <div className="relative rounded-[28px] px-8 py-10 text-center"

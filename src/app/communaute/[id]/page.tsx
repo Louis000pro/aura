@@ -1116,7 +1116,7 @@ function EnTrainDEcrire({ noms, couleur: c }: {
             key={i}
             className="block h-[5px] w-[5px] rounded-full"
             style={{ background: c.t3 }}
-            animate={{ opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
+            animate={{ opacity: [0.3, 1, 0.3], transform: ["translateY(0px)", "translateY(-2px)", "translateY(0px)"] }}
             transition={{ duration: 1.3, repeat: Infinity, delay: i * 0.18 }}
           />
         ))}

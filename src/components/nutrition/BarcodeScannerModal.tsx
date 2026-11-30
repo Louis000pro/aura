@@ -305,7 +305,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}
                 className="flex flex-col items-center gap-4 py-8">
                 <motion.div
-                  animate={{ rotate: 360 }}
+                  animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }}
                   transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}>
                   <Loader2 size={36} strokeWidth={1.5} style={{ color: "var(--exp-encre)" }} />
                 </motion.div>
@@ -366,7 +366,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
                             minWidth: 80, justifyContent: "center",
                           }}>
                           {estimating
-                            ? <motion.div animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}>
+                            ? <motion.div animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}>
                                 <Loader2 size={13} strokeWidth={2} />
                               </motion.div>
                             : <>Estimer</>}

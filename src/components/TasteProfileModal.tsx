@@ -107,7 +107,7 @@ export default function TasteProfileModal({ onClose, onSaved }: { onClose: () =>
           {loading ? (
             <div className="flex items-center justify-center py-12">
               <motion.div className="w-8 h-8 rounded-full border-2" style={{ borderColor: "var(--violet-mid)", borderTopColor: "var(--accent)" }}
-                animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} />
+                animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} />
             </div>
           ) : success ? (
             <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-col items-center gap-3 py-10">

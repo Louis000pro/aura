@@ -149,7 +149,7 @@ export default function FollowListModal({
             <div className="flex justify-center py-12">
               <motion.div className="w-6 h-6 rounded-full border-2"
                 style={{ borderColor: "rgba(var(--accent-rgb),0.2)", borderTopColor: "var(--accent)" }}
-                animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }} />
+                animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }} />
             </div>
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 gap-2">

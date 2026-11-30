@@ -68,7 +68,7 @@ communauté) ; les modales centrées partagent une ouverture sans rebond
 (`lib/animationsFenetre.ts`, `FENETRE`) ; les barres, balayages et
 interrupteurs bougent en `transform` ou `clip-path`, jamais en largeur ou
 position ; les lecteurs de cours ne redessinent plus l'article en défilant ;
-`MotionConfig reducedMotion="user"` à la racine. ⚠️ Règles : jamais de
+`MotionConfig reducedMotion="user"` à la racine ; pendant une séance, le lanceur ne relit plus le brouillon de reprise (il redessinait l’écran caché sous le tunnel chaque seconde) ; les vignettes animées s’arrêtent hors écran ; chargeurs et boucles infinies en chaîne `transform`. ⚠️ Règles : jamais de
 `backdrop-filter` sur un voile plein écran, une surface opaque ou un élément
 répété dans une liste ; un `AnimatePresence mode="wait"` écrit ses durées ;
 une animation framer qui doit glisser s'écrit en chaîne `transform`, sans

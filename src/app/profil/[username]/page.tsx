@@ -300,7 +300,7 @@ export default function PublicProfilePage() {
         <motion.div
           className="w-8 h-8 rounded-full border-2"
           style={{ borderColor: "rgba(var(--accent-rgb),0.2)", borderTopColor: "var(--accent)" }}
-          animate={{ rotate: 360 }}
+          animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }}
           transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
         />
       </div>

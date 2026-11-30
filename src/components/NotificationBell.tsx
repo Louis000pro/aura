@@ -367,7 +367,7 @@ export default function NotificationBell({ side = "right" }: { side?: "right" | 
               className="absolute inset-0 rounded-2xl pointer-events-none"
               style={{ background: "radial-gradient(circle, rgba(var(--accent-rgb),0.5) 0%, transparent 70%)" }}
               initial={{ opacity: 0 }}
-              animate={{ scale: [1, 1.4, 1], opacity: [0.55, 0, 0.55] }}
+              animate={{ transform: ["scale(1)", "scale(1.4)", "scale(1)"], opacity: [0.55, 0, 0.55] }}
               exit={{ opacity: 0 }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             />
@@ -378,7 +378,7 @@ export default function NotificationBell({ side = "right" }: { side?: "right" | 
         <motion.span
           className="relative"
           style={{ display: "inline-flex", transformOrigin: "50% 0%" }}
-          animate={announceGlow ? { rotate: [0, -14, 12, -9, 7, -4, 0] } : { rotate: 0 }}
+          animate={announceGlow ? { transform: ["rotate(0deg)", "rotate(-14deg)", "rotate(12deg)", "rotate(-9deg)", "rotate(7deg)", "rotate(-4deg)", "rotate(0deg)"] } : { transform: "rotate(0deg)" }}
           transition={announceGlow ? { duration: 1.2, repeat: Infinity, repeatDelay: 1.8, ease: "easeInOut" } : { duration: 0.2 }}
         >
           <Bell size={18} strokeWidth={1.5} style={{ color: open || announceGlow ? "var(--accent)" : "var(--text-3)" }} />

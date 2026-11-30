@@ -143,7 +143,7 @@ export default function AiMemoryManager({ onClose }: { onClose: () => void }) {
           {loading ? (
             <div className="flex items-center justify-center py-12">
               <motion.div className="w-8 h-8 rounded-full border-2" style={{ borderColor: "var(--violet-mid)", borderTopColor: "var(--accent)" }}
-                animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} />
+                animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} />
             </div>
           ) : memories.length === 0 ? (
             /* Pas de deuxième visage ici : celui de l'en-tête est juste

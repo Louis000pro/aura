@@ -77,7 +77,16 @@ function WorkoutLaunchSession({ children, user }: { children: React.ReactNode; u
   const [supplement, setSupplement] = useState<string | null>(null);
   const [repriseDifferee, setRepriseDifferee] = useState<string | null>(null);
   const [sauvegardeFragile, setSauvegardeFragile] = useState(false);
-  const lecture = useCallback(() => lireReprise(userId), [userId]);
+  /* ⚠️ PENDANT UNE SÉANCE, LE BROUILLON NE SE RELIT PAS (2026-11-30). Le
+     tunnel le réécrit chaque seconde (le chrono avance), donc sa lecture
+     rendait un nouvel objet chaque seconde : ce fournisseur, le tunnel et
+     tout écran abonné au lanceur (l'accueil ou Entraînement, cachés sous le
+     tunnel) se redessinaient une fois par seconde pendant toute la séance.
+     Pendant la lecture, personne ne s'en sert : la reprise exposée vaut
+     `null` et le conflit ne se calcule que sans lecteur. Dès que le lecteur
+     se ferme, le brouillon se relit tel quel. */
+  const enLecture = active?.userId === userId;
+  const lecture = useCallback(() => (enLecture ? null : lireReprise(userId)), [userId, enLecture]);
   const observer = useCallback((notifier: () => void) => observerReprise(userId, notifier), [userId]);
   const brouillon = useSyncExternalStore(observer, lecture, RIEN);
   const verrou = useRef<{ executionId: string; liberer: () => void } | null>(null);

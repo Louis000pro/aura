@@ -39,7 +39,9 @@ export default function GemmeRang({
 
   const flottement = reduce || !flotte
     ? {}
-    : { animate: { y: [0, -10, 0] }, transition: { duration: 3.6, ease: "easeInOut" as const, repeat: Infinity } };
+    /* En chaîne `transform` : le navigateur joue la boucle au compositeur.
+       Avec `y`, framer la recalculait en JavaScript à chaque image, sans fin. */
+    : { animate: { transform: ["translateY(0px)", "translateY(-10px)", "translateY(0px)"] }, transition: { duration: 3.6, ease: "easeInOut" as const, repeat: Infinity } };
 
   return (
     <motion.div

@@ -223,6 +223,9 @@ compositeur pourrait le faire ; qu'est-ce qui fait attendre pour rien.
 | « Réduire les animations » coupait les animations CSS, pas celles de framer-motion | `MotionConfig reducedMotion="user"` à la racine | `components/ConfigMouvement.tsx` |
 | Un rail horizontal arrivé au bout passait le geste à la page (rebond, retour en arrière sur Android) | `overscroll-behavior-x: contain` sur les rails | `app/globals.css` |
 | Sur iPhone, `:active` (le retour au toucher) ne s'applique que si la page écoute le toucher | Un écouteur `touchstart` passif, vide, dans le `<head>` | `app/layout.tsx` |
+| Pendant une séance, le tunnel réécrit le brouillon de reprise chaque seconde ; sa lecture (`useSyncExternalStore`) rendait un nouvel objet chaque seconde : le fournisseur du lanceur, le tunnel et l'écran caché dessous (accueil ou Entraînement entiers) se redessinaient une fois par seconde pendant toute la séance | Le brouillon ne se relit pas tant qu'un lecteur est ouvert (personne ne s'en sert pendant ce temps) ; il se relit dès la fermeture | `context/WorkoutLaunchContext.tsx` |
+| Les vignettes animées des mouvements continuaient de tourner une fois sorties de l'écran : dans la bibliothèque, après un défilement, les 102 personnages tournaient ensemble | La boucle s'arrête hors écran, les poses restent montées | `seance/ExerciseThumb.tsx` |
+| Les boucles infinies de framer (chargeurs qui tournent, flottement de la gemme, cloche, lueurs, points « en train d'écrire », reflets de chargement) tournaient en JavaScript à chaque image, donc saccadaient pendant les chargements | En chaîne `transform` : jouées par le navigateur (vérifié dans `motion-dom`, `acceleratedValues` : `opacity`, `clipPath`, `filter`, `transform` ; pas avec `repeatDelay`) | une vingtaine de fichiers |
 
 **Règles ajoutées.**
 - **Ce qui répond au doigt ne doit pas attendre la page.** Un onglet, une

@@ -358,7 +358,7 @@ function EditProfileModal({
                 <motion.div
                   className="w-5 h-5 rounded-full border-2"
                   style={{ borderColor: "rgba(var(--accent-rgb),0.3)", borderTopColor: "var(--accent)" }}
-                  animate={{ rotate: 360 }}
+                  animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }}
                   transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
                 />
               </div>
@@ -457,7 +457,7 @@ function EditProfileModal({
               <motion.div
                 className="w-4 h-4 rounded-full border-2"
                 style={{ borderColor: "rgba(var(--text-1-rgb),0.3)", borderTopColor: "var(--text-1)" }}
-                animate={{ rotate: 360 }}
+                animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }}
                 transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
               />
               Sauvegarde…
@@ -1187,7 +1187,7 @@ export default function ProfilPage() {
               <div className="flex justify-center py-16">
                 <motion.div className="w-6 h-6 rounded-full border-2"
                   style={{ borderColor: "rgba(var(--accent-rgb),0.2)", borderTopColor: "var(--accent)" }}
-                  animate={{ rotate: 360 }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }} />
+                  animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }} transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }} />
               </div>
             ) : amis.length === 0 ? (
               <EtatVideGuide
