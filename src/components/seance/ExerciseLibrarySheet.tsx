@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Search, Check, Plus, Sparkles } from "lucide-react";
 import ExerciseThumb from "./ExerciseThumb";
@@ -74,7 +75,10 @@ export default function ExerciseLibrarySheet({
   const filtreActif = { background: "#8B5CF6", color: "#fff", border: "1px solid transparent" };
   const filtreRepos = { background: "rgba(var(--surface-rgb),0.7)", color: "var(--text-3)", border: "1px solid rgba(var(--tint-violet-rgb),0.9)" };
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  // Les deux feuilles doivent passer au-dessus de la navigation, hors du template de page.
+  return createPortal(
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[104] flex items-end md:items-center justify-center md:px-4"
@@ -305,6 +309,7 @@ export default function ExerciseLibrarySheet({
           />
         )}
       </AnimatePresence>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
