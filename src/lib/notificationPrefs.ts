@@ -15,6 +15,7 @@
    ════════════════════════════════════════════════════════════════════ */
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { lireParLots } from "@/lib/lectureParLots";
 
 export type CategorieNotif = "rappel" | "message" | "ami" | "relais" | "maj";
 
@@ -74,10 +75,13 @@ export async function preferencesDeLot(
   for (const id of userIds) carte.set(id, { ...PAR_DEFAUT });
   if (!userIds.length) return carte;
 
-  const { data, error } = await client
+  // Par lots (2026-12-03) : une liste de milliers d'identifiants dépasse la
+  // longueur d'une adresse, et la lecture échouait en entier.
+  const { data, error } = await lireParLots(userIds, (lot) => client
     .from("notification_prefs")
     .select("user_id, rappel, message, ami, relais, maj")
-    .in("user_id", userIds);
+    .in("user_id", lot)
+    .order("user_id"));
 
   if (error || !data) return carte;
   for (const ligne of data as Ligne[]) {

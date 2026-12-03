@@ -66,6 +66,9 @@ function formatRelative(iso: string) {
   return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
 }
 
+/** Toutes les deux minutes : assez pour une cloche, le push prévient tout de suite. */
+const RELECTURE_NOTIFS_MS = 120_000;
+
 export default function NotificationBell({ side = "right" }: { side?: "right" | "bottom" | "top" }) {
   const { user } = useAuth();
   const [notifs, setNotifs] = useState<Notif[]>([]);
@@ -90,39 +93,51 @@ export default function NotificationBell({ side = "right" }: { side?: "right" | 
     setUnseenAnn(getUnseenAnnouncementIds());
   }, []);
 
+  /* Relecture au lieu du temps réel (2026-12-03, montée en charge).
+     Un canal temps réel restait ouvert sur chaque écran de l’app, et le
+     forfait gratuit de Supabase n’en accepte que 200 à la fois : au-delà, la
+     cloche cessait de se mettre à jour pour tout le monde. On relit donc à
+     l’ouverture, au retour sur l’app, toutes les deux minutes tant que l’app
+     est à l’écran, et à l’ouverture du panneau. Le push, lui, reste instantané. */
+  const relireRef = useRef<() => void>(() => {});
   useEffect(() => {
     if (!user) return;
     const supabase = createClient();
-    let channel: ReturnType<typeof supabase.channel> | null = null;
+    let vivant = true;
+    let enCours = false;
 
-    void Promise.resolve(
-      supabase
-        .from("notifications")
-        .select("*")
-        .eq("user_id", user.id)
-        // Les types morts restent en base ; on ne les lit plus.
-        .in("type", TYPES_NOTIF_VIVANTS)
-        .order("created_at", { ascending: false })
-        .limit(30)
-    ).then(({ data, error }) => {
-        if (error) return;
-        if (data) setNotifs(data as Notif[]);
+    const relire = () => {
+      if (enCours || document.visibilityState === "hidden") return;
+      enCours = true;
+      void Promise.resolve(
+        supabase
+          .from("notifications")
+          .select("*")
+          .eq("user_id", user.id)
+          // Les types morts restent en base ; on ne les lit plus.
+          .in("type", TYPES_NOTIF_VIVANTS)
+          .order("created_at", { ascending: false })
+          .limit(30)
+      ).then(({ data, error }) => {
+          // Une lecture ratée ne vide rien : on garde ce qui est affiché.
+          if (!vivant || error || !data) return;
+          setNotifs(data as Notif[]);
+        })
+        .catch(() => {})
+        .finally(() => { enCours = false; });
+    };
+    relireRef.current = relire;
 
-        try {
-          channel = supabase
-            .channel(`notifs-${user.id}`)
-            .on(
-              "postgres_changes",
-              { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` },
-              (payload) => { setNotifs((prev) => [payload.new as Notif, ...prev]); }
-            )
-            .subscribe();
-        } catch { /* realtime non disponible */ }
-      })
-      .catch(() => {});
+    relire();
+    const minuterie = window.setInterval(relire, RELECTURE_NOTIFS_MS);
+    const auRetour = () => { if (document.visibilityState === "visible") relire(); };
+    document.addEventListener("visibilitychange", auRetour);
 
     return () => {
-      if (channel) void Promise.resolve(supabase.removeChannel(channel)).catch(() => {});
+      vivant = false;
+      relireRef.current = () => {};
+      window.clearInterval(minuterie);
+      document.removeEventListener("visibilitychange", auRetour);
     };
   }, [user]);
 
@@ -198,7 +213,7 @@ export default function NotificationBell({ side = "right" }: { side?: "right" | 
 
   const handleOpen = async () => {
     const next = !open;
-    if (next) calcPos();
+    if (next) { calcPos(); relireRef.current(); }
     setOpen(next);
 
     if (next) {

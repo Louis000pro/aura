@@ -7315,7 +7315,7 @@ verdict(
   verdict("R9a · cron : les réservations du programme passent par la résolution, et une panne les fait taire",
     cron.includes("if (!p.seancePrevue || p.seanceProgramme) candidats.push(id);") && cron.includes("taire(aResoudre)") && cron.includes("seanceARappeler({ seancePrevue: p.seancePrevue, seanceProgramme: p.seanceProgramme, resolution })"), "tour 40");
   verdict("LES PROGRAMMES · cron : un programme en cours met la projection du cycle en pause",
-    cron.includes("from(\"parcours\").select(\"user_id\").in(\"user_id\", candidats).eq(\"statut\", \"en_cours\")")
+    cron.includes("lireParLots(candidats, (lot) => admin.from(\"parcours\").select(\"user_id\").in(\"user_id\", lot).eq(\"statut\", \"en_cours\")")
       && cron.includes("const aResoudre = candidats.filter((id) => !enPause.has(id));"), "le rappel du soir ne relance pas une étape du cycle en pause");
   const guide9 = lire9("src/lib/guideMoteur.ts");
   verdict("R9a · le Guide ne présente pas la suite brute quand la résolution a raté",

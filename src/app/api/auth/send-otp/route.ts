@@ -15,9 +15,21 @@ export async function POST(req: NextRequest) {
     // Limite par IP en plus de la limite par adresse : sans elle, un script
     // peut faire envoyer des codes à des milliers d'adresses différentes,
     // donc se servir de Vaiiya pour arroser des inconnus.
+    //
+    // 2026-12-03 (montée en charge) : 10 par heure et par IP bloquait un
+    // campus entier, dont tous les étudiants sortent par la même adresse sur
+    // le Wi-Fi. Trois barrières à la place d'une :
+    //   - une rafale courte par IP (un script qui envoie vite est arrêté net) ;
+    //   - un plafond horaire par IP, assez haut pour un amphi ;
+    //   - un plafond GLOBAL par heure, qui protège le quota et la réputation
+    //     de l'envoi même contre un robot qui change d'adresse IP.
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnue";
-    if (!(await autoriserEssai("otp-ip", ip, 10))) {
-      return Response.json({ error: "Trop de demandes. Réessaie dans une heure." }, { status: 429 });
+    if (
+      !(await autoriserEssai("otp-ip-rafale", ip, 20, 5 * 60 * 1000)) ||
+      !(await autoriserEssai("otp-ip", ip, 150)) ||
+      !(await autoriserEssai("otp-global", "tous", 1500))
+    ) {
+      return Response.json({ error: "Trop de demandes. Réessaie dans quelques minutes." }, { status: 429 });
     }
 
     if (!(await autoriserEnvoiEmail("otp", email))) {

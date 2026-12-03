@@ -12,6 +12,7 @@
    ════════════════════════════════════════════════════════════════════ */
 
 import { createClient } from "@/lib/supabase";
+import { lireParLots } from "@/lib/lectureParLots";
 import { CALENDRIER_VIDE, normaliserJours, type Absence, type Calendrier, type ExceptionJour } from "@/lib/projection";
 
 type Client = ReturnType<typeof createClient>;
@@ -52,9 +53,11 @@ export async function lireCalendriers(userIds: string[], depuis: string, client:
   const carte = new Map<string, Calendrier>();
   if (userIds.length === 0) return carte;
   const [regle, ex, abs] = await Promise.all([
-    client.from("jours_entrainement").select("user_id, jours, effet_le").in("user_id", userIds),
-    client.from("exceptions_jour").select("user_id, date, genre").in("user_id", userIds).gte("date", depuis),
-    client.from("absences").select("user_id, debut, fin").in("user_id", userIds).gte("fin", depuis),
+    // Par lots (2026-12-03) : des milliers d'identifiants dans une seule
+    // adresse font échouer la lecture, et Supabase coupe à 1000 lignes.
+    lireParLots(userIds, (lot) => client.from("jours_entrainement").select("user_id, jours, effet_le").in("user_id", lot).order("user_id")),
+    lireParLots(userIds, (lot) => client.from("exceptions_jour").select("user_id, date, genre").in("user_id", lot).gte("date", depuis).order("user_id").order("date")),
+    lireParLots(userIds, (lot) => client.from("absences").select("user_id, debut, fin").in("user_id", lot).gte("fin", depuis).order("id")),
   ]);
   if (absente(regle.error) || absente(ex.error) || absente(abs.error)) return carte;
   if (regle.error || ex.error || abs.error) return null;

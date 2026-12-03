@@ -1,5 +1,6 @@
 import { situationDeLigne, type Situation } from "@/lib/situations";
 import { debutPush, finPush } from "@/lib/journalPush";
+import { enParallele, lireParLots, lireToutesLesPages } from "@/lib/lectureParLots";
 /**
  * GET /api/cron/reminders : LE RAPPEL DU SOIR
  *
@@ -199,11 +200,11 @@ type Portrait = {
  * commune. Le cas normal (colonne présente) ne coûte qu'une requête.
  */
 async function lireProfils(admin: ReturnType<typeof createAdminClient>, ids: string[]) {
-  const avec = await admin.from("profiles").select("id, pseudo, guide_id").in("id", ids);
+  const avec = await lireParLots(ids, (lot) => admin.from("profiles").select("id, pseudo, guide_id").in("id", lot).order("id"));
   if (!avec.error) return { data: avec.data, guideLisible: true };
 
   console.warn("[reminders] guide_id illisible, voix commune :", avec.error.message);
-  const sans = await admin.from("profiles").select("id, pseudo").in("id", ids);
+  const sans = await lireParLots(ids, (lot) => admin.from("profiles").select("id, pseudo").in("id", lot).order("id"));
   return { data: sans.data, guideLisible: false };
 }
 
@@ -228,9 +229,9 @@ async function portraits(
 
   const [seancesRes, repasRes, presenceRes, planningRes, expRes, journalRes, profilsRes] =
     await Promise.all([
-      admin.from("workout_sessions").select("user_id, started_at").in("user_id", ids),
-      admin.from("nutrition_logs").select("user_id, date").in("user_id", ids).gte("date", debutHabitude),
-      admin.from("daily_stats").select("user_id, date, streak").in("user_id", ids).gte("date", debutObservation),
+      lireParLots(ids, (lot) => admin.from("workout_sessions").select("user_id, started_at").in("user_id", lot).order("id")),
+      lireParLots(ids, (lot) => admin.from("nutrition_logs").select("user_id, date").in("user_id", lot).gte("date", debutHabitude).order("id")),
+      lireParLots(ids, (lot) => admin.from("daily_stats").select("user_id, date, streak").in("user_id", lot).gte("date", debutObservation).order("id")),
       /* ⚠️ `nature` PLUTÔT QUE LE LIBELLÉ `type` : la nature d'une ligne se
          déduisait d'un mot d'AFFICHAGE (« Repos »), donc renommer un badge
          aurait changé qui reçoit un push. La colonne existe depuis V2 et
@@ -240,9 +241,9 @@ async function portraits(
          côté serveur, donc il ne profite pas du sondage du navigateur.
          S'il gardait l'ancien contrat en dur, la première nuit après le
          renommage serait une nuit sans aucun rappel. */
-      admin.from(sc.table).select(`user_id, type, title, exercise_list, nature, etape_consommee_id, programme_id, ${sc.colStatut}`).in("user_id", ids).eq("date", today),
-      admin.from("aura_mission_credits").select("user_id, points").in("user_id", ids),
-      admin.from("notification_rappels").select("user_id, jour, cle, variante").in("user_id", ids).gte("jour", debutJournal).order("jour", { ascending: false }),
+      lireParLots(ids, (lot) => admin.from(sc.table).select(`user_id, type, title, exercise_list, nature, etape_consommee_id, programme_id, ${sc.colStatut}`).in("user_id", lot).eq("date", today).order("id")),
+      lireParLots(ids, (lot) => admin.from("aura_mission_credits").select("user_id, points").in("user_id", lot).order("id")),
+      lireParLots(ids, (lot) => admin.from("notification_rappels").select("user_id, jour, cle, variante").in("user_id", lot).gte("jour", debutJournal).order("jour", { ascending: false }).order("id")),
       lireProfils(admin, ids),
     ]);
 
@@ -433,9 +434,10 @@ export async function GET(req: NextRequest) {
     if (error) console.warn("[cron] adaptations expirées :", error.message);
   }
 
-  const { data: subs } = await admin
+  const { data: subs } = await lireToutesLesPages(() => admin
     .from("push_subscriptions")
-    .select("user_id, endpoint, p256dh, auth");
+    .select("user_id, endpoint, p256dh, auth")
+    .order("id"));
   if (!subs || subs.length === 0) {
     return NextResponse.json({ ok: true, users: 0, sent: 0 });
   }
@@ -457,11 +459,12 @@ export async function GET(req: NextRequest) {
   const dejaAnnonce = new Set<string>();
   let annonceEnvoyable = annonce !== null;
   if (annonce) {
-    const { data, error } = await admin
+    const { data, error } = await lireParLots(ids, (lot) => admin
       .from("notification_annonces")
       .select("user_id")
       .eq("annonce_id", annonce.id)
-      .in("user_id", ids);
+      .in("user_id", lot)
+      .order("user_id"));
     // Même raisonnement que le journal : sans la table qui retient à qui
     // l'annonce est déjà partie, elle repartirait CHAQUE soir. On préfère
     // ne pas l'annoncer du tout.
@@ -485,7 +488,12 @@ export async function GET(req: NextRequest) {
   let silencieux = 0;
   const parPalier: Record<string, number> = {};
 
-  for (const [uid, userSubs] of byUser) {
+  /* Vingt personnes à la fois (2026-12-03) : un par un, à un tiers de
+     seconde chacun, quelques centaines d'abonnés dépassaient la durée
+     maximale d'une fonction, et la fin de la liste ne recevait rien.
+     Les compteurs partagés restent justes : JavaScript n'exécute qu'un
+     morceau de code à la fois, les attentes seules se chevauchent. */
+  await enParallele([...byUser], 20, async ([uid, userSubs]) => {
     const pref = prefs.get(uid) ?? PAR_DEFAUT;
     const p = carte.get(uid);
 
@@ -552,7 +560,7 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    if (!rappel) { silencieux += 1; continue; }
+    if (!rappel) { silencieux += 1; return; }
 
     const suivi = await debutPush(admin, uid, rappel.title, pourAnnonce ? "maj" : duRelais ? "relais" : "rappel", userSubs.length);
     const payload = JSON.stringify({
@@ -580,7 +588,7 @@ export async function GET(req: NextRequest) {
     await finPush(admin, suivi, results);
     const ok = results.filter((r) => r.status === "fulfilled").length;
     sent += ok;
-    if (ok === 0) continue;
+    if (ok === 0) return;
 
     usersNotified += 1;
 
@@ -588,7 +596,7 @@ export async function GET(req: NextRequest) {
       await admin.from("notification_annonces")
         .insert({ user_id: uid, annonce_id: annonce.id })
         .then(undefined, () => {});
-      continue;
+      return;
     }
 
     // Le journal sert à la fois de plafond et de mémoire des formulations.
@@ -601,7 +609,7 @@ export async function GET(req: NextRequest) {
         .insert({ user_id: uid, jour: today, cle: rappel.cle, variante: rappel.variante })
         .then(undefined, () => {});
     }
-  }
+  });
 
   return NextResponse.json({
     ok: true,
@@ -652,22 +660,22 @@ async function appliquerJoursEntrainement(
      en cours met le cycle en pause : sa projection ne se rappelle pas. Une
      séance datée à la main, elle, garde son rappel. Table absente (SQL pas
      encore collé) ou lecture ratée : personne n’est en pause. */
-  const enProgramme = await admin.from("parcours").select("user_id").in("user_id", candidats).eq("statut", "en_cours");
+  const enProgramme = await lireParLots(candidats, (lot) => admin.from("parcours").select("user_id").in("user_id", lot).eq("statut", "en_cours").order("id"));
   const enPause = new Set(enProgramme.error ? [] : (enProgramme.data ?? []).map((x) => x.user_id as string));
   const aResoudre = candidats.filter((id) => !enPause.has(id));
   if (aResoudre.length === 0) return;
 
-  const progs = await admin.from("programmes").select("id, user_id, rang_depart, position_initiale").in("user_id", aResoudre).eq("statut", "actif");
+  const progs = await lireParLots(aResoudre, (lot) => admin.from("programmes").select("id, user_id, rang_depart, position_initiale").in("user_id", lot).eq("statut", "actif").order("id"));
   if (progs.error) { taire(aResoudre); return; }
   const progIds = (progs.data ?? []).map((x) => x.id as string);
   if (progIds.length === 0) return;
   const comptes = (progs.data ?? []).map((x) => x.user_id as string);
   const [etapes, lignes, adapt, sits] = await Promise.all([
-    admin.from("programme_seances").select("id, programme_id, nom, position").in("programme_id", progIds),
-    admin.from(sc.table).select(`programme_id, rang, etape_consommee_id, consommee_le, date, ${sc.colStatut}`).in("programme_id", progIds).not("rang", "is", null),
-    admin.from("adaptations_entrainement").select("programme_id, debut, fin, axes, statut").in("programme_id", progIds).eq("statut", "active"),
+    lireParLots(progIds, (lot) => admin.from("programme_seances").select("id, programme_id, nom, position").in("programme_id", lot).order("id")),
+    lireParLots(progIds, (lot) => admin.from(sc.table).select(`programme_id, rang, etape_consommee_id, consommee_le, date, ${sc.colStatut}`).in("programme_id", lot).not("rang", "is", null).order("id")),
+    lireParLots(progIds, (lot) => admin.from("adaptations_entrainement").select("programme_id, debut, fin, axes, statut").in("programme_id", lot).eq("statut", "active").order("id")),
     /* Lot 2 · une gêne met une séance en pause : on ne la rappelle pas. */
-    admin.from("situations").select("id, user_id, genre, debut, fin, statut, motif, reglages").in("user_id", comptes).eq("statut", "active").gte("fin", decaler(today, -8)),
+    lireParLots(comptes, (lot) => admin.from("situations").select("id, user_id, genre, debut, fin, statut, motif, reglages").in("user_id", lot).eq("statut", "active").gte("fin", decaler(today, -8)).order("id")),
   ]);
   const sitAbsente = sits.error?.code === "42P01" || sits.error?.code === "PGRST205";
   const adaptAbsente = adapt.error?.code === "42P01" || adapt.error?.code === "PGRST205";

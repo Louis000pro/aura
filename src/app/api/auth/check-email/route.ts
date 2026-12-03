@@ -30,7 +30,13 @@ export async function POST(req: NextRequest) {
     // Et par adresse IP : sans elle, un script qui change d'adresse e-mail à
     // chaque essai peut tester toute une liste et savoir qui a un compte.
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnue";
-    if (!(await autoriserEssai("check-email-ip", ip, 20))) {
+    // 2026-12-03 : 20 par heure bloquait un campus (une seule IP pour tous).
+    // Une rafale courte arrête un script rapide, le plafond horaire en borne
+    // un lent ; la limite par adresse, juste dessous, ne bouge pas.
+    if (
+      !(await autoriserEssai("check-email-ip-rafale", ip, 30, 5 * 60 * 1000)) ||
+      !(await autoriserEssai("check-email-ip", ip, 200))
+    ) {
       return Response.json({ error: "Trop de tentatives. Réessaie dans un moment." }, { status: 429 });
     }
     if (!(await autoriserEssai("check-email", email.toLowerCase(), 30))) {

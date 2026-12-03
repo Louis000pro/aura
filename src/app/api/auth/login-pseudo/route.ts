@@ -32,10 +32,28 @@ export async function POST(req: NextRequest) {
     // Garde-fou anti-énumération : on limite les tentatives par identifiant.
     // Par identifiant ET par adresse IP : un robot qui essaie un mot de passe
     // sur mille comptes différents ne passe plus sous le seuil par compte.
+    //
+    // 2026-12-03 (montée en charge) : 60 par heure et par IP, pour les deux
+    // étapes confondues, bloquait un campus entier (une seule IP sur le Wi-Fi),
+    // d'autant que le choix du pseudo à l'inscription passe aussi par ici.
+    // Les deux étapes ont maintenant leur compteur :
+    //   - « ce pseudo existe-t-il ? » ne dit rien de secret (un pseudo est
+    //     public), donc un plafond large ;
+    //   - le mot de passe garde sa limite par compte (30), et par IP une
+    //     rafale courte plus un plafond horaire relevé.
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "inconnue";
+    const parIp = password
+      ? (await autoriserEssai("login-ip-rafale", ip, 30, 5 * 60 * 1000)) &&
+        (await autoriserEssai("login-ip", ip, 300))
+      : FORME_EMAIL.test(identifiant)
+        // Une ADRESSE, elle, est privée : même compteur que /api/auth/check-email,
+        // sinon cette route deviendrait le chemin pour savoir qui a un compte.
+        ? (await autoriserEssai("check-email-ip-rafale", ip, 30, 5 * 60 * 1000)) &&
+          (await autoriserEssai("check-email-ip", ip, 200))
+        : await autoriserEssai("existe-ip", ip, 400);
     if (
-      !(await autoriserEssai("login-pseudo", identifiant.toLowerCase(), 30)) ||
-      !(await autoriserEssai("login-ip", ip, 60))
+      !(await autoriserEssai(password ? "login-pseudo" : "existe-pseudo", identifiant.toLowerCase(), 30)) ||
+      !parIp
     ) {
       return Response.json({ error: "Trop de tentatives. Réessaie dans un moment." }, { status: 429 });
     }

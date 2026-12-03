@@ -9,19 +9,25 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase-admin";
 import { preferencesDeLot, PAR_DEFAUT } from "@/lib/notificationPrefs";
 import { iconeGuide, pousserA } from "@/lib/pushServeur";
+import { enParallele, lireParLots, lireToutesLesPages } from "@/lib/lectureParLots";
 
 const TROIS_H = 3 * 3600_000;
+/* On ne relit que les ouvertures des 7 derniers jours (2026-12-03). La
+   tâche tourne toutes les 15 minutes et relisait TOUTES les ouvertures de
+   tout le monde depuis le premier jour : des centaines de milliers de lignes
+   par passage dès quelques milliers de comptes. Seule différence : quelqu'un
+   qui n'a ouvert aucun booster depuis 7 jours et a déjà été prévenu ne l'est
+   pas une seconde fois (le rappel du soir s'occupe des absents). */
+const FENETRE_OUVERTURES = 7 * 24 * 3600_000;
 
 async function ouverturesBonus(admin: ReturnType<typeof createAdminClient>, ids: string[]) {
   const cles = new Set<string>();
-  for (let debut = 0; ; debut += 500) {
-    const { data, error } = await admin.from("boosters_bonus_ouverts").select("user_id,requete_id")
-      .in("user_id", ids).order("user_id").order("requete_id").range(debut, debut + 499);
-    if (error && ["PGRST205", "42P01"].includes(error.code)) return cles;
-    if (error) throw error;
-    for (const b of data ?? []) cles.add(b.user_id + ":" + b.requete_id);
-    if (!data || data.length < 500) return cles;
-  }
+  const { data, error } = await lireParLots(ids, (lot) => admin.from("boosters_bonus_ouverts").select("user_id,requete_id")
+    .in("user_id", lot).order("user_id").order("requete_id"));
+  if (error && ["PGRST205", "42P01"].includes(error.code ?? "")) return cles;
+  if (error) throw error;
+  for (const b of data ?? []) cles.add(b.user_id + ":" + b.requete_id);
+  return cles;
 }
 
 function autorise(req: NextRequest) {
@@ -41,15 +47,17 @@ async function traiter(req: NextRequest) {
   if (h < 8 || h >= 22) return NextResponse.json({ ok: true, envoyes: 0, nuit: true });
 
   const admin = createAdminClient();
-  const { data: subs } = await admin.from("push_subscriptions").select("user_id");
+  const { data: subs } = await lireToutesLesPages(() => admin.from("push_subscriptions").select("user_id").order("id"));
   const ids = [...new Set((subs ?? []).map(s => s.user_id as string))];
   if (!ids.length) return NextResponse.json({ ok: true, envoyes: 0 });
 
   const [ouverts, notifies, prefs, profils, bonus] = await Promise.all([
-    admin.from("boosters_illimites").select("user_id, ouvert_le, requete_id").eq("cadence_3h", true).in("user_id", ids),
-    admin.from("boosters_notifies").select("user_id, dernier_envoi").in("user_id", ids),
+    lireParLots(ids, (lot) => admin.from("boosters_illimites").select("user_id, ouvert_le, requete_id").eq("cadence_3h", true)
+      .gte("ouvert_le", new Date(Date.now() - FENETRE_OUVERTURES).toISOString())
+      .in("user_id", lot).order("user_id").order("requete_id")),
+    lireParLots(ids, (lot) => admin.from("boosters_notifies").select("user_id, dernier_envoi").in("user_id", lot).order("user_id")),
     preferencesDeLot(admin, ids),
-    admin.from("profiles").select("id, guide_id").in("id", ids),
+    lireParLots(ids, (lot) => admin.from("profiles").select("id, guide_id").in("id", lot).order("id")),
     ouverturesBonus(admin, ids),
   ]);
   if (ouverts.error || notifies.error) {
@@ -69,12 +77,13 @@ async function traiter(req: NextRequest) {
 
   const maintenant = Date.now();
   let envoyes = 0;
-  for (const id of ids) {
-    if (!(prefs.get(id) ?? PAR_DEFAUT).rappel) continue;
-    const pret = (dernier.get(id) ?? 0) + TROIS_H; // jamais ouvert = prêt depuis toujours
-    if (pret > maintenant) continue;
+  await enParallele(ids, 20, async (id) => {
+    if (!(prefs.get(id) ?? PAR_DEFAUT).rappel) return;
+    // Aucune ouverture dans la fenêtre = prêt depuis longtemps (ou jamais ouvert).
+    const pret = (dernier.get(id) ?? 0) + TROIS_H;
+    if (pret > maintenant) return;
     const deja = envoi.get(id);
-    if (deja !== undefined && deja >= pret) continue; // déjà prévenu pour ce retour
+    if (deja !== undefined && deja >= pret) return; // déjà prévenu pour ce retour
     try {
       const n = await pousserA(admin, id, {
         title: "Ton booster est prêt",
@@ -88,7 +97,7 @@ async function traiter(req: NextRequest) {
         await admin.from("boosters_notifies").upsert({ user_id: id, dernier_envoi: new Date().toISOString() });
       }
     } catch { /* un compte en erreur ne bloque pas les autres */ }
-  }
+  });
   return NextResponse.json({ ok: true, envoyes });
 }
 
