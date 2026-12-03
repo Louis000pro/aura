@@ -93,6 +93,23 @@ propriété non accélérée dans les mêmes images clés. Restent à trancher a
 Louis : les pastilles floutées des cartes du catalogue, et le compilateur
 React (coupé). Aucun SQL. Pas vu sur un vrai téléphone.
 
+## Le tunnel sans boutons, EN MAQUETTE — 2026-12-03
+
+Louis : toucher l'image du tunnel ouvrait la fiche au lieu de mettre en pause
+(toute la scène est un bouton, `SceneTunnel.tsx`), puis « le moins de boutons
+possible », « par la découverte et l'intuition », comme Apple. Diaporama guidé
+avec un téléphone qui marche (https://claude.ai/artifact/URndSbMrzvtHVC3Y8yY7Mu).
+**Tranché par Louis** : un toucher sur l'image = pause ou reprise, un appui long
+= la fiche ; pas de bouton parasite, pas d'aide visible, on découvre en
+tâtonnant. **Proposé** : glisser à gauche = avancer (série faite, chrono arrêté,
+repos passé), à droite = revenir, glisser un chiffre pour le régler (répétitions,
+charge, repos, correction), glisser vers le bas = sortir (brouillon gardé),
+toucher la phrase du Guide = la conversation ; « Terminer la séance » seulement
+en pause ; « Changer » et « Passer ce mouvement » dans la fiche. Un seul bouton
+reste, pendant une série comptée. 9 cibles aujourd'hui pendant une série, 1
+après, 0 au chrono et au repos. Cinq décisions à la dernière diapositive.
+**Rien n'est codé, GO attendu.**
+
 ## Vaiiya sans ombres, EN MAQUETTE — 2026-11-29
 
 Louis : la disposition, les ombres, les onglets, les feuilles du bas et le
