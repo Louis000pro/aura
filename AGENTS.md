@@ -56,6 +56,23 @@ fonctionnalités ; ce document est la source de vérité de ce qu'on en dit deho
 - **Auth = Supabase, et rien d'autre.** Google passe par `supabase.auth.signInWithOAuth({ provider: "google" })` dans `AuthContext`, et les codes de confirmation par `/api/auth/send-otp` + `/api/auth/verify-otp` (envoi Resend, jeton scellé en HMAC avec `AUTH_SECRET`). `next-auth` figurait dans `package.json` sans être importé nulle part : retiré le 2026-08-11, **ne pas le réinstaller** en croyant réparer quelque chose. Plus Stripe et web-push. **L'app est auth-gated : non testable en local.** Vérification standard = `npx tsc --noEmit` + build qui passe ; la validation visuelle, c'est Louis sur Vercel.
 - Secrets : `.env.local` (`AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `COACH_AURA_KEY`) — à demander à Louis, jamais commité.
 
+## La montée en charge — 2026-12-03
+
+Louis prépare une pub sur un campus (500 à 5000 arrivées). Forfaits au
+2026-12-03 : Supabase gratuit, Vercel Hobby ; Groq et Resend à vérifier.
+Codé (`634d1cbd`) : les compteurs anti-robots par IP (inscription, code,
+connexion) restent, mais en rafale courte + plafond horaire relevé, avec un
+plafond global de 1500 codes par heure ; les limites PAR COMPTE ne bougent
+pas. Raison : sur le Wi-Fi d'un campus, tout le monde sort par la même IP.
+La cloche relit toutes les deux minutes : ⚠️ jamais de canal temps réel dans
+un composant monté sur tous les écrans (200 connexions au plus en gratuit).
+Les tâches planifiées lisent par `lireParLots` (`lib/lectureParLots.ts`) :
+⚠️ tout `.in(ids)` côté serveur sur une liste de comptes passe par là, avec un
+`.order()` qui finit sur une colonne unique (Supabase coupe à 1000 lignes,
+et des milliers d'identifiants font une adresse trop longue). Reste côté
+Louis : forfaits payants (Vercel Pro, Supabase Pro, Groq payant, Resend),
+test de charge. Aucun SQL.
+
 ## La fluidité des gestes et des animations — 2026-11-30
 
 Louis : « une grosse fluidification », sur les transitions, les clics, les
