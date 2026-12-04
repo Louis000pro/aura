@@ -19,6 +19,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 import {
   PLANNING_TYPE_BY_CATEGORY, ajouterIntention, ctxFromLieu, dureeIntention, fetchRange, readLieu, type PlanningDay,
 } from "@/lib/planning";
@@ -104,14 +105,13 @@ export default function ChoisirJour({ classique: c, userId, depuis, ouverte, onF
       {ouverte && (
         <motion.div className="fixed inset-0 flex items-end sm:items-center justify-center" style={{ zIndex: 107, background: "rgba(8,5,16,0.55)" }}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onFermer}>
-          <motion.div role="dialog" aria-modal="true" aria-label={`Quand refaire ${c.titre}`}
-            className="w-full sm:max-w-md bg-white px-5 pt-3 pb-6 overflow-y-auto"
+          <PanneauFeuille onFermer={onFermer} role="dialog" aria-modal="true" aria-label={`Quand refaire ${c.titre}`}
+            className="w-full sm:max-w-md bg-white px-5 pb-6 overflow-y-auto"
             style={{ maxHeight: "94dvh", borderTopLeftRadius: "var(--r-feuille)", borderTopRightRadius: "var(--r-feuille)", scrollbarWidth: "none" }}
-            initial={{ y: 60 }} animate={{ y: 0 }} exit={{ y: 60 }} transition={{ type: "spring", stiffness: 380, damping: 36 }}
             onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between">
-              <span className="block rounded-full" style={{ width: 40, height: 5, background: "rgba(31,27,46,0.14)", marginLeft: "calc(50% - 20px)" }} aria-hidden="true" />
-              <button type="button" onClick={onFermer} aria-label="Fermer" className="flex items-center justify-center rounded-full cursor-pointer" style={{ width: 40, height: 40, color: E.t2 }}>
+            <div className="relative -mx-5">
+              <PoigneeFeuille onFermer={onFermer} couleur={E.t3} />
+              <button type="button" onClick={onFermer} aria-label="Fermer" className="absolute right-3 top-0.5 flex items-center justify-center rounded-full cursor-pointer" style={{ width: 40, height: 40, color: E.t2 }}>
                 <X size={18} strokeWidth={2.4} />
               </button>
             </div>
@@ -197,7 +197,7 @@ export default function ChoisirJour({ classique: c, userId, depuis, ouverte, onF
             <p className="text-[13px] text-center mt-2" style={{ color: envoi === "echec" ? E.feu : E.t2 }}>
               {envoi === "echec" ? "Le jour n’a pas pu être ajouté. Tu peux réessayer." : "Tu pourras le déplacer à tout moment depuis ton planning."}
             </p>
-          </motion.div>
+          </PanneauFeuille>
         </motion.div>
       )}
     </AnimatePresence>,

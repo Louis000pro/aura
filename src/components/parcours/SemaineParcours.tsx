@@ -71,7 +71,7 @@ export default function SemaineParcours({ parcours, aujourdhui, onFermer, onLanc
 
   return (
     <>
-      <Ecran ouvert onFermer={onFermer} retour etiquette={`${lu.def.titre}, semaine ${semaine}`} fond="#FAF8FF">
+      <Ecran ouvert onFermer={onFermer} retour glisser etiquette={`${lu.def.titre}, semaine ${semaine}`} fond="#FAF8FF">
         <div className="px-5" style={{ paddingTop: "calc(max(14px, env(safe-area-inset-top)) + 52px)" }}>
           <p className="m-0 text-[13px] font-bold" style={{ color: E.t3 }}>{typoParcours(lu.def.titre)}</p>
           <h1 className="m-0 mt-1 text-[34px] leading-[1.05]" style={TITRE}>Semaine{NB}{semaine}</h1>

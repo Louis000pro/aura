@@ -18,6 +18,7 @@ import { useGuideActif } from "@/context/GuideContext";
 import IntroSeance, { introDuJourAJouer, noterIntroDuJour } from "@/components/seance/IntroSeance";
 import SceneTunnel, { PastilleScene } from "@/components/seance/SceneTunnel";
 import ExerciseDetailSheet from "@/components/seance/ExerciseDetailSheet";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 import { trouverExercice, type LibExercise } from "@/lib/exerciseLibrary";
 import ExerciseThumb from "@/components/seance/ExerciseThumb";
 import { createClient } from "@/lib/supabase";
@@ -276,11 +277,11 @@ function DetailExercices({ lignes, margeDe, estRepere, onMarge, onFermer, visage
     <motion.div className="fixed inset-0 flex items-end justify-center" style={{ zIndex: 106 }}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <button type="button" aria-label="Fermer" onClick={onFermer} className="absolute inset-0 cursor-pointer" style={{ background: "rgba(26,20,40,0.35)" }} />
-      <motion.div role="dialog" aria-label="Mes exercices"
-        initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }} transition={{ type: "spring", damping: 30, stiffness: 320 }}
+      <PanneauFeuille role="dialog" aria-label="Mes exercices" onFermer={onFermer}
         className="relative w-full max-w-md flex flex-col"
         style={{ maxHeight: "82dvh", background: "#FFFFFF", borderTopLeftRadius: "var(--r-feuille)", borderTopRightRadius: "var(--r-feuille)", border: `1px solid ${TUN.line}`, borderBottom: "none" }}>
-        <div className="flex items-center justify-between px-5 pt-4 pb-2">
+        <PoigneeFeuille onFermer={onFermer} couleur={TUN.t3} />
+        <div className="flex items-center justify-between px-5 pb-2">
           <h3 className="text-[16px] font-bold" style={{ color: TUN.t1 }}>Mes exercices</h3>
           <button type="button" onClick={onFermer} aria-label="Fermer" className="cursor-pointer p-1" style={{ color: TUN.t2 }}><X size={18} /></button>
         </div>
@@ -320,7 +321,7 @@ function DetailExercices({ lignes, margeDe, estRepere, onMarge, onFermer, visage
             );
           })}
         </div>
-      </motion.div>
+      </PanneauFeuille>
     </motion.div>,
     document.body,
   );
@@ -1382,9 +1383,12 @@ export default function WorkoutGuideModal({
       style={{ background: "rgba(8,5,16,.62)" }}
     >
       {introOuverte && guide && <IntroSeance guide={guide} onFin={finIntro} />}
-      <motion.div
-        initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 380, damping: 36 }}
+      {/* La fiche se ferme au doigt, comme les autres feuilles ; une fois la
+          séance lancée, plus aucun geste ne la referme (le tunnel et la fin
+          ont leurs propres sorties). */}
+      <PanneauFeuille
+        onFermer={quitter}
+        geste={phase === "intro"}
         className={tunnelActif
           ? "relative w-full h-[100dvh] sm:h-[min(860px,94dvh)] sm:max-w-md sm:rounded-[var(--r-feuille)] flex flex-col overflow-hidden"
           : "relative w-full sm:max-w-md rounded-t-[var(--r-feuille)] sm:rounded-[var(--r-feuille)] flex flex-col overflow-hidden"}
@@ -1400,6 +1404,10 @@ export default function WorkoutGuideModal({
           maxHeight: "94dvh",
         }}
       >
+        {phase === "intro" && (
+          <PoigneeFeuille onFermer={quitter} couleur="#FFFFFF" libelle="Fermer la séance"
+            className="sm:hidden absolute top-0 left-1/2 -translate-x-1/2 z-20 !w-28 !h-8" />
+        )}
         {tunnelActif && classique ? (
           <div className="flex-1 min-h-0" style={{ paddingTop: "env(safe-area-inset-top)" }}>
             <TunnelClassique
@@ -1881,8 +1889,9 @@ export default function WorkoutGuideModal({
                     return (
                       <div className="fixed inset-0 z-[106] flex items-end justify-center" style={{ background: "rgba(8,6,16,0.45)" }}
                         onClick={() => setChanger(null)}>
-                        <div className="w-full max-w-md rounded-t-[var(--r-feuille)] p-5 pb-7" onClick={(e) => e.stopPropagation()}
+                        <PanneauFeuille onFermer={() => setChanger(null)} className="w-full max-w-md rounded-t-[var(--r-feuille)] px-5 pb-7" onClick={(e) => e.stopPropagation()}
                           style={{ background: "#FFFFFF", borderTop: `1px solid ${CLAIR.ligne}` }}>
+                          <PoigneeFeuille onFermer={() => setChanger(null)} couleur={CLAIR.t2} className="-mx-5 !w-auto" />
                           <p className="text-[16px] font-extrabold mb-1" style={{ color: CLAIR.t0 }}>Remplacer {actuel.nom.toLowerCase()}</p>
                           {setIdx > 0 && (
                             <p className="flex items-center gap-2 text-[13px] mb-3" style={{ color: CLAIR.t2 }}>
@@ -1918,7 +1927,7 @@ export default function WorkoutGuideModal({
                             style={{ background: "#8B5CF6" }}>
                             Remplacer
                           </button>
-                        </div>
+                        </PanneauFeuille>
                       </div>
                     );
                   })(),
@@ -2329,7 +2338,7 @@ export default function WorkoutGuideModal({
         )}
           </>
         )}
-      </motion.div>
+      </PanneauFeuille>
 
       {/* La fiche d'un mouvement, ouverte depuis la scène ou « Au programme ».
           Dans un portail, à l'étage 106 : le tunnel vit à 100. */}

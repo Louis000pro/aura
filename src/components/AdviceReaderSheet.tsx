@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, BookOpen, Check, Clock, X } from "lucide-react";
 import { lockBodyModal } from "@/lib/bodyModal";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 import type { AdviceArticle } from "@/lib/adviceArticles";
 import { useGuideActif } from "@/context/GuideContext";
 import { photoDuGuide } from "@/lib/photosGuide";
@@ -47,14 +48,11 @@ export default function AdviceReaderSheet({
       style={{ background: "rgba(8,5,16,.7)" }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
-      <motion.article
+      <PanneauFeuille
+        onFermer={onClose}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`advice-title-${article.id}`}
-        initial={{ y: 55, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 40, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 370, damping: 34 }}
         className="relative w-full max-w-lg h-[100dvh] md:h-[92dvh] md:rounded-[30px] overflow-hidden flex flex-col"
         style={{
           background: "rgb(var(--surface-rgb))",
@@ -70,6 +68,9 @@ export default function AdviceReaderSheet({
             style={{ transform: "scaleX(0)", background: "#2BD4A0" }}
           />
         </div>
+
+        <PoigneeFeuille onFermer={onClose} couleur="#FFFFFF" libelle="Fermer le cours"
+          className="md:hidden absolute left-1/2 -translate-x-1/2 z-30 !w-28 !h-9 top-[env(safe-area-inset-top)]" />
 
         <motion.button
           whileTap={{ scale: 0.9 }}
@@ -242,7 +243,7 @@ export default function AdviceReaderSheet({
             </motion.button>
           </div>
         </div>
-      </motion.article>
+      </PanneauFeuille>
     </motion.div>
   );
 }

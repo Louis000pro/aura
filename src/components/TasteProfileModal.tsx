@@ -14,6 +14,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { X, Check, Plus } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 import {
   type TasteProfile,
   Q_COOKING, Q_TIME, Q_INGREDIENTS,
@@ -84,15 +85,15 @@ export default function TasteProfileModal({ onClose, onSaved }: { onClose: () =>
       style={{ background: "rgba(0,0,0,.37)" }}
       onClick={onClose}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 80, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 40, scale: 0.97 }}
-        transition={{ type: "spring", bounce: 0.28, duration: 0.5 }}
+      <PanneauFeuille
+        onFermer={onClose}
         className="w-full max-w-md rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] overflow-hidden flex flex-col"
         style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none", maxHeight: "90dvh" }}
         onClick={(e) => e.stopPropagation()}
       >
+        <PoigneeFeuille onFermer={onClose} className="md:hidden" />
         {/* Header */}
-        <div className="flex items-center justify-between px-6 pt-6 pb-4 flex-shrink-0">
+        <div className="flex items-center justify-between px-6 pt-1 md:pt-6 pb-4 flex-shrink-0">
           <div>
             <h2 className="text-[20px] font-semibold" style={{ color: "var(--text-1)" }}>Mes goûts cuisine</h2>
             <p className="text-[13px] font-light mt-0.5" style={{ color: "var(--text-3)" }}>Pour des recommandations de plats qui te ressemblent</p>
@@ -192,7 +193,7 @@ export default function TasteProfileModal({ onClose, onSaved }: { onClose: () =>
             </motion.button>
           </div>
         )}
-      </motion.div>
+      </PanneauFeuille>
     </motion.div>
   );
 }

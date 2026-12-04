@@ -12,10 +12,11 @@
 
 import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, X } from "lucide-react";
 import { VisageGuide } from "@/components/AssistantMark";
 import { lockBodyModal } from "@/lib/bodyModal";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 import { typoParcours } from "@/lib/parcours";
 import type { EtatGuide, GuideRef } from "@/lib/guides";
 
@@ -33,7 +34,7 @@ export const FILET = "1px solid rgba(31,27,46,0.08)";
 export const MONO: CSSProperties = { fontFamily: "var(--chiffre)", fontVariationSettings: "var(--w-nombre)", letterSpacing: "-0.045em" };
 
 /** Un écran plein, posé au-dessus de tout, dans un portail. */
-export function Ecran({ ouvert, onFermer, retour = false, etiquette, fond = FOND, children, z = 108 }: {
+export function Ecran({ ouvert, onFermer, retour = false, etiquette, fond = FOND, children, z = 108, glisser = false, couleurPoignee = E.t3 }: {
   ouvert: boolean;
   onFermer: () => void;
   /** Une flèche de retour au lieu d'une croix. */
@@ -42,6 +43,12 @@ export function Ecran({ ouvert, onFermer, retour = false, etiquette, fond = FOND
   fond?: string;
   children: ReactNode;
   z?: number;
+  /** L'écran se ferme en le tirant vers le bas, depuis sa poignée ou depuis
+      le haut du contenu (la fiche d'un programme, sa semaine). Jamais sur un
+      écran où l'on saisit quelque chose au doigt (le test). */
+  glisser?: boolean;
+  /** Du blanc quand l'écran s'ouvre sur une photo. */
+  couleurPoignee?: string;
 }) {
   useEffect(() => (ouvert ? lockBodyModal() : undefined), [ouvert]);
   useEffect(() => {
@@ -51,6 +58,30 @@ export function Ecran({ ouvert, onFermer, retour = false, etiquette, fond = FOND
     return () => window.removeEventListener("keydown", echap);
   }, [ouvert, onFermer]);
   if (!ouvert || typeof document === "undefined") return null;
+  if (glisser) {
+    /* Le fond voilé ne bouge pas, l'écran glisse dessus : en le tirant, on
+       revoit la page d'où il s'est ouvert. */
+    return createPortal(
+      <motion.div className="fixed inset-0" style={{ zIndex: z, background: "rgba(12,8,20,0.4)" }}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}>
+        <PanneauFeuille onFermer={onFermer} role="dialog" aria-modal="true" aria-label={etiquette}
+          className="absolute inset-0 overflow-y-auto"
+          style={{ background: fond, color: E.t1, scrollbarWidth: "none" }}>
+          <PoigneeFeuille onFermer={onFermer} couleur={couleurPoignee} libelle={retour ? "Retour" : "Fermer"}
+            className="absolute left-1/2 -translate-x-1/2 z-20 !w-28 !h-9 top-[env(safe-area-inset-top)]" />
+          <div className="mx-auto w-full max-w-lg min-h-full relative" style={{ paddingBottom: "max(24px, env(safe-area-inset-bottom))" }}>
+            <button type="button" onClick={onFermer} aria-label={retour ? "Retour" : "Fermer"}
+              className="absolute z-10 flex items-center justify-center rounded-full cursor-pointer border-none"
+              style={{ top: "max(14px, env(safe-area-inset-top))", left: retour ? 10 : undefined, right: retour ? undefined : 12, width: 44, height: 44, background: "rgba(255,255,255,0.72)", color: E.t1, backdropFilter: "blur(10px)" }}>
+              {retour ? <ChevronLeft size={22} strokeWidth={2.4} /> : <X size={20} strokeWidth={2.4} />}
+            </button>
+            {children}
+          </div>
+        </PanneauFeuille>
+      </motion.div>,
+      document.body,
+    );
+  }
   return createPortal(
     <motion.div role="dialog" aria-modal="true" aria-label={etiquette}
       className="fixed inset-0 overflow-y-auto"
@@ -73,25 +104,30 @@ export function Ecran({ ouvert, onFermer, retour = false, etiquette, fond = FOND
 export function Feuille({ ouverte, onFermer, etiquette, children, z = 109 }: {
   ouverte: boolean; onFermer: () => void; etiquette: string; children: ReactNode; z?: number;
 }) {
-  if (!ouverte || typeof document === "undefined") return null;
+  if (typeof document === "undefined") return null;
+  /* La feuille se ferme au doigt (PanneauFeuille), comme toutes les
+     feuilles du bas ; AnimatePresence lui laisse jouer sa sortie. */
   return createPortal(
-    <motion.div className="fixed inset-0 flex items-end sm:items-center justify-center"
+    <AnimatePresence>
+      {ouverte && (
+    <motion.div key="feuille" className="fixed inset-0 flex items-end sm:items-center justify-center"
       style={{ zIndex: z, background: "rgba(12,8,20,0.55)" }}
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onFermer}>
-      <motion.div role="dialog" aria-modal="true" aria-label={etiquette}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onFermer}>
+      <PanneauFeuille onFermer={onFermer} role="dialog" aria-modal="true" aria-label={etiquette}
         className="w-full sm:max-w-md overflow-y-auto"
         style={{
-          maxHeight: "92dvh", background: "#FFFFFF", color: E.t1, padding: "10px 22px 0",
+          maxHeight: "92dvh", background: "#FFFFFF", color: E.t1, padding: "0 22px 0",
           paddingBottom: "max(26px, env(safe-area-inset-bottom))",
           borderTopLeftRadius: "var(--r-feuille)", borderTopRightRadius: "var(--r-feuille)",
           boxShadow: "0 -10px 40px rgba(20, 16, 40, .12)", scrollbarWidth: "none",
         }}
-        initial={{ y: 60 }} animate={{ y: 0 }} transition={{ type: "spring", stiffness: 380, damping: 36 }}
         onClick={(e) => e.stopPropagation()}>
-        <span aria-hidden className="block mx-auto rounded-full" style={{ width: 40, height: 5, background: "rgba(31,27,46,0.16)" }} />
+        <PoigneeFeuille onFermer={onFermer} couleur={E.t3} className="-mx-[22px] !w-auto" />
         {children}
-      </motion.div>
-    </motion.div>,
+      </PanneauFeuille>
+    </motion.div>
+      )}
+    </AnimatePresence>,
     document.body,
   );
 }

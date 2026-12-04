@@ -26,6 +26,7 @@ import CouvertureSeance from "@/components/profil/CouvertureSeance";
 import AvecQui from "@/components/communaute/AvecQui";
 import { accepterDemandeAmi, creerConversation, demanderAmi, relationAmi, type RelationAmi } from "@/lib/messagerie";
 import type { PerformanceData } from "@/lib/afficheSeance";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 
 /* Les colonnes `goals` et `level` ont quitté ce type, et ce n'est pas un
    allègement : elles n'existent dans AUCUNE migration et ne sont écrites par
@@ -731,14 +732,11 @@ export default function PublicProfilePage() {
             style={{ background: "rgba(0,0,0,.6)" }}
             onClick={() => setShowRemoveConfirm(false)}
           >
-            <motion.div
+            <PanneauFeuille
+              onFermer={() => setShowRemoveConfirm(false)}
               role="dialog"
               aria-modal="true"
               aria-labelledby="retirer-ami-titre"
-              initial={{ y: "100%", opacity: .7 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: "100%", opacity: .7 }}
-              transition={{ type: "spring", damping: 30, stiffness: 340 }}
               className="w-full max-w-md rounded-t-[var(--r-feuille)] px-5 pb-6 pt-3 md:rounded-[26px] md:p-6"
               style={{
                 background: "rgb(var(--surface-rgb))",
@@ -747,10 +745,7 @@ export default function PublicProfilePage() {
               }}
               onClick={(event) => event.stopPropagation()}
             >
-              <div
-                className="mx-auto mb-5 h-1 w-10 rounded-full md:hidden"
-                style={{ background: "rgba(var(--text-3-rgb),.35)" }}
-              />
+              <PoigneeFeuille onFermer={() => setShowRemoveConfirm(false)} className="md:hidden -mx-5 -mt-3 mb-2 !w-auto !h-9" />
               <div
                 className="mx-auto flex h-12 w-12 items-center justify-center rounded-full"
                 style={{ background: "rgba(var(--text-3-rgb),.1)", color: "var(--text-2)" }}
@@ -794,7 +789,7 @@ export default function PublicProfilePage() {
                   {relation === "envoyee" ? "Annuler la demande" : "Retirer de mes amis"}
                 </button>
               </div>
-            </motion.div>
+            </PanneauFeuille>
           </motion.div>
         )}
       </AnimatePresence>

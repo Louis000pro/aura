@@ -19,6 +19,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { BellRing, ChevronLeft, Flag, Hand, Hourglass, Plus, Repeat, Timer, TrendingUp, User } from "lucide-react";
 import { VisageGuide, AssistantSpark } from "@/components/AssistantMark";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 import { voix, type GuideRef } from "@/lib/guides";
 import { feuillePremiereFois, regleComplete, surtitre, typo, type Classique, type FormatClassique } from "@/lib/classiques";
 
@@ -65,13 +66,12 @@ export function FeuillePremiereFois({ classique: c, guide, ouverte, onFermer, on
       {ouverte && (
         <motion.div className="fixed inset-0 flex items-end sm:items-center justify-center" style={{ zIndex: 107, background: "rgba(8,5,16,0.55)" }}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onFermer}>
-          <motion.div role="dialog" aria-modal="true" aria-label={typo(f.question)}
-            className="w-full sm:max-w-md bg-white px-5 pt-3 pb-7 overflow-y-auto"
+          <PanneauFeuille onFermer={onFermer} role="dialog" aria-modal="true" aria-label={typo(f.question)}
+            className="w-full sm:max-w-md bg-white px-5 pb-7 overflow-y-auto"
             style={{ maxHeight: "92dvh", borderTopLeftRadius: "var(--r-feuille)", borderTopRightRadius: "var(--r-feuille)", scrollbarWidth: "none" }}
-            initial={{ y: 60 }} animate={{ y: 0 }} exit={{ y: 60 }} transition={{ type: "spring", stiffness: 380, damping: 36 }}
             onClick={(e) => e.stopPropagation()}>
-            <span className="block mx-auto rounded-full" style={{ width: 40, height: 5, background: "rgba(31,27,46,0.14)" }} aria-hidden="true" />
-            <div className="flex items-end gap-3 mt-4">
+            <PoigneeFeuille onFermer={onFermer} couleur="#9A93AE" className="-mx-5 !w-auto" />
+            <div className="flex items-end gap-3 mt-1">
               <span className="flex-shrink-0 rounded-full overflow-hidden" style={{ background: "rgba(139,92,246,0.10)" }}>
                 {guide ? <VisageGuide guide={guide} etat="explain" size={44} /> : <span className="flex items-center justify-center" style={{ width: 44, height: 44 }}><AssistantSpark px={20} /></span>}
               </span>
@@ -106,7 +106,7 @@ export function FeuillePremiereFois({ classique: c, guide, ouverte, onFermer, on
               Lire la règle complète
             </button>
             <p className="text-[13px] text-center mt-1" style={{ color: E.t2 }}>{typo("Tu peux le relire à tout moment dans « Les classiques ».")}</p>
-          </motion.div>
+          </PanneauFeuille>
         </motion.div>
       )}
     </AnimatePresence>,

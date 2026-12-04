@@ -12,7 +12,7 @@ import { AssistantSpark } from "@/components/AssistantMark";
 import MacroTiles from "@/components/MacroTiles";
 import { MEAL_META, heureMaintenant, momentActuel, type MealType, type MealEntry } from "@/lib/repas";
 import { lockBodyModal } from "@/lib/bodyModal";
-import { FENETRE } from "@/lib/animationsFenetre";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 
 /* ─── BarcodeScannerModal ────────────────────────────────────────────── */
 type BarcodePhase = "scan" | "loading" | "result" | "fallback";
@@ -225,14 +225,15 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
       style={{ background: "rgba(var(--tint-violet-rgb),.72)" }}
       onClick={onClose}>
 
-      <motion.div
-        {...FENETRE}
+      <PanneauFeuille
+        onFermer={onClose}
         className="w-full max-w-sm rounded-3xl overflow-x-hidden"
         style={CARD_STYLE}
         onClick={e => e.stopPropagation()}>
+        <PoigneeFeuille onFermer={onClose} className="md:hidden !h-7" />
 
         {/* Header */}
-        <div className="flex items-center justify-between p-5 pb-4">
+        <div className="flex items-center justify-between px-5 pt-1 md:pt-5 pb-4">
           <div>
             <p className="vy-label" style={{ color: "var(--text-3)" }}>
               Scanner
@@ -583,7 +584,7 @@ export default function BarcodeScannerModal({ onClose, onAdd, typeInitial }: {
 
           </AnimatePresence>
         </div>
-      </motion.div>
+      </PanneauFeuille>
     </motion.div>
   );
 }

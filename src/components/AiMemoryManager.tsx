@@ -32,6 +32,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { X, Trash2 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 import { VisageGuide } from "@/components/AssistantMark";
 import { useGuideActif } from "@/context/GuideContext";
 import { voix } from "@/lib/guides";
@@ -91,15 +92,15 @@ export default function AiMemoryManager({ onClose }: { onClose: () => void }) {
       style={{ background: "rgba(0,0,0,.37)" }}
       onClick={onClose}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 80, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 40, scale: 0.97 }}
-        transition={{ type: "spring", bounce: 0.28, duration: 0.5 }}
+      <PanneauFeuille
+        onFermer={onClose}
         className="w-full max-w-md rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] overflow-hidden flex flex-col"
         style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none", maxHeight: "90dvh" }}
         onClick={(e) => e.stopPropagation()}
       >
+        <PoigneeFeuille onFermer={onClose} className="md:hidden" />
         {/* Header */}
-        <div className="flex items-center justify-between px-6 pt-6 pb-4 flex-shrink-0">
+        <div className="flex items-center justify-between px-6 pt-1 md:pt-6 pb-4 flex-shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             {/* Le visage prend la place de la pastille ✦ : cette mémoire est
                 la sienne. `listen` tant qu'il n'a rien retenu (il attend que
@@ -207,7 +208,7 @@ export default function AiMemoryManager({ onClose }: { onClose: () => void }) {
             </motion.button>
           </div>
         )}
-      </motion.div>
+      </PanneauFeuille>
     </motion.div>
   );
 }

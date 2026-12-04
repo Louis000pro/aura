@@ -22,6 +22,7 @@ import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, BookOpen, X } from "lucide-react";
 import { lockBodyModal } from "@/lib/bodyModal";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 import { useGuideActif } from "@/context/GuideContext";
 import { VisageGuide } from "@/components/AssistantMark";
 import {
@@ -51,7 +52,6 @@ export default function LecteurCours({ cours, uid, onFermer, onEnvie }: {
   /* La barre de lecture s’écrit DIRECTEMENT (2026-11-30) : un état React ici
      redessinait tout le cours à chaque pixel de défilement. */
   const barre = useRef<HTMLSpanElement>(null);
-  const page = useRef<HTMLElement>(null);
   const defile = useRef<HTMLDivElement>(null);
   const retenir = useRef<HTMLElement>(null);
 
@@ -69,7 +69,7 @@ export default function LecteurCours({ cours, uid, onFermer, onEnvie }: {
   useEffect(() => {
     const liberer = lockBodyModal();
     document.body.classList.add("advice-reader-open");
-    page.current?.focus({ preventScroll: true });
+    defile.current?.focus({ preventScroll: true });
     const surTouche = (e: KeyboardEvent) => { if (e.key === "Escape") fermerRef.current(); };
     window.addEventListener("keydown", surTouche);
     return () => {
@@ -108,18 +108,19 @@ export default function LecteurCours({ cours, uid, onFermer, onEnvie }: {
     <motion.div className={c.voile}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       onClick={(e) => { if (e.target === e.currentTarget) onFermer(); }}>
-      <motion.article ref={page} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={idTitre}
-        className={`${c.page} outline-none`}
-        initial={{ y: 48, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 36, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 370, damping: 34 }}>
+      <PanneauFeuille onFermer={onFermer} role="dialog" aria-modal="true" aria-labelledby={idTitre}
+        className={`${c.page} outline-none`}>
         <div className={c.progres} aria-hidden><span ref={barre} /></div>
+        <PoigneeFeuille onFermer={onFermer} libelle="Fermer le cours"
+          className="md:hidden absolute left-1/2 -translate-x-1/2 z-[4] !w-28 !h-9 top-[env(safe-area-inset-top)]" />
 
         <button type="button" onClick={onFermer} className={c.fermer} aria-label="Fermer le cours">
           <X size={15} strokeWidth={2.4} aria-hidden />
           Fermer
         </button>
 
-        <div ref={defile} onScroll={suivre} className={c.defile}>
+        {/* Le focus se pose sur la page qui défile : le clavier la fait défiler tout de suite. */}
+        <div ref={defile} tabIndex={-1} onScroll={suivre} className={`${c.defile} outline-none`}>
           <div className={c.contenu}>
             <header className={c.entete}>
               <span className={c.format} style={{ fontSize: 13 }}>
@@ -223,7 +224,7 @@ export default function LecteurCours({ cours, uid, onFermer, onEnvie }: {
             )}
           </div>
         </div>
-      </motion.article>
+      </PanneauFeuille>
     </motion.div>,
     document.body,
   );

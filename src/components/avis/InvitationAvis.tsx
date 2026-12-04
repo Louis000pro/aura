@@ -10,6 +10,7 @@ import { STYLE_MOT, useMotAjuste } from "@/components/profil/CouvertureSeance";
 import { PRENOM_GUIDE, voix } from "@/lib/guides";
 import { monAvis, poserAvis } from "@/lib/avis";
 import { lockBodyModal } from "@/lib/bodyModal";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 import {
   EVENEMENT_PROPOSER_AVIS,
   LIEN_AVIS,
@@ -196,14 +197,13 @@ export default function InvitationAvis() {
                 style={BOUTON}>Continuer</button>
             </div>
           ) : (
-            <motion.div
+            <PanneauFeuille
               key={etape}
+              onFermer={fermer}
               className="absolute inset-x-0 bottom-0 mx-auto flex w-full max-w-[430px] flex-col rounded-t-[var(--r-feuille)] bg-white px-5 pt-2.5"
               style={{ minHeight: etape === "ecrire" ? "72%" : "62%", paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 24px)", color: ENCRE }}
-              initial={reduce ? { opacity: 0 } : { y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-              transition={{ type: "spring", damping: 26, stiffness: 280 }}
             >
-              <div className="mx-auto mb-3.5 h-1 w-10 rounded-full" style={{ background: "rgba(107,104,128,.3)" }} />
+              <PoigneeFeuille onFermer={fermer} couleur="#9A93AE" className="-mx-5 -mt-2.5 mb-1 !w-auto !h-9" />
               {etape === "ecrire" ? (
                 <>
                   <div className="flex items-center gap-3">
@@ -245,7 +245,7 @@ export default function InvitationAvis() {
                   </div>
                 </>
               )}
-            </motion.div>
+            </PanneauFeuille>
           )}
         </motion.div>
       )}

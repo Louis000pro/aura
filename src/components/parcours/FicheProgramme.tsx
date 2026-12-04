@@ -99,7 +99,7 @@ export default function FicheProgramme({ def, ouvert, onFermer, lecture, cycle, 
 
   return (
     <>
-      <Ecran ouvert={ouvert} onFermer={onFermer} retour etiquette={`Le programme ${def.titre}`} fond="#FAF8FF">
+      <Ecran ouvert={ouvert} onFermer={onFermer} retour glisser couleurPoignee="#FFFFFF" etiquette={`Le programme ${def.titre}`} fond="#FAF8FF">
         <div className="relative" style={{ height: 312, background: "#1A1424" }}>
           <Photo img={photo} pos="50% 16%" style={{ position: "absolute", inset: 0 }} />
           <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(14,10,24,0.38) 0%, rgba(14,10,24,0) 24%, rgba(14,10,24,0) 40%, rgba(14,10,24,0.6) 70%, rgba(14,10,24,0.9) 100%)" }} />

@@ -73,6 +73,26 @@ et des milliers d'identifiants font une adresse trop longue). Reste côté
 Louis : forfaits payants (Vercel Pro, Supabase Pro, Groq payant, Resend),
 test de charge. Aucun SQL.
 
+## Les feuilles se ferment au doigt — 2026-12-04
+
+Louis : la barre qu’on fait glisser vers le bas (celle des défis et des rangs)
+sur les séances, les programmes et « un maximum de petites cartes ». Tout passe
+par `PanneauFeuille` et `PoigneeFeuille` (`components/PoigneeFeuille.tsx`) :
+`PoigneeFeuille` prend une `couleur` (blanc sur une photo, encre en dur sur une
+feuille toujours claire), `PanneauFeuille` un `geste` (faux = plus de fermeture
+au doigt). Le lecteur de séance ne glisse que sur sa fiche (`geste={phase ===
+"intro"}`), jamais pendant l’effort ; `Ecran` des programmes prend `glisser`
+(la fiche d’un programme et sa semaine, pas le test ni la fin). Ajoutés : la
+fiche d’une séance et d’un classique, « Mes exercices », « Remplacer », la
+première fois d’un classique, « Choisir le jour », « Tu t’arrêtes là ? », les
+feuilles des programmes, l’aperçu Vaiiya+, « places prises », la bibliothèque
+des mouvements, les deux lecteurs de cours, la mémoire du Guide, les goûts,
+trois cartes des Paramètres, les quatre feuilles d’ajout de repas, le récap
+d’hier, l’avis, retirer un ami. ⚠️ Laissés sans geste exprès : la création de
+séance (un glissement perdrait la saisie), le consentement santé (obligatoire),
+les modales centrées, les scènes de cartes et de booster, la règle complète
+d’un classique (page plein écran). Aucun SQL. Pas vu sur un vrai téléphone.
+
 ## La fluidité des gestes et des animations — 2026-11-30
 
 Louis : « une grosse fluidification », sur les transitions, les clics, les

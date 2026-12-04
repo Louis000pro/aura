@@ -24,15 +24,18 @@ function contenuDejaDefile(cible: Element, panneau: HTMLElement) {
   return false;
 }
 
-export function PanneauFeuille({ onFermer, children, style, className, ...props }: HTMLMotionProps<"div"> & {
+export function PanneauFeuille({ onFermer, geste = true, children, style, className, ...props }: HTMLMotionProps<"div"> & {
   onFermer: () => void;
+  /** Faux : la feuille ne se ferme plus au doigt (le lecteur de séance,
+      qui reste la même boîte de la fiche jusqu'à la fin de séance). */
+  geste?: boolean;
 }) {
   const panneau = useRef<HTMLDivElement>(null);
   const y = useMotionValue(0);
   const reduit = useReducedMotion();
   const presente = useIsPresent();
   const vitesseSortie = useRef(0);
-  const peutGlisser = useEffectEvent(() => presente);
+  const peutGlisser = useEffectEvent(() => presente && geste);
   const fermerParGeste = useEffectEvent(() => {
     if (presente) onFermer();
   });
@@ -205,10 +208,13 @@ export function PanneauFeuille({ onFermer, children, style, className, ...props 
   );
 }
 
-export default function PoigneeFeuille({ onFermer, className = "", libelle = "Fermer" }: {
+export default function PoigneeFeuille({ onFermer, className = "", libelle = "Fermer", couleur = "var(--text-3)" }: {
   onFermer: () => void;
   className?: string;
   libelle?: string;
+  /** La couleur du trait : une encre en dur pour une feuille toujours
+      claire (tunnel, programmes), du blanc sur une photo. */
+  couleur?: string;
 }) {
   return (
     <button
@@ -221,7 +227,7 @@ export default function PoigneeFeuille({ onFermer, className = "", libelle = "Fe
         onFermer();
       }}
     >
-      <span aria-hidden className="pointer-events-none h-1 w-10 rounded-full bg-current opacity-40" style={{ color: "var(--text-3)" }} />
+      <span aria-hidden className="pointer-events-none h-1 w-10 rounded-full bg-current opacity-40" style={{ color: couleur }} />
     </button>
   );
 }

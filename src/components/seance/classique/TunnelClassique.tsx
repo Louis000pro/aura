@@ -42,6 +42,7 @@ import {
   type Classique, type ScoreClassique, type ScoreDate,
 } from "@/lib/classiques";
 import styles from "./TunnelClassique.module.css";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 
 const E = {
   t1: "#1D1530", t2: "#6B6580", t3: "#9A93AE", feu: "#B4470A", feuVif: "#E8620C", orange: "#FF7A1A",
@@ -415,16 +416,17 @@ export default function TunnelClassique({
         {arret && (
           <motion.div className="absolute inset-0 z-20 flex items-end" style={{ background: "rgba(29,21,48,0.34)" }}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={continuer}>
-            <motion.div className="w-full bg-white px-5 pt-5 pb-7" style={{ borderTopLeftRadius: "var(--r-feuille)", borderTopRightRadius: "var(--r-feuille)" }}
-              initial={{ y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }} onClick={(e) => e.stopPropagation()}
+            <PanneauFeuille onFermer={continuer} className="w-full bg-white px-5 pb-7" style={{ borderTopLeftRadius: "var(--r-feuille)", borderTopRightRadius: "var(--r-feuille)" }}
+              onClick={(e) => e.stopPropagation()}
               role="dialog" aria-modal="true" aria-label="S’arrêter">
+              <PoigneeFeuille onFermer={continuer} couleur="#9A93AE" libelle="Continuer" className="-mx-5 !w-auto" />
               <p className="text-[26px] leading-tight" style={{ ...MOT, color: E.t1 }}>{typo("Tu t'arrêtes là ?")}</p>
               <p className="text-[16px] mt-2 leading-snug" style={{ color: E.t2 }}>{typo(texteArret)}</p>
               <div className="mt-5"><BoutonViolet onClick={continuer}>Continuer</BoutonViolet></div>
               <button type="button" onClick={arreter} className="w-full text-[16px] font-semibold mt-2 min-h-[44px] cursor-pointer" style={{ color: E.t2 }}>
                 Arrêter
               </button>
-            </motion.div>
+            </PanneauFeuille>
           </motion.div>
         )}
       </AnimatePresence>

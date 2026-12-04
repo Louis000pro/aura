@@ -23,6 +23,7 @@ import { PLANS, VENTE_OUVERTE } from "@/lib/plans";
 import { sonsActifs, reglerSons, EVT_SONS } from "@/lib/sons";
 import { useGuideActif } from "@/context/GuideContext";
 import { PRENOM_GUIDE, type GuideId } from "@/lib/guides";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 
 /* ════════════════════════════════════════════════════════════
    Un écran de réglages se LIT avant de s'ouvrir.
@@ -246,13 +247,13 @@ function GuideModal({ onClose, onChoisi }: { onClose: () => void; onChoisi: (g: 
       style={{ background: "rgba(0,0,0,.32)" }}
       onClick={onClose}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 60, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
-        transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
+      <PanneauFeuille
+        onFermer={onClose}
         className="w-full max-w-sm rounded-3xl p-6"
         style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none" }}
         onClick={(e) => e.stopPropagation()}
       >
+        <PoigneeFeuille onFermer={onClose} className="md:hidden -mx-6 -mt-5 !w-auto !h-8" />
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-[20px] font-semibold" style={{ color: "var(--text-1)" }}>Ton Guide</h2>
           <motion.button whileTap={{ scale: 0.9 }} onClick={onClose} aria-label="Fermer" className="w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer" style={{ background: "rgba(var(--tint-violet-rgb),0.8)" }}>
@@ -310,7 +311,7 @@ function GuideModal({ onClose, onChoisi }: { onClose: () => void; onChoisi: (g: 
         <p className="text-[11px] font-light mt-4" style={{ color: "var(--text-3)" }}>
           Tu peux changer quand tu veux. Tes séances, ton planning et ce que ton Guide retient de toi ne bougent pas.
         </p>
-      </motion.div>
+      </PanneauFeuille>
     </motion.div>
   );
 }
@@ -357,13 +358,13 @@ function ChangePasswordModal({ onClose }: { onClose: () => void }) {
       style={{ background: "rgba(0,0,0,.32)" }}
       onClick={onClose}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 60, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
-        transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
+      <PanneauFeuille
+        onFermer={onClose}
         className="w-full max-w-sm rounded-3xl p-6"
         style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(var(--surface-rgb),0.9)", boxShadow: "none" }}
         onClick={(e) => e.stopPropagation()}
       >
+        <PoigneeFeuille onFermer={onClose} className="md:hidden -mx-6 -mt-5 !w-auto !h-8" />
         <div className="flex items-center justify-between mb-5">
           <h2 className="text-[20px] font-semibold" style={{ color: "var(--text-1)" }}>Changer le mot de passe</h2>
           <motion.button whileTap={{ scale: 0.9 }} onClick={onClose} className="w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer" style={{ background: "rgba(var(--tint-violet-rgb),0.8)" }}>
@@ -421,7 +422,7 @@ function ChangePasswordModal({ onClose }: { onClose: () => void }) {
             </motion.button>
           </div>
         )}
-      </motion.div>
+      </PanneauFeuille>
     </motion.div>
   );
 }
@@ -473,13 +474,13 @@ function DeleteAccountModal({ onClose }: { onClose: () => void }) {
       style={{ background: "rgba(0,0,0,.42)" }}
       onClick={onClose}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 60, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }}
-        transition={{ type: "spring", bounce: 0.3, duration: 0.5 }}
+      <PanneauFeuille
+        onFermer={onClose}
         className="w-full max-w-sm rounded-3xl p-6"
         style={{ background: "rgb(var(--surface-rgb))", border: "1px solid rgba(252,165,165,0.3)", boxShadow: "none" }}
         onClick={(e) => e.stopPropagation()}
       >
+        <PoigneeFeuille onFermer={onClose} className="md:hidden -mx-6 -mt-5 !w-auto !h-8" />
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-[20px] font-semibold" style={{ color: "#EF4444" }}>Supprimer le compte</h2>
           <motion.button whileTap={{ scale: 0.9 }} onClick={onClose} className="w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer" style={{ background: "rgba(var(--tint-violet-rgb),0.8)" }}>
@@ -530,7 +531,7 @@ function DeleteAccountModal({ onClose }: { onClose: () => void }) {
         >
           {loading ? "Suppression…" : "Supprimer définitivement"}
         </motion.button>
-      </motion.div>
+      </PanneauFeuille>
     </motion.div>
   );
 }

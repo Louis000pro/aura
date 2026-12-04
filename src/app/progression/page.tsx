@@ -644,11 +644,8 @@ function PremiumPreviewSheet({ session, premiumCount, onClose, onUpgrade }: {
       style={{ background: "rgba(8,5,16,.64)" }}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
-      <motion.div
-        initial={{ y: 60, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 44, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 390, damping: 34 }}
+      <PanneauFeuille
+        onFermer={onClose}
         className="w-full max-w-lg rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] overflow-hidden"
         style={{
           background: "rgb(var(--surface-rgb))",
@@ -660,6 +657,7 @@ function PremiumPreviewSheet({ session, premiumCount, onClose, onUpgrade }: {
         }}
         onClick={(event) => event.stopPropagation()}
       >
+        <PoigneeFeuille onFermer={onClose} className="md:hidden" />
         <div className="h-8 px-4 flex items-center justify-center gap-2"
           style={{ background: `${PREMIUM_LAVIS},rgb(var(--surface-rgb))`, borderBottom: "1px solid rgba(245,177,32,0.2)" }}>
           <EtincellePremium taille={12} />
@@ -773,7 +771,7 @@ function PremiumPreviewSheet({ session, premiumCount, onClose, onUpgrade }: {
             Pas maintenant
           </motion.button>
         </div>
-      </motion.div>
+      </PanneauFeuille>
     </motion.div>
   );
 }
@@ -1077,9 +1075,8 @@ function PleinSheet({ max, onVoir, onPremium, onClose }: {
       style={{ background: "rgba(8,5,16,.6)" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <motion.div
-        initial={{ y: 56, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 400, damping: 34 }}
+      <PanneauFeuille
+        onFermer={onClose}
         className="w-full max-w-md rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] overflow-hidden"
         style={{
           background: "rgb(var(--surface-rgb))",
@@ -1088,7 +1085,8 @@ function PleinSheet({ max, onVoir, onPremium, onClose }: {
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 pt-6 pb-5">
+        <PoigneeFeuille onFermer={onClose} className="md:hidden" />
+        <div className="px-5 pt-1 md:pt-6 pb-5">
           <span className="w-11 h-11 rounded-2xl flex items-center justify-center"
             style={{ background: "rgba(var(--gold-rgb),0.14)" }}>
             <Layers size={18} strokeWidth={1.9} style={{ color: "var(--gold)" }} />
@@ -1114,7 +1112,7 @@ function PleinSheet({ max, onVoir, onPremium, onClose }: {
             Voir mes séances
           </motion.button>
         </div>
-      </motion.div>
+      </PanneauFeuille>
     </motion.div>
   );
 }

@@ -22,6 +22,7 @@ import { nomGuide, type GuideRef } from "@/lib/guides";
 import { lockBodyModal } from "@/lib/bodyModal";
 import { nettoyerRecap, type Recap } from "@/lib/recapJour";
 import FlammeSerie from "@/components/serie/FlammeSerie";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 
 type Case = { valeur: number; unite?: string; libelle: string; encre: string };
 
@@ -61,7 +62,8 @@ export default function RecapHier({
         animate={{ opacity: 1 }}
         onClick={onFermer}
       />
-      <motion.div
+      <PanneauFeuille
+        onFermer={onFermer}
         role="dialog"
         aria-modal="true"
         aria-label="Ta journée d'hier"
@@ -78,10 +80,8 @@ export default function RecapHier({
           // Le popup défile s'il le faut (petit écran), mais sans barre visible.
           scrollbarWidth: "none",
         }}
-        initial={reduce ? false : { y: 40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", damping: 30, stiffness: 300 }}
       >
+        <PoigneeFeuille onFermer={onFermer} className="sm:hidden !h-7" />
         {/* Le Guide en grand, en haut, sur une lumière douce : même dessin
             que la fin de séance. Blanc, sans verre, pour redonner confiance. */}
         <div
@@ -177,7 +177,7 @@ export default function RecapHier({
             En parler {guide ? `avec ${nomGuide(guide)}` : "au coach"}
           </button>
         </div>
-      </motion.div>
+      </PanneauFeuille>
     </div>,
     document.body,
   );

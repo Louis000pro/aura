@@ -9,7 +9,7 @@ import { X, Check, Loader2 } from "lucide-react";
 import { aiFetch } from "@/lib/aiFetch";
 import { MEAL_META, heureMaintenant, momentActuel, type MealType, type MealEntry } from "@/lib/repas";
 import { lockBodyModal } from "@/lib/bodyModal";
-import { FENETRE } from "@/lib/animationsFenetre";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 
 /* Le violet → magenta est l'action, partout (système D). Le bouton qui
    n'est pas encore prêt reste neutre, sans dégradé. */
@@ -91,8 +91,8 @@ export default function ManualModal({ onClose, onAdd, typeInitial }: {
       className="fixed inset-0 z-[100] flex items-end md:items-center justify-center px-4 pb-6 md:pb-0"
       style={{ background: "rgba(var(--tint-violet-rgb),.72)" }}
       onClick={onClose}>
-      <motion.div
-        {...FENETRE}
+      <PanneauFeuille
+        onFermer={onClose}
         className="w-full max-w-sm rounded-3xl p-5 overflow-x-hidden"
         style={{
           background: "rgb(var(--surface-rgb))",
@@ -102,6 +102,7 @@ export default function ManualModal({ onClose, onAdd, typeInitial }: {
           overflowY: "auto",
         }}
         onClick={e => e.stopPropagation()}>
+        <PoigneeFeuille onFermer={onClose} className="md:hidden -mx-5 -mt-4 !w-auto !h-8" />
 
         <div className="flex items-start justify-between mb-4">
           <div>
@@ -194,7 +195,7 @@ export default function ManualModal({ onClose, onAdd, typeInitial }: {
           style={valid ? ACTION : SECONDAIRE}>
           Enregistrer
         </motion.button>
-      </motion.div>
+      </PanneauFeuille>
     </motion.div>
   );
 }

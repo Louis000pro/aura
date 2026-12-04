@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, Search, Check, Plus, Sparkles } from "lucide-react";
 import ExerciseThumb from "./ExerciseThumb";
 import ExerciseDetailSheet from "./ExerciseDetailSheet";
+import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
 import {
   chercherExercices, libelleReps, estAnime, EXERCISE_LIBRARY, ZONES, EQUIPS,
   type LibExercise, type Zone, type Equip,
@@ -85,9 +86,8 @@ export default function ExerciseLibrarySheet({
       style={{ background: "rgba(0,0,0,.47)" }}
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <motion.div
-        initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 360, damping: 34 }}
+      <PanneauFeuille
+        onFermer={onClose}
         className="w-full md:max-w-3xl rounded-t-[var(--r-feuille)] md:rounded-[var(--r-feuille)] overflow-hidden flex flex-col"
         style={{
           background: "rgb(var(--surface-rgb))",
@@ -98,8 +98,9 @@ export default function ExerciseLibrarySheet({
         }}
         onClick={e => e.stopPropagation()}
       >
+        <PoigneeFeuille onFermer={onClose} className="md:hidden" />
         {/* ── En-tête ── */}
-        <div className="px-5 pt-5 pb-3 flex flex-col gap-3" style={{ borderBottom: "1px solid rgba(var(--tint-violet-rgb),0.8)" }}>
+        <div className="px-5 pt-0 md:pt-5 pb-3 flex flex-col gap-3" style={{ borderBottom: "1px solid rgba(var(--tint-violet-rgb),0.8)" }}>
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-[11px] font-semibold tracking-widest uppercase" style={{ color: "var(--exp-encre)" }}>
@@ -292,7 +293,7 @@ export default function ExerciseLibrarySheet({
               : `Ajouter ${choix.length} exercice${choix.length > 1 ? "s" : ""}`}
           </motion.button>
         </div>
-      </motion.div>
+      </PanneauFeuille>
 
       {/* ── La fiche, par-dessus la grille ──
          Posée en dehors de la feuille : celle-ci s'anime en `transform`,
