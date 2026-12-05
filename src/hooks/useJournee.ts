@@ -89,7 +89,8 @@ import {
 } from "@/lib/variete";
 import type { Zone } from "@/lib/banqueEtapes";
 import { resolutionDuProgramme, type ResolutionProgramme } from "@/lib/projectionBase";
-import { choixSuite, libelleAttente, libelleJourProjete } from "@/lib/projection";
+import { choixSuite, libelleAttente, libelleJourProjete, type RelaisDuJour } from "@/lib/projection";
+import { seanceDuRelais } from "@/lib/lancerRelais";
 import { faitsDuParcours, lireParcours, type LectureParcours, type ParcoursLu } from "@/lib/parcoursBase";
 import { reglagesEnCache } from "@/lib/reglagesProgramme";
 import { useReglagesProgramme } from "@/hooks/useReglagesProgramme";
@@ -221,6 +222,11 @@ export type Journee = {
   /** Lance la séance du jour : l'intention datée si elle existe, sinon
    *  l'étape du cycle, matérialisée à cet instant et jamais avant. */
   lancerAujourdhui: () => void;
+  /** La séance de relais d’aujourd’hui, quand la séance du cycle
+   *  reviendrait deux jours de suite à cause d’une gêne (relaisGene.ts). */
+  relaisDuJour: RelaisDuJour | null;
+  /** La lance comme une séance du catalogue : rien n’est refermé. */
+  lancerRelais: () => void;
   /** Lance une intention précise (un supplément, un autre jour). */
   lancerIntention: (d: PlanningDay, options?: { repetition?: boolean; courte?: number }) => void;
   /** Relance la séance DÉJÀ TERMINÉE aujourd'hui (« Refaire la séance »).
@@ -579,6 +585,11 @@ export function useJournee({ creerProgramme = false }: { creerProgramme?: boolea
     [parJour, today, enConflit],
   );
   const jour = principale(intentionsDuJour);
+  const relaisDuJour = resolutionAffichee?.resolution?.relais.find((r) => r.date === today) ?? null;
+  const lancerRelais = useCallback(() => {
+    if (!relaisDuJour) return;
+    void seanceDuRelais(relaisDuJour).then((w) => { if (w) launchWorkout(w); });
+  }, [relaisDuJour, launchWorkout]);
   const extras = useMemo(() => supplements(intentionsDuJour), [intentionsDuJour]);
 
   /* L'INSTANCE de l'étape : la PROJECTION de son modèle (R2). Rien n'est
@@ -1107,6 +1118,7 @@ export function useJournee({ creerProgramme = false }: { creerProgramme?: boolea
     semaine, setSemaine, gen, programme, besoinSetup, niveau,
     recharger: () => { void charger(); },
     lancerAujourdhui, lancerIntention, refaire, daterEtape,
+    relaisDuJour: enCours ? null : relaisDuJour, lancerRelais,
     recouvrement: recouvre ? { phrase: phraseRecouvrement(recouvre), leger: libelleAllege(recouvre.zone) } : null,
     lancerAllege,
     aLancer,

@@ -7283,7 +7283,7 @@ verdict(
     P.seanceARappeler({ seancePrevue: "Dos & fessiers", seanceProgramme: true, resolution: resSans }) === "Dos & fessiers", "");
   verdict("R9a · héros : résolution ratée = indisponible (on garde l'affiché), sans choix = historique, valide = elle fait foi même vide",
     P.choixSuite(null).genre === "indisponible" && P.choixSuite({ resolution: null }).genre === "historique"
-      && (() => { const c = P.choixSuite({ resolution: { jours: [], proposee: null, duJour: null } }); return c.genre === "resolue" && c.proposee === null; })(), "tour 40");
+      && (() => { const c = P.choixSuite({ resolution: { jours: [], proposee: null, duJour: null, relais: [] } }); return c.genre === "resolue" && c.proposee === null; })(), "tour 40");
 
   /* ── Tour 41 ── */
   const zeroJour = cal({ jours: [], exceptions: [{ date: jeudi, genre: "pas_de_seance" }] });

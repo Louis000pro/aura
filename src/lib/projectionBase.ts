@@ -13,6 +13,7 @@
    ════════════════════════════════════════════════════════════════════ */
 
 import { calendrierAvecSituations, etapesEnPause, type Situation } from "@/lib/situations";
+import { choisirRelais, zonesGeneesLe } from "@/lib/relaisGene";
 import { lireSituations } from "@/lib/situationsBase";
 import { lireOccurrences, type EtapeCycle, type ProgrammeEtCycle } from "@/lib/programme";
 import { lireAdaptations, adaptationActive, etapeMasquee, type Adaptation } from "@/lib/adaptation";
@@ -65,6 +66,9 @@ export function entreeResolution<T extends { id: string; position: number }>(f: 
     occupes: f.occupes,
     masqueeLe: (e, date) => etapeMasquee(e.id, adaptationActive(f.adaptations as Adaptation[], date))
       || (!!f.situations && etapesEnPause(f.situations, date).has(e.id)),
+    /* Une séance qui reviendrait deux jours de suite parce que les autres
+       sont en pause : un relais sans les mouvements de la zone gênée. */
+    relaisLe: (date, n) => choisirRelais(zonesGeneesLe(f.situations ?? [], date), n),
   };
 }
 

@@ -30,7 +30,10 @@ import { resolveArt } from "@/lib/workoutArt";
 import { dayTitle, fetchRange, type GenInput, type PlanningDay } from "@/lib/planning";
 import type { EtapeCycle, ProgrammeEtCycle } from "@/lib/programme";
 import { resolutionDuProgramme, type ResolutionProgramme } from "@/lib/projectionBase";
-import { decaler } from "@/lib/projection";
+import { decaler, type RelaisDuJour } from "@/lib/projection";
+import { raisonRelais } from "@/lib/relaisGene";
+import { seanceDuRelais } from "@/lib/lancerRelais";
+import { useWorkoutLaunch } from "@/context/WorkoutLaunchContext";
 import { ABR_JOURS, lignesSemaine, semaineDe, type ElementJour, type LigneSemaine, type SeanceJournal } from "@/lib/semaine";
 import { deplacerSeancePosee } from "@/lib/seancePosee";
 import { changerDeJour, echangerDeJour, lireJournal, type CibleAffichee, type ResultatGeste } from "@/lib/semaineGestes";
@@ -139,6 +142,16 @@ export default function FilPlanning({
   }, [donnees, semaines, aujourdhui]);
 
   const proposee = donnees?.proj.resolution?.proposee ?? null;
+  /* Les séances de relais, par jour (voir relaisGene.ts). */
+  const relaisParJour = useMemo(
+    () => new Map((donnees?.proj.resolution?.relais ?? []).map((r) => [r.date, r])),
+    [donnees],
+  );
+  const { launchWorkout } = useWorkoutLaunch();
+  const lancerRelais = useCallback(async (r: RelaisDuJour) => {
+    const w = await seanceDuRelais(r);
+    if (w) launchWorkout(w);
+  }, [launchWorkout]);
   const proposeeAilleurs = !!proposee && proposee.date !== aujourdhui;
 
   /* Lot 5 · la proposition du moment : une seule, posée sur son jour. */
@@ -360,6 +373,8 @@ export default function FilPlanning({
               {semaine.map((l) => (
                 <div key={l.date}>
                 <LigneJour ligne={l} cycle={cycle}
+                  relais={l.passe ? null : relaisParJour.get(l.date) ?? null}
+                  onLancerRelais={lancerRelais}
                   situations={l.passe ? [] : situationsDuJour(situations ?? [], l.date)}
                   cible={glisse?.vers === l.date}
                   prise={glisse?.date === l.date ? glisse.element : null}
@@ -443,8 +458,11 @@ function DureeTotale({ minutes }: { minutes: number }) {
 const RAIL_PREVU = "repeating-linear-gradient(to bottom, rgba(139,92,246,.42) 0 4px, transparent 4px 8px)";
 const RAIL_FAIT = "rgba(43,212,160,.6)";
 
-function LigneJour({ ligne, cycle, situations, cible, prise, laFaireAujourdhui, deplacable, onLancerTete, onPoignee, onOuvrir }: {
+function LigneJour({ ligne, cycle, relais, onLancerRelais, situations, cible, prise, laFaireAujourdhui, deplacable, onLancerTete, onPoignee, onOuvrir }: {
   ligne: LigneSemaine<EtapeCycle>;
+  /** La séance de relais de ce jour, s’il en reçoit une. */
+  relais: RelaisDuJour | null;
+  onLancerRelais: (r: RelaisDuJour) => void;
   cycle: EtapeCycle[] | null;
   /** Les situations actives ce jour-là. */
   situations: Situation[];
@@ -460,7 +478,7 @@ function LigneJour({ ligne, cycle, situations, cible, prise, laFaireAujourdhui, 
 }) {
   const l = ligne;
   const fait = l.elements.some((e) => e.genre === "fait" || e.genre === "realisee");
-  const prevu = l.elements.some((e) => e.genre === "prevu" || e.genre === "pose");
+  const prevu = l.elements.some((e) => e.genre === "prevu" || e.genre === "pose") || (!!relais && l.elements.length === 0);
   const touchable = !l.passe;
   const date = new Date(l.date + "T00:00:00");
   const rail = l.aujourdhui
@@ -507,7 +525,9 @@ function LigneJour({ ligne, cycle, situations, cible, prise, laFaireAujourdhui, 
         {point}
       </div>
       <div className="min-w-0 flex flex-col justify-center">
-        {l.elements.length === 0 ? (
+        {l.elements.length === 0 && relais ? (
+          <LigneRelais relais={relais} onLancer={() => onLancerRelais(relais)} />
+        ) : l.elements.length === 0 ? (
           <button disabled={!touchable} onClick={() => onOuvrir(null)}
             className="text-left bg-transparent border-none py-2 pl-1.5 flex items-center justify-between min-h-[40px]"
             style={{ cursor: touchable ? "pointer" : "default" }}>
@@ -535,6 +555,26 @@ function LigneJour({ ligne, cycle, situations, cible, prise, laFaireAujourdhui, 
         })}
       </div>
     </div>
+  );
+}
+
+/** Un jour qui reçoit une séance de relais : un toucher la lance. */
+function LigneRelais({ relais, onLancer }: { relais: RelaisDuJour; onLancer: () => void }) {
+  const art = resolveArt({ title: relais.titre });
+  const n = relais.exercices.length;
+  return (
+    <button onClick={onLancer}
+      className="flex items-center gap-[11px] text-left bg-transparent border-none py-[7px] pl-1.5 w-full min-w-0"
+      style={{ cursor: "pointer" }}>
+      <Photo img={art.img} pos="center 22%" className="flex-shrink-0" style={{ width: 50, height: 50, borderRadius: 15 }} />
+      <span className="flex-1 min-w-0" style={{ lineHeight: 1.25 }}>
+        <span className="block text-[16px] font-bold truncate" style={{ color: "var(--text-0)", fontVariationSettings: "var(--w-nombre)" }}>{relais.titre}</span>
+        <span className="block text-[13px] truncate" style={{ color: "var(--text-2)" }}>
+          <span className="vy-nombre">{n}</span> exercices{relais.retires > 0 && <> · sans ta zone gênée</>}
+        </span>
+        <span className="block text-[11px] font-semibold truncate mt-px" style={{ color: "var(--exp-encre)" }}>{raisonRelais(relais)}</span>
+      </span>
+    </button>
   );
 }
 

@@ -73,6 +73,29 @@ et des milliers d'identifiants font une adresse trop longue). Reste côté
 Louis : forfaits payants (Vercel Pro, Supabase Pro, Groq payant, Resend),
 test de charge. Aucun SQL.
 
+## La séance de relais pendant une gêne — 2026-12-05
+
+Louis : une gêne au haut du corps mettait deux séances du cycle sur trois
+en pause, et le planning proposait « Bas du corps » tous les jours
+d'entraînement. Désormais, quand une séance du cycle reviendrait deux jours
+d'entraînement de suite PARCE QUE les autres sont mises de côté (gêne ou
+adaptation), le second jour reçoit une **séance de relais** : abdos, puis
+mobilité, puis cardio doux, pris dans le catalogue (séances incluses, sans
+matériel) et privés des mouvements qui sollicitent la zone gênée (moins de
+trois gardés ou moins de la moitié : candidat refusé). La séance du cycle
+glisse au jour suivant. Règle : `lib/relaisGene.ts` (pur, noms recopiés du
+catalogue) ; la projection les rend dans `ResolutionJournee.relais` ;
+`entreeResolution` pose `relaisLe`, donc écran, Guide et cron. ⚠️ Un relais
+ne referme rien (lancé sans `cible`, `lib/lancerRelais.ts`) et n'est jamais
+écrit. Affichés dans le fil du Planning (`LigneRelais`) et sur l'accueil
+(ligne « Aujourd'hui » sous le héros) ; le rappel du soir ne les rappelle pas.
+Limite connue : avec une gêne au haut du corps, le cardio gardé travaille
+les jambes (squat, step up, chaise). Banc : `node --experimental-strip-types
+--import ./scripts/check-ia-alias.mjs scripts/check-relais.ts` (44
+contrôles). Aucun SQL. Pas vu dans le vrai écran. Le cycle lui-même (trois
+blocs musculaires, cardio seulement à 5 séances) reste à refaire : maquette
+d'abord.
+
 ## Les feuilles se ferment au doigt — 2026-12-04
 
 Louis : la barre qu’on fait glisser vers le bas (celle des défis et des rangs)

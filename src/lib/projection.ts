@@ -35,6 +35,10 @@
    ════════════════════════════════════════════════════════════════════ */
 
 import { occurrenceSuivante, type EtatOccurrences } from "@/lib/occurrences";
+import type { RelaisChoisi } from "@/lib/relaisGene";
+
+/** Un relais posé sur un jour d’entraînement (voir `relaisGene.ts`). */
+export type RelaisDuJour = RelaisChoisi & { date: string };
 
 /** 1 = lundi … 7 = dimanche. */
 export type JourSemaine = 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -161,6 +165,10 @@ export type EntreeResolution<T> = {
   occupes?: string[];
   /** L'adaptation de cette date masque-t-elle l'étape ? */
   masqueeLe?: (etape: T, date: string) => boolean;
+  /** Le relais numéro `n` de cette date, quand une séance reviendrait
+   *  deux jours d'entraînement de suite parce que les autres sont mises
+   *  de côté. Absent : aucun relais, la séance se répète (historique). */
+  relaisLe?: (date: string, n: number) => RelaisChoisi | null;
 };
 
 /**
@@ -169,8 +177,26 @@ export type EntreeResolution<T> = {
  * ne place rien mais rend les réservations et leurs conflits.
  */
 export function projeterJours<T extends { id: string; position: number }>(input: EntreeResolution<T>): JourProjete<T>[] {
+  return projeter(input).jours;
+}
+
+/**
+ * La dernière séance du cycle faite ces sept derniers jours : c'est elle
+ * qu'un relais empêche de refaire au jour d'entraînement suivant.
+ */
+function derniereEtapeRecente<T>(input: EntreeResolution<T>): string | null {
+  let meilleure: { etapeId: string; quand: string } | null = null;
+  for (const f of input.etat.fermes) {
+    if (!f.consommeeLe || f.simulee) continue;
+    if (!meilleure || f.consommeeLe > meilleure.quand) meilleure = { etapeId: f.etapeId, quand: f.consommeeLe };
+  }
+  if (!meilleure || !input.dernierJourFait) return null;
+  return input.dernierJourFait >= decaler(input.aujourdhui, -7) ? meilleure.etapeId : null;
+}
+
+function projeter<T extends { id: string; position: number }>(input: EntreeResolution<T>): { jours: JourProjete<T>[]; relais: RelaisDuJour[] } {
   const { cycle, etat, calendrier, aujourdhui } = input;
-  if (cycle.length === 0 || !calendrierChoisi(calendrier)) return [];
+  if (cycle.length === 0 || !calendrierChoisi(calendrier)) return { jours: [], relais: [] };
   const dates = [...new Set(input.dates.filter((d) => d >= aujourdhui))].sort();
   const occupes = new Set(input.occupes ?? []);
   const parId = new Map(cycle.map((e) => [e.id, e]));
@@ -193,6 +219,9 @@ export function projeterJours<T extends { id: string; position: number }>(input:
 
   const places: number[] = [];
   const sortie: JourProjete<T>[] = [];
+  const relais: RelaisDuJour[] = [];
+  /* La séance du cycle du dernier jour d'entraînement (vraie ou supposée). */
+  let derniere = derniereEtapeRecente(input);
   let premiere = true;
   for (const date of dates) {
     const resas = aVenir.filter((r) => r.date === date);
@@ -207,14 +236,23 @@ export function projeterJours<T extends { id: string; position: number }>(input:
       /* Faite à sa date dans la simulation, sauf en conflit : alors elle
          reste due, et glissera comme une séance manquée. */
       if (conflit) attendue.set(r.rang, date);
-      else places.push(r.rang);
+      else { places.push(r.rang); derniere = etape.id; }
     }
     if (resas.length > 0) continue;
     if (!estJourEntrainement(calendrier, date) || occupes.has(date)) continue;
     if (date === aujourdhui && input.faitAujourdhui) continue;
     const o = occurrenceSuivante(cycle, etat, (e) => masque(e, date) || bloquee(e), places);
     if (!o) continue;
+    /* La séance de relais (2026-12-04) : la même séance deux jours
+       d'entraînement de suite, seulement PARCE QUE les autres sont mises
+       de côté ce jour-là. Le jour reçoit un relais, la séance glisse. */
+    if (input.relaisLe && cycle.length >= 2 && o.etape.id === derniere
+      && cycle.some((e) => e.id !== o.etape.id && masque(e, date))) {
+      const r = input.relaisLe(date, relais.length);
+      if (r) { relais.push({ ...r, date }); derniere = null; continue; }
+    }
     places.push(o.rang);
+    derniere = o.etape.id;
     /* ⚠️ Tour 42 · « t'attendait » ne se déduit de la tête que si rien ne
        la précède dans la suite : une occurrence plus ancienne réservée
        plus tard (B₂ samedi) ne prouve pas que C₃ était attendue mercredi. */
@@ -224,7 +262,7 @@ export function projeterJours<T extends { id: string; position: number }>(input:
     premiere = false;
     sortie.push({ date, etape: o.etape, rang: o.rang, reservee: false, conflit: null, attendaitLe });
   }
-  return sortie;
+  return { jours: sortie, relais };
 }
 
 /**
@@ -247,6 +285,8 @@ export type ResolutionJournee<T> = {
   proposee: { etape: T; rang: number; date: string | null; attendaitLe: string | null } | null;
   /** Celle qui tombe aujourd'hui, et seulement aujourd'hui (le rappel). */
   duJour: JourProjete<T> | null;
+  /** Les jours d'entraînement qui reçoivent une séance de relais. */
+  relais: RelaisDuJour[];
 };
 
 /**
@@ -256,12 +296,12 @@ export type ResolutionJournee<T> = {
  */
 export function resoudreJournee<T extends { id: string; position: number }>(input: EntreeResolution<T>): ResolutionJournee<T> | null {
   if (!calendrierChoisi(input.calendrier)) return null;
-  const jours = projeterJours(input);
+  const { jours, relais } = projeter(input);
   const tete = teteDeSuite(input);
   const place = tete ? jours.find((j) => !j.reservee && j.rang === tete.rang) ?? null : null;
   const proposee = tete ? { ...tete, date: place?.date ?? null, attendaitLe: place?.attendaitLe ?? null } : null;
   const duJour = jours.find((j) => j.date === input.aujourdhui && !j.conflit) ?? null;
-  return { jours, proposee, duJour };
+  return { jours, proposee, duJour, relais };
 }
 
 /** « aujourd'hui », « demain », « vendredi », « lundi 19 » au-delà d'une semaine. */

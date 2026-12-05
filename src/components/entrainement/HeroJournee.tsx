@@ -37,6 +37,7 @@ import ChoixJour from "./ChoixJour";
 import TodayHero from "./TodayHero";
 import VersionCourteSheet from "./VersionCourteSheet";
 import PointDuMatin from "@/components/matin/PointDuMatin";
+import { raisonRelais } from "@/lib/relaisGene";
 
 /* Les écrans d'un programme (semaine, test, fin, fiche) ne se téléchargent
    que quand on en ouvre un : l'accueil reste léger. */
@@ -138,6 +139,21 @@ export default function HeroJournee({ onPret }: {
           elle doit exister à l'écran, sinon on l'a écrite pour rien. Une
           ligne, lançable, sous le héros : la mise en scène d'une journée
           chargée est un travail de composition, et c'est V7B. */}
+      {/* La séance de relais (2026-12-04) : la séance du cycle reviendrait
+          deux jours de suite à cause d'une gêne, donc aujourd'hui le
+          planning propose autre chose. Une ligne, comme « En plus ». */}
+      {j.relaisDuJour && j.etat !== "done" && j.etat !== "loading" && (
+        <button onClick={j.lancerRelais}
+          className="w-full flex items-center gap-2 py-1.5 text-left border-none bg-transparent"
+          style={{ marginTop: 10, cursor: "pointer" }}>
+          <span className="vy-label flex-shrink-0" style={{ color: "var(--text-3)" }}>Aujourd’hui</span>
+          <span className="flex-1 min-w-0 text-[13px] font-semibold truncate" style={{ color: "var(--text-2)" }}>
+            {j.relaisDuJour.titre} · {raisonRelais(j.relaisDuJour)}
+          </span>
+          <span className="text-[11px] font-bold flex-shrink-0" style={{ color: "var(--exp-encre)" }}>Commencer</span>
+        </button>
+      )}
+
       {j.extras.length > 0 && (
         <div style={{ marginTop: 10 }}>
           {j.extras.map((extra) => (
