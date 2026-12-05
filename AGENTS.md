@@ -73,6 +73,26 @@ et des milliers d'identifiants font une adresse trop longue). Reste côté
 Louis : forfaits payants (Vercel Pro, Supabase Pro, Groq payant, Resend),
 test de charge. Aucun SQL.
 
+## La semaine qui varie, EN MAQUETTE — 2026-12-05
+
+Louis : le planning ne propose que trois séances musculaires, pas de cardio
+ni de séance plus calme, « une vraie personnalisation et pas simplement un
+cycle ». Constat en base : 21 programmes actifs sur 30 sans cardio, aucun
+avec mobilité, gainage ou circuit, 47 séances sur 54 (60 jours) en muscu ;
+38 comptes sur 65 visent 2 à 4 séances, donc ne voient jamais de cardio.
+Diaporama guidé, 15 diapositives
+(https://claude.ai/artifact/T3husnryqJ27KaGo7Rebkh). **Proposé** : dès trois
+séances (quatre pour masse et force), une étape « Pour varier » entre dans le
+cycle à la place de la séance qui fait doublon (Full Body à 3, Haut à 4,
+Cardio à 5 et 6) ; elle tourne sur quatre sortes (cardio, abdos et gainage,
+mobilité, circuit) dans un ordre fixé par l'objectif, le cardio au moins une
+fois sur quatre ; séance incluse du catalogue, sans IA, jamais faite ces
+7 jours ; sous trois séances, proposée en plus. Feuille (pourquoi, changer
+de sorte, garder l'ancienne cette fois), explication une fois, carte dans
+Programme et règle coupable, « semaine plus légère » proposée après quatre
+semaines complètes ou deux matins « Petite forme », et la séance de relais
+fusionnée dedans. Six décisions. **Rien n'est codé, GO attendu.**
+
 ## La séance de relais pendant une gêne — 2026-12-05
 
 Louis : une gêne au haut du corps mettait deux séances du cycle sur trois
