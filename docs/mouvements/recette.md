@@ -1,6 +1,8 @@
 # Refaire les mouvements animés : la recette
 
 Méthode mise au point le 2026-12-05 sur les pompes, puis vérifiée sur le squat.
+Le contexte, les décisions de Louis et la marge de manœuvre sont dans
+`brief-codex.md`.
 Elle sert à refaire les 102 mouvements du tunnel avec les nouvelles références
 de Sasha et de Nora, dans ChatGPT Images, sans revenir dessus ensuite.
 
@@ -27,7 +29,9 @@ de Sasha et de Nora, dans ChatGPT Images, sans revenir dessus ensuite.
 7. **Pas de harcèlement.** Une pose ratée ne se corrige pas en enchaînant les
    demandes dans la même conversation : les erreurs d'avant reviennent. On ouvre
    un **onglet neuf**, on rejoint la référence et la pose de départ, et on écrit
-   un prompt tout neuf.
+   un prompt tout neuf. Après deux ou trois essais ratés dans des onglets
+   neufs, le mouvement est mis de côté et noté dans `suivi.md` : on y revient
+   à la fin.
 8. **Si ChatGPT ne comprend pas le geste**, on joint en plus une photo du
    mouvement (Google Images, par exemple), en disant clairement que c'est une
    référence du **geste** seulement : ni le personnage, ni la caméra, ni le
@@ -41,12 +45,18 @@ de Sasha et de Nora, dans ChatGPT Images, sans revenir dessus ensuite.
     2:3 » ou « format paysage 3:2 ») : sinon ChatGPT change la taille d'une
     image à l'autre.
 
+12. **La pose du milieu est vraiment à mi-chemin.** On génère l'arrivée avant
+    le milieu, puis on demande le milieu avec le départ ET l'arrivée joints
+    (prompt 2 bis). Laissé seul, ChatGPT dessine un milieu presque égal à
+    l'arrivée, et la transition saute.
+
 ## Les poses d'un mouvement
 
 - **Un aller-retour** (pompes, squat, curl, traction) : trois poses, départ,
   milieu, arrivée. L'app les joue départ, milieu, arrivée, milieu, et ainsi de
   suite. On ne dessine jamais deux fois la même pose : c'est ce qui créait la
-  pause des anciennes pompes.
+  pause des anciennes pompes. Ordre de fabrication : départ, arrivée, puis
+  milieu.
 - **Un petit geste** : deux poses, départ et arrivée.
 - **Un cycle** (jumping jacks, mountain climbers, skaters) : trois ou quatre
   poses qui tournent dans l'ordre.
@@ -100,6 +110,15 @@ Joindre, dans cet ordre : 1. la planche de référence, 2. la pose de départ.
 Image 1 is the character reference sheet. Image 2 is a frame of an animation. Edit image 2: keep the exact same canvas size, camera, zoom, framing, gray background, lighting and contact shadow style, and keep the [feet | hands and feet] at exactly the same place in the image. Keep the character exactly identical to image 2: same skin tone, same hair, same clothes, same colors. Change only the pose: [NOM DU MOUVEMENT], [NOM DE LA POSE] position. [DESCRIPTION DE LA POSE]
 ```
 
+### Prompt 2 bis : la pose du milieu (conversation neuve)
+
+Joindre, dans cet ordre : 1. la planche de référence, 2. la pose de départ,
+3. la pose d'arrivée.
+
+```
+Image 1 is the character reference sheet. Image 2 is the FIRST frame of a 3-frame animation, image 3 is the LAST frame. Edit image 2 to draw the MIDDLE frame, exactly halfway between image 2 and image 3. Keep the exact same canvas size, camera, zoom, framing, gray background, lighting and contact shadow style, and keep the [feet | hands and feet] at exactly the same place in the image. Keep the character exactly identical to image 2: same skin tone, same hair, same clothes, same colors. Change only the pose: [NOM DU MOUVEMENT], only HALF of the way. [LE MILIEU DÉCRIT PAR RAPPORT AUX DEUX AUTRES : « the hips have gone down only half the distance between image 2 and image 3 », « the knees are only slightly bent »…] This frame must look clearly different from image 3.
+```
+
 ### Prompt 3 : si le geste n'est pas compris (onglet neuf)
 
 Joindre, dans cet ordre : 1. la planche de référence, 2. la pose de départ,
@@ -138,6 +157,8 @@ Les scripts de `scripts/mouvements/` prennent les images brutes :
    sur le milieu du squat) : c'est l'aligneur qui les remet en place, on ne
    redemande pas la pose pour ça.
 3. `controle-couleurs.mjs` puis `harmoniser.mjs` : peau et cheveux.
+   `controle-milieu.mjs` : le milieu doit tomber entre 40 et 60 % du chemin
+   entre le départ et l'arrivée.
 4. `incruster.mjs` : pose les images sur un décor, pour vérifier l'animation.
    Toujours avec `--boite=` la boîte commune aux poses du mouvement, sinon
    chaque pose a sa propre échelle.
@@ -146,22 +167,24 @@ Ensuite seulement, les poses entrent dans `public/entrainement/guides/`.
 
 ## Exemple complet : le squat de Sasha
 
-Trois générations, aucune correction (2026-12-05).
+Quatre générations (2026-12-05) : départ, bas, puis milieu deux fois.
 
 - Pose de départ, prompt 1 : « bodyweight squat, START position: standing tall,
   feet hip-width apart, legs straight, both arms extended straight forward at
   shoulder height », caméra à hauteur de hanche, portrait 2:3.
-- Milieu, prompt 2, onglet neuf : « MIDDLE position, halfway down. Hips pushed
-  back and lowered, knees bent at about 120 degrees, thighs at about 45 degrees
-  from the floor, heels flat on the floor, chest up, back straight and slightly
-  inclined forward, both arms extended straight forward at shoulder height ».
 - Bas, prompt 2, onglet neuf : « BOTTOM position. Hips pushed back and lowered
   until the thighs are parallel to the floor, knees bent at about 90 degrees and
   above the toes, heels flat on the floor, chest up, back straight and inclined
   forward, both arms extended straight forward at shoulder height ».
-- Contrôle : peau ±2,4 et cheveux ±0,9, aucun recalage. La pose du milieu est
-  descendue un peu plus bas que demandé : elle se lit bien en boucle, on la
-  garde (règle 5).
+- Milieu, premier essai (prompt 2, angle seul : « knees bent at about 120 degrees,
+  thighs at about 45 degrees from the floor ») : presque la pose finale, 67 % du
+  chemin. Refusé.
+- Milieu, second essai (prompt 2 bis, départ et arrivée joints, « only HALF of
+  the way down… the knees are only slightly bent, at about 140 degrees… This
+  frame must look clearly different from image 3: much higher, much less
+  bent ») : 52 % du chemin. Gardé.
+- Contrôle : peau et cheveux à moins de 3 sur 255 de la pose de départ, aucun
+  recalage. Les pieds remontés de 41 px par ChatGPT, recalés par l’aligneur.
 
 ## Le pont d'images (navigateur intégré)
 
