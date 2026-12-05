@@ -73,6 +73,19 @@ et des milliers d'identifiants font une adresse trop longue). Reste côté
 Louis : forfaits payants (Vercel Pro, Supabase Pro, Groq payant, Resend),
 test de charge. Aucun SQL.
 
+## Les mouvements refaits avec Sasha et Nora — 2026-12-05
+
+Louis veut refaire les 102 animations du tunnel avec les nouvelles références,
+dans ChatGPT Images, une image par pose. Méthode trouvée sur les pompes et le
+squat : **`docs/mouvements/brief-codex.md`** (but, six décisions de Louis,
+raisonnement, marge de l'agent) et **`docs/mouvements/recette.md`** (prompts,
+scripts de `scripts/mouvements/`). Décidé : trois poses en aller-retour, ombre
+dessinée par ChatGPT, fond gris seulement pour fabriquer, 0,6 s par pose, Sasha
+puis Nora, décors plus tard. ⚠️ La pose du milieu doit tomber à mi-chemin
+(`controle-milieu.mjs`, 40 à 60 %). Un mouvement qui bloque après deux ou trois
+essais est mis de côté dans `docs/mouvements/suivi.md`. Rien n'est encore dans
+l'app.
+
 ## La semaine qui varie, EN MAQUETTE — 2026-12-05
 
 Louis : le planning ne propose que trois séances musculaires, pas de cardio
