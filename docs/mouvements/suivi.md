@@ -37,6 +37,8 @@ mobilité, étirements, sauts).
 | Curl (`curl`) | Fait | 3 poses. |
 | Chaise contre le mur (`chaisemur`) | Fait | 1 pose. |
 | Développé couché (`developpecouche`) | Fait | 3 poses. |
+| Hip thrust (`hipthrust`) | Fait | 3 poses. |
+| Élévations latérales (`elevationslaterales`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
