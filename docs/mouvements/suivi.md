@@ -51,6 +51,8 @@ mobilité, étirements, sauts).
 | Sit-ups (`situps`) | Fait | 3 poses. |
 | Goblet squat (`gobletsquat`) | Fait | 3 poses. |
 | Pompes diamant (`pompesdiamant`) | Fait | 2 poses. |
+| Squat bulgare (`squatbulgare`) | Fait | 3 poses. |
+| Montées de genoux (`monteesgenoux`) | Fait | 2 poses. |
 
 ## Retouches à faire à l'intégration
 
