@@ -35,6 +35,7 @@ mobilité, étirements, sauts).
 | Squat (`squat`) | Fait | 3 poses. |
 | Crunch (`crunch`) | Fait | 3 poses. |
 | Curl (`curl`) | Fait | 3 poses. |
+| Chaise contre le mur (`chaisemur`) | Fait | 1 pose. |
 
 ## Retouches à faire à l'intégration
 
