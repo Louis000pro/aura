@@ -49,6 +49,8 @@ mobilité, étirements, sauts).
 | Relevés de jambes (`relevesjambes`) | Fait | 3 poses. |
 | Russian twist (`russiantwist`) | Fait | 3 poses. |
 | Sit-ups (`situps`) | Fait | 3 poses. |
+| Goblet squat (`gobletsquat`) | Fait | 3 poses. |
+| Pompes diamant (`pompesdiamant`) | Fait | 2 poses. |
 
 ## Retouches à faire à l'intégration
 
