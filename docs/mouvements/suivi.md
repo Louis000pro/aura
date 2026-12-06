@@ -44,6 +44,9 @@ mobilité, étirements, sauts).
 | Développé militaire (`militaire`) | Fait | 3 poses. |
 | Mountain climbers (`mountainclimbers`) | Fait | 2 poses. |
 | Bird dog (`birddog`) | Fait | 2 poses. |
+| Dips (`dips`) | Fait | 3 poses. |
+| Superman (`superman`) | Fait | 2 poses. |
+| Relevés de jambes (`relevesjambes`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
