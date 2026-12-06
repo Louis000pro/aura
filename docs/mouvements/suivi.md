@@ -34,6 +34,7 @@ mobilité, étirements, sauts).
 | Étirement du quadriceps (`etirementquadriceps`) | Fait | 1 pose. |
 | Squat (`squat`) | Fait | 3 poses. |
 | Crunch (`crunch`) | Fait | 3 poses. |
+| Curl (`curl`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
