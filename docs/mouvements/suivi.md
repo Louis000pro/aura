@@ -58,6 +58,9 @@ mobilité, étirements, sauts).
 | Kettlebell swing (`kettlebellswing`) | Fait | 3 poses. |
 | Skaters (`skaters`) | Fait | 2 poses. |
 | Curl marteau (`curlmarteau`) | Fait | 3 poses. |
+| Extension triceps avec haltère (`extensiontricepshaltere`) | En attente (quota ChatGPT Images) | Départ et bas validés. Pose du milieu à refaire : haltère trop haut au premier essai. |
+| Pike push-ups (`pikepushups`) | En attente (quota ChatGPT Images) | Départ validé. Il reste le milieu et le bas. |
+| Élévations frontales (`elevationsfrontales`) | En attente (quota ChatGPT Images) | Départ validé. Il reste le milieu et le haut. |
 
 ## Retouches à faire à l'intégration
 
