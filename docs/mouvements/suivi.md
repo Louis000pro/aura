@@ -42,6 +42,8 @@ mobilité, étirements, sauts).
 | Soulevé de terre (`souleveterre`) | Fait | 3 poses. |
 | Jumping jacks (`jumpingjacks`) | Fait | 3 poses. |
 | Développé militaire (`militaire`) | Fait | 3 poses. |
+| Mountain climbers (`mountainclimbers`) | Fait | 2 poses. |
+| Bird dog (`birddog`) | Fait | 2 poses. |
 
 ## Retouches à faire à l'intégration
 
