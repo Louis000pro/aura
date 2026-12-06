@@ -47,6 +47,8 @@ mobilité, étirements, sauts).
 | Dips (`dips`) | Fait | 3 poses. |
 | Superman (`superman`) | Fait | 2 poses. |
 | Relevés de jambes (`relevesjambes`) | Fait | 3 poses. |
+| Russian twist (`russiantwist`) | Fait | 3 poses. |
+| Sit-ups (`situps`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
