@@ -53,6 +53,9 @@ mobilité, étirements, sauts).
 | Pompes diamant (`pompesdiamant`) | Fait | 2 poses. |
 | Squat bulgare (`squatbulgare`) | Fait | 3 poses. |
 | Montées de genoux (`monteesgenoux`) | Fait | 2 poses. |
+| Pompes inclinées (`pompesinclinees`) | Fait | 3 poses. |
+| Rowing buste penché avec haltères (`rowingbustepenchehalteres`) | Fait | 3 poses. |
+| Kettlebell swing (`kettlebellswing`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
