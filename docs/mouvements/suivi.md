@@ -30,6 +30,7 @@ mobilité, étirements, sauts).
 | Fentes (`fentes`) | Mis de côté (source Sasha) | Les deux appuis au sol remontent nettement au milieu, puis redescendent à l’arrivée. |
 | Planche (`planche`) | Fait | 1 pose. |
 | Posture de l'enfant (`postureenfant`) | Fait | 1 pose. |
+| Pompes (`pompes`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
