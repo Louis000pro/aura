@@ -32,6 +32,8 @@ mobilité, étirements, sauts).
 | Posture de l'enfant (`postureenfant`) | Fait | 1 pose. |
 | Pompes (`pompes`) | Fait | 3 poses. |
 | Étirement du quadriceps (`etirementquadriceps`) | Fait | 1 pose. |
+| Squat (`squat`) | Fait | 3 poses. |
+| Crunch (`crunch`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
