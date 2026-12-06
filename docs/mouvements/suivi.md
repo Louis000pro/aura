@@ -36,6 +36,7 @@ mobilité, étirements, sauts).
 | Crunch (`crunch`) | Fait | 3 poses. |
 | Curl (`curl`) | Fait | 3 poses. |
 | Chaise contre le mur (`chaisemur`) | Fait | 1 pose. |
+| Développé couché (`developpecouche`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
