@@ -25,6 +25,9 @@ mobilité, étirements, sauts).
 
 | Mouvement | État | Note |
 | --- | --- | --- |
+| Tractions (`tractions`) | Mis de côté (source Sasha) | La barre fixe descend d’environ 110 px du départ au milieu. Sasha change aussi d’échelle. |
+| Burpees (`burpees`) | Mis de côté (source Sasha) | De la position accroupie à la planche (poses 2 à 3), les mains et la ligne de sol remontent d’environ 120 px. Le cadrage saute. |
+| Fentes (`fentes`) | Mis de côté (source Sasha) | Les deux appuis au sol remontent nettement au milieu, puis redescendent à l’arrivée. |
 
 ## Retouches à faire à l'intégration
 
