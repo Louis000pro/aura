@@ -41,6 +41,7 @@ mobilité, étirements, sauts).
 | Élévations latérales (`elevationslaterales`) | Fait | 3 poses. |
 | Soulevé de terre (`souleveterre`) | Fait | 3 poses. |
 | Jumping jacks (`jumpingjacks`) | Fait | 3 poses. |
+| Développé militaire (`militaire`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
