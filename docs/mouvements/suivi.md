@@ -56,6 +56,8 @@ mobilité, étirements, sauts).
 | Pompes inclinées (`pompesinclinees`) | Fait | 3 poses. |
 | Rowing buste penché avec haltères (`rowingbustepenchehalteres`) | Fait | 3 poses. |
 | Kettlebell swing (`kettlebellswing`) | Fait | 3 poses. |
+| Skaters (`skaters`) | Fait | 2 poses. |
+| Curl marteau (`curlmarteau`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
