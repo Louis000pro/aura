@@ -31,6 +31,7 @@ mobilité, étirements, sauts).
 | Planche (`planche`) | Fait | 1 pose. |
 | Posture de l'enfant (`postureenfant`) | Fait | 1 pose. |
 | Pompes (`pompes`) | Fait | 3 poses. |
+| Étirement du quadriceps (`etirementquadriceps`) | Fait | 1 pose. |
 
 ## Retouches à faire à l'intégration
 
