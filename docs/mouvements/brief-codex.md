@@ -1,6 +1,8 @@
 # Brief : refaire les mouvements animés avec Sasha et Nora
 
-Pour l'agent qui reprend le chantier (Codex ou un autre). Lis ce brief en
+Pour l'agent qui reprend le chantier (Codex ou un autre). Depuis le
+2026-12-06, Claude dessine Sasha et Codex adapte Nora : si tu fais Nora, lis
+d'abord `nora-codex.md`. Lis ce brief en
 entier, puis `docs/mouvements/recette.md`, qui donne les prompts et les
 réglages. Le brief dit le but, ce qu'on a appris et pourquoi ; la recette dit
 comment on l'a fait. Tu as le droit d'améliorer la façon de faire : le but et

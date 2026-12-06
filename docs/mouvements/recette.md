@@ -68,8 +68,10 @@ de Sasha et de Nora, dans ChatGPT Images, sans revenir dessus ensuite.
   du sol, format paysage 3:2.
 - **Debout** (squat, fentes, curl, développé) : vue de profil stricte, caméra à
   hauteur de hanche, format portrait 2:3.
-- **De profil, la tête du personnage est à droite de l'image** : on voit son
-  côté gauche, celui des logos.
+- **Le côté gauche du personnage est toujours face à la caméra** (celui des
+  logos). Debout ou à plat ventre : il regarde vers la gauche de l’image.
+  Allongé sur le dos : tête à droite. Un personnage tourné vers la droite
+  cache ses logos, et ChatGPT les fait réapparaître de travers.
 - Un mouvement qui se lit mal de profil (jumping jacks, skaters) se fait de
   face. Le choix se fait une fois par mouvement et ne change plus.
 
@@ -96,7 +98,7 @@ Joindre : la planche de référence du personnage.
 ```
 [BLOC PERSONNAGE]
 Exercise: [NOM DU MOUVEMENT], [NOM DE LA POSE] position. [DESCRIPTION DE LA POSE]
-Camera: strict side view, the character's head on the RIGHT side of the image, camera [at floor level | at hip height], the whole body visible with a comfortable margin, centered.
+Camera: strict side view, [the character facing the LEFT side of the image | lying on the back with the head on the RIGHT side of the image], so that the character's LEFT side faces the camera and both left logos are clearly visible, camera [at floor level | at hip height], the whole body visible with a comfortable margin, centered.
 Background: perfectly flat uniform mid gray (#808080). No floor line, no texture, no gradient, no vignette.
 Lighting: soft light from straight above. The character casts a soft, slightly blurred contact shadow on the invisible floor directly under the feet [and hands / and body].
 [Portrait format 2:3 | Landscape format 3:2].

@@ -1,22 +1,47 @@
 # Suivi des mouvements refaits
 
-Tenu à jour par l'agent qui fait le chantier. Voir `brief-codex.md`.
+Tenu à jour par les agents du chantier. Voir `brief-codex.md` (Sasha) et
+`nora-codex.md` (Nora).
+
+Règle ajoutée le 2026-12-05 (Louis) : **le côté gauche du personnage est
+toujours face à la caméra**, pour montrer les deux logos. Debout et à plat
+ventre : il regarde vers la gauche de l'image. Allongé sur le dos : tête à
+droite.
+
+Partage des rôles (Louis, 2026-12-06) : **Claude dessine les nouveaux
+mouvements avec Sasha** (`mouvements-src/sasha/`), **Codex les adapte pour
+Nora** (`mouvements-src/nora/`). Rien n'est encore dans `public/` : l'intégration
+dans l'app se fera pour les deux ensemble.
 
 ## Sasha
 
-| Mouvement | Poses | État | Note |
-| --- | --- | --- | --- |
-| Pompes | 3 | Poses validées, pas encore dans l'app | Pilote du 2026-12-05. Le milieu tombe à 60 % du chemin : à refaire avec le prompt 2 bis avant l'intégration. |
-| Squat | 3 | Poses validées, pas encore dans l'app | Milieu refait à 52 %. |
+36 mouvements faits au 2026-12-06, 94 poses. La liste, les poses et les notes
+de chaque mouvement sont dans `mouvements-src/sasha/LISTE.md`.
 
-## Mis de côté
-
-Mouvements qui n'ont pas marché après deux ou trois essais dans des onglets
-neufs. On y revient à la fin.
-
-| Mouvement | Ce qui coince |
-| --- | --- |
+Restent à dessiner : les 66 autres clés de `GUIDE_RULES` (machines, poulies,
+mobilité, étirements, sauts).
 
 ## Nora
 
-Pas commencée : elle viendra après les 102 mouvements de Sasha.
+| Mouvement | État | Note |
+| --- | --- | --- |
+
+## Retouches à faire à l'intégration
+
+Plutôt que de relancer ChatGPT, une passe de retouche à la fin (script ou
+Photoshop), au même endroit sur toutes les poses d'un mouvement.
+
+- Développé couché (Sasha) : logo de cuisse mal orienté.
+- Russian twist (Sasha) : tourné vers la droite, à retourner en miroir.
+- Tractions (Sasha) : le départ est plus grand que les deux autres poses.
+- Extension triceps (Sasha) : le bas est plus petit que les deux autres poses.
+- Chaise contre le mur (Sasha) : le mur risque de disparaître au détourage.
+
+## Mis de côté
+
+Mouvements ou poses qui n'ont pas marché après deux ou trois essais dans des
+onglets neufs. On y revient à la fin.
+
+| Mouvement | Ce qui coince |
+| --- | --- |
+| Pompes diamant (Sasha) | Le milieu a raté trois fois : gardé en deux poses. |

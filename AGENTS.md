@@ -83,8 +83,11 @@ scripts de `scripts/mouvements/`). Décidé : trois poses en aller-retour, ombre
 dessinée par ChatGPT, fond gris seulement pour fabriquer, 0,6 s par pose, Sasha
 puis Nora, décors plus tard. ⚠️ La pose du milieu doit tomber à mi-chemin
 (`controle-milieu.mjs`, 40 à 60 %). Un mouvement qui bloque après deux ou trois
-essais est mis de côté dans `docs/mouvements/suivi.md`. Rien n'est encore dans
-l'app.
+essais est mis de côté dans `docs/mouvements/suivi.md`. **Depuis le 2026-12-06 :
+le côté gauche du personnage face à la caméra (logos visibles) ; Claude dessine
+Sasha (`mouvements-src/sasha/`, liste dans `LISTE.md`, 36 mouvements), Codex
+adapte Nora (`mouvements-src/nora/`, brief `docs/mouvements/nora-codex.md`).**
+Rien n'est encore dans l'app.
 
 ## La semaine qui varie, EN MAQUETTE — 2026-12-05
 
