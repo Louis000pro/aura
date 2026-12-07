@@ -71,6 +71,8 @@ mobilité, étirements, sauts).
 | Tirage poitrine (`tiragepoitrine`) | Fait | 3 poses. |
 | Mollets debout (`mollets`) | Fait | 2 poses. |
 | Curl à la barre EZ (`curlbarreez`) | Fait | 3 poses. |
+| Face pull à la poulie (`facepullpoulie`) | Fait | 3 poses. |
+| Extension triceps à la poulie (`extensiontricepspoulie`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
