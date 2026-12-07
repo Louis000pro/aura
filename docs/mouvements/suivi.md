@@ -66,6 +66,9 @@ mobilité, étirements, sauts).
 | Rowing à la barre (`rowing`) | Fait | 3 poses. |
 | Développé couché avec haltères (`developpecouchehalteres`) | Fait | 3 poses. |
 | Planche latérale (`planchelaterale`) | Fait | 1 pose. |
+| Leg extension (`legextension`) | Fait | 3 poses. |
+| Presse à cuisses (`pressecuisses`) | Fait | 3 poses. |
+| Tirage poitrine (`tiragepoitrine`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
