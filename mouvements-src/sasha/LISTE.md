@@ -43,7 +43,25 @@ même nom.
 | elevationsfrontales | depart, milieu, haut |  |
 | etirementquadriceps | tenue |  |
 | postureenfant | tenue |  |
+| rowing | depart, milieu, haut |  |
+| developpecouchehalteres | depart, milieu, bas | Milieu à 63 %. |
+| legextension | depart, milieu, haut | Retourné en miroir au rangement. |
+| squatbarre | depart, milieu, bas | De trois quarts. Milieu au 2e essai. |
+| souleveterreclassique | depart, milieu, haut |  |
+| mollets | depart, haut | Deux poses. Retourné en miroir au rangement. |
+| pressecuisses | depart, milieu, bas | La plateforme touche le bord gauche. Milieu à 37 % (2e essai). |
+| tiragepoitrine | depart, milieu, bas | De trois quarts. Milieu au 2e essai. |
+| planchelaterale | tenue | De face. |
+| curlbarreez | depart, milieu, haut | Retourné en miroir au rangement. |
+| facepullpoulie | depart, milieu, haut |  |
+| extensiontricepspoulie | depart, milieu, bas |  |
+| developpeinclinehalteres | depart, milieu, bas | Milieu à 61 % (2e essai). |
+| rowingunilateralhaltere | depart, milieu, haut |  |
+| ecartepoulie | depart, milieu, fin | De face. |
+| pecdeck | depart, milieu, fin | De face. |
+| legcurlallonge | depart, milieu, haut | Milieu au 2e essai. |
 
 Ordre de lecture dans l’app : trois poses `depart, milieu, bas|haut` se jouent
-en aller-retour (départ, milieu, arrivée, milieu). Un cycle `1, 2, 3` aussi.
+en aller-retour (départ, milieu, arrivée, milieu). L’arrivée s’appelle `bas`, `haut`
+ou `fin` (un geste qui ne monte ni ne descend). Un cycle `1, 2, 3` aussi.
 Deux poses alternent. `tenue` est une seule image.
