@@ -69,6 +69,8 @@ mobilité, étirements, sauts).
 | Leg extension (`legextension`) | Fait | 3 poses. |
 | Presse à cuisses (`pressecuisses`) | Fait | 3 poses. |
 | Tirage poitrine (`tiragepoitrine`) | Fait | 3 poses. |
+| Mollets debout (`mollets`) | Fait | 2 poses. |
+| Curl à la barre EZ (`curlbarreez`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
