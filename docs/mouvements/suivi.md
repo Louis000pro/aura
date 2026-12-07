@@ -63,6 +63,9 @@ mobilité, étirements, sauts).
 | Élévations frontales (`elevationsfrontales`) | Fait | 3 poses. |
 | Squat à la barre (`squatbarre`) | Mis de côté (source Sasha) | Les deux pieds et les ombres remontent d’environ 50 px du départ au milieu alors que les appuis devraient rester fixes. |
 | Soulevé de terre classique (`souleveterreclassique`) | Mis de côté (source Sasha) | Les deux pieds et le sol descendent d’environ 110 px entre le départ et le haut. Le cadrage saute pendant la montée. |
+| Rowing à la barre (`rowing`) | Fait | 3 poses. |
+| Développé couché avec haltères (`developpecouchehalteres`) | Fait | 3 poses. |
+| Planche latérale (`planchelaterale`) | Fait | 1 pose. |
 
 ## Retouches à faire à l'intégration
 
