@@ -75,6 +75,9 @@ mobilité, étirements, sauts).
 | Extension triceps à la poulie (`extensiontricepspoulie`) | Fait | 3 poses. |
 | Développé incliné avec haltères (`developpeinclinehalteres`) | Fait | 3 poses. |
 | Rowing unilatéral avec haltère (`rowingunilateralhaltere`) | Fait | 3 poses. |
+| Écarté à la poulie (`ecartepoulie`) | Fait | 3 poses. |
+| Pec deck (`pecdeck`) | Fait | 3 poses. |
+| Leg curl allongé (`legcurlallonge`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
