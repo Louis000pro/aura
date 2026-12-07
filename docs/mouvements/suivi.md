@@ -73,6 +73,8 @@ mobilité, étirements, sauts).
 | Curl à la barre EZ (`curlbarreez`) | Fait | 3 poses. |
 | Face pull à la poulie (`facepullpoulie`) | Fait | 3 poses. |
 | Extension triceps à la poulie (`extensiontricepspoulie`) | Fait | 3 poses. |
+| Développé incliné avec haltères (`developpeinclinehalteres`) | Fait | 3 poses. |
+| Rowing unilatéral avec haltère (`rowingunilateralhaltere`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
