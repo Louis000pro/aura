@@ -15,10 +15,10 @@ dans l'app se fera pour les deux ensemble.
 
 ## Sasha
 
-36 mouvements faits au 2026-12-06, 94 poses. La liste, les poses et les notes
+53 mouvements listés, 142 poses. La liste, les poses et les notes
 de chaque mouvement sont dans `mouvements-src/sasha/LISTE.md`.
 
-Restent à dessiner : les 66 autres clés de `GUIDE_RULES` (machines, poulies,
+Restent à dessiner : les autres clés de `GUIDE_RULES` (machines, poulies,
 mobilité, étirements, sauts).
 
 ## Nora
@@ -58,9 +58,11 @@ mobilité, étirements, sauts).
 | Kettlebell swing (`kettlebellswing`) | Fait | 3 poses. |
 | Skaters (`skaters`) | Fait | 2 poses. |
 | Curl marteau (`curlmarteau`) | Fait | 3 poses. |
-| Extension triceps avec haltère (`extensiontricepshaltere`) | En attente (quota ChatGPT Images) | Départ et bas validés. Pose du milieu à refaire : haltère trop haut au premier essai. |
-| Pike push-ups (`pikepushups`) | En attente (quota ChatGPT Images) | Départ validé. Il reste le milieu et le bas. |
-| Élévations frontales (`elevationsfrontales`) | En attente (quota ChatGPT Images) | Départ validé. Il reste le milieu et le haut. |
+| Extension triceps avec haltère (`extensiontricepshaltere`) | Fait | 3 poses. |
+| Pike push-ups (`pikepushups`) | Fait | 3 poses. |
+| Élévations frontales (`elevationsfrontales`) | Fait | 3 poses. |
+| Squat à la barre (`squatbarre`) | Mis de côté (source Sasha) | Les deux pieds et les ombres remontent d’environ 50 px du départ au milieu alors que les appuis devraient rester fixes. |
+| Soulevé de terre classique (`souleveterreclassique`) | Mis de côté (source Sasha) | Les deux pieds et le sol descendent d’environ 110 px entre le départ et le haut. Le cadrage saute pendant la montée. |
 
 ## Retouches à faire à l'intégration
 
