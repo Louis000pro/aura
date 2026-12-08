@@ -25,9 +25,9 @@ mobilité, étirements, sauts).
 
 | Mouvement | État | Note |
 | --- | --- | --- |
-| Tractions (`tractions`) | Mis de côté (source Sasha) | La barre fixe descend d’environ 110 px du départ au milieu. Sasha change aussi d’échelle. |
-| Burpees (`burpees`) | Mis de côté (source Sasha) | De la position accroupie à la planche (poses 2 à 3), les mains et la ligne de sol remontent d’environ 120 px. Le cadrage saute. |
-| Fentes (`fentes`) | Mis de côté (source Sasha) | Les deux appuis au sol remontent nettement au milieu, puis redescendent à l’arrivée. |
+| Tractions (`tractions`) | À faire (Sasha recalée le 2026-12-08) | Barre à la même hauteur et Sasha à la même échelle sur les trois poses. |
+| Burpees (`burpees`) | À faire (Sasha recalée le 2026-12-08) | Les poses 2 et 3 sont reposées sur le sol de la pose 1. |
+| Fentes (`fentes`) | À faire (Sasha recalée le 2026-12-08) | Le milieu et le bas sont reposés sur le sol du départ. |
 | Planche (`planche`) | Fait | 1 pose. |
 | Posture de l'enfant (`postureenfant`) | Fait | 1 pose. |
 | Pompes (`pompes`) | Fait | 3 poses. |
@@ -61,8 +61,8 @@ mobilité, étirements, sauts).
 | Extension triceps avec haltère (`extensiontricepshaltere`) | Fait | 3 poses. |
 | Pike push-ups (`pikepushups`) | Fait | 3 poses. |
 | Élévations frontales (`elevationsfrontales`) | Fait | 3 poses. |
-| Squat à la barre (`squatbarre`) | Mis de côté (source Sasha) | Les deux pieds et les ombres remontent d’environ 50 px du départ au milieu alors que les appuis devraient rester fixes. |
-| Soulevé de terre classique (`souleveterreclassique`) | Mis de côté (source Sasha) | Les deux pieds et le sol descendent d’environ 110 px entre le départ et le haut. Le cadrage saute pendant la montée. |
+| Squat à la barre (`squatbarre`) | À faire (Sasha recalée le 2026-12-08) | Le milieu et le bas sont reposés sur le sol du départ. |
+| Soulevé de terre classique (`souleveterreclassique`) | À faire (Sasha recalée le 2026-12-08) | Le départ et le milieu sont reposés sur le sol de la pose haute. |
 | Rowing à la barre (`rowing`) | Fait | 3 poses. |
 | Développé couché avec haltères (`developpecouchehalteres`) | Fait | 3 poses. |
 | Planche latérale (`planchelaterale`) | Fait | 1 pose. |
@@ -86,7 +86,6 @@ Photoshop), au même endroit sur toutes les poses d'un mouvement.
 
 - Développé couché (Sasha) : logo de cuisse mal orienté.
 - Russian twist (Sasha) : tourné vers la droite, à retourner en miroir.
-- Tractions (Sasha) : le départ est plus grand que les deux autres poses.
 - Extension triceps (Sasha) : le bas est plus petit que les deux autres poses.
 - Chaise contre le mur (Sasha) : le mur risque de disparaître au détourage.
 

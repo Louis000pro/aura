@@ -16,7 +16,7 @@ même nom.
 | planche | tenue |  |
 | souleveterre | depart, milieu, haut |  |
 | militaire | depart, milieu, haut | De trois quarts. |
-| tractions | depart, milieu, haut | De face. Le départ est un peu plus grand que les deux autres poses (échelle à recaler à l’intégration). |
+| tractions | depart, milieu, haut | De face. Recalé le 2026-12-08 (barre et échelle communes). |
 | hipthrust | depart, milieu, haut | Milieu à 64 % (3e essai). |
 | elevationslaterales | depart, milieu, haut | De face. |
 | jumpingjacks | 1, 2, 3 | De face. Cycle 1 fermé, 2 bras à l’horizontale, 3 ouvert. |
