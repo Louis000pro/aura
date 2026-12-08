@@ -24,16 +24,8 @@ la note de `LISTE.md` le dit.
 
 ## Nora
 
-Point du 2026-12-08 (Claude) : 74 mouvements complets, 201 poses. Claude a fait
-les 5 mouvements recalés côté Sasha (tractions, burpees, fentes, squat barre,
-soulevé de terre) et 22 autres. Le dead bug n'a que sa pose `1` : la pose `2`
-se fait avec `nora/deadbug-1.webp` comme image 3. Reste à faire 49 poses :
-bearcrawl, bicyclecrunch, boxjump, catcow, cercleshanches, coherencecardiaque,
-corde, coursetapis, deadbug (2), donkeykick, downwarddogcobra,
-etirementchaineposterieure, etirementcou, etirementmolletmur,
-etirementpectorauxmur, fentessautees, gainagedynamique, ouvertureepaules,
-papillonhanches, pigeonyoga, rameur, reversecrunch, sprintsurplace,
-threadtheneedle, torsionallongee, veloappartement, vups, worldsgreateststretch.
+**80 mouvements complets, 210 poses pour Nora.**
+Reste à faire 40 poses sur 22 mouvements : reversecrunch, vups, gainagedynamique, donkeykick, bearcrawl, corde, sprintsurplace, coursetapis, veloappartement, catcow, cercleshanches, rameur, threadtheneedle, downwarddogcobra, worldsgreateststretch, fentessautees, etirementmolletmur, etirementpectorauxmur, ouvertureepaules, pigeonyoga, papillonhanches, torsionallongee.
 
 Ce qui a demandé un second essai : ChatGPT recopie parfois la pose de l'image 3
 (la première Nora) au lieu de celle de Sasha. Ajouter au prompt B une phrase
@@ -43,9 +35,9 @@ recadre au format de Sasha, jamais en la déformant.
 
 | Mouvement | État | Note |
 | --- | --- | --- |
-| Tractions (`tractions`) | À faire (Sasha recalée le 2026-12-08) | Barre à la même hauteur et Sasha à la même échelle sur les trois poses. |
-| Burpees (`burpees`) | À faire (Sasha recalée le 2026-12-08) | Les poses 2 et 3 sont reposées sur le sol de la pose 1. |
-| Fentes (`fentes`) | À faire (Sasha recalée le 2026-12-08) | Le milieu et le bas sont reposés sur le sol du départ. |
+| Tractions (`tractions`) | Fait | 3 poses. Source recalée et adaptation faite par Claude. |
+| Burpees (`burpees`) | Fait | 3 poses. Source recalée et adaptation faite par Claude. |
+| Fentes (`fentes`) | Fait | 3 poses. Source recalée et adaptation faite par Claude. |
 | Planche (`planche`) | Fait | 1 pose. |
 | Posture de l'enfant (`postureenfant`) | Fait | 1 pose. |
 | Pompes (`pompes`) | Fait | 3 poses. |
@@ -79,8 +71,8 @@ recadre au format de Sasha, jamais en la déformant.
 | Extension triceps avec haltère (`extensiontricepshaltere`) | Fait | 3 poses. |
 | Pike push-ups (`pikepushups`) | Fait | 3 poses. |
 | Élévations frontales (`elevationsfrontales`) | Fait | 3 poses. |
-| Squat à la barre (`squatbarre`) | À faire (Sasha recalée le 2026-12-08) | Le milieu et le bas sont reposés sur le sol du départ. |
-| Soulevé de terre classique (`souleveterreclassique`) | À faire (Sasha recalée le 2026-12-08) | Le départ et le milieu sont reposés sur le sol de la pose haute. |
+| Squat à la barre (`squatbarre`) | Fait | 3 poses. Source recalée et adaptation faite par Claude. |
+| Soulevé de terre classique (`souleveterreclassique`) | Fait | 3 poses. Source recalée et adaptation faite par Claude. |
 | Rowing à la barre (`rowing`) | Fait | 3 poses. |
 | Développé couché avec haltères (`developpecouchehalteres`) | Fait | 3 poses. |
 | Planche latérale (`planchelaterale`) | Fait | 1 pose. |
@@ -96,6 +88,12 @@ recadre au format de Sasha, jamais en la déformant.
 | Écarté à la poulie (`ecartepoulie`) | Fait | 3 poses. |
 | Pec deck (`pecdeck`) | Fait | 3 poses. |
 | Leg curl allongé (`legcurlallonge`) | Fait | 3 poses. |
+| Dead bug (`deadbug`) | Fait | 2 poses. |
+| Bicycle crunch (`bicyclecrunch`) | Fait | 2 poses. |
+| Box jump (`boxjump`) | Fait | 3 poses. |
+| Cohérence cardiaque (`coherencecardiaque`) | Fait | 1 pose. |
+| Étirement de la chaîne postérieure (`etirementchaineposterieure`) | Fait | 1 pose. |
+| Étirement du cou (`etirementcou`) | Fait | 1 pose. |
 
 ## Retouches à faire à l'intégration
 
