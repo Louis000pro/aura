@@ -24,8 +24,7 @@ la note de `LISTE.md` le dit.
 
 ## Nora
 
-**100 mouvements complets, 246 poses pour Nora.**
-Reste à faire 4 poses sur 2 mouvements : threadtheneedle, worldsgreateststretch.
+**102 mouvements complets, 250 poses pour Nora.**
 
 Ce qui a demandé un second essai : ChatGPT recopie parfois la pose de l'image 3
 (la première Nora) au lieu de celle de Sasha. Ajouter au prompt B une phrase
@@ -114,6 +113,8 @@ recadre au format de Sasha, jamais en la déformant.
 | Sprint sur place (`sprintsurplace`) | Fait | 2 poses. |
 | Vélo appartement (`veloappartement`) | Fait | 2 poses. |
 | V-ups (`vups`) | Fait | 3 poses. |
+| Thread the needle (`threadtheneedle`) | Fait | 2 poses. |
+| World's greatest stretch (`worldsgreateststretch`) | Fait | 2 poses. |
 
 ## Retouches à faire à l'intégration
 
