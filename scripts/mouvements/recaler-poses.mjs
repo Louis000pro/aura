@@ -1,5 +1,5 @@
 // Recale les poses d'un mouvement sur la première : même échelle, appuis fixes.
-// Échelle : pompes = distance mains-pieds ; sinon = forme des cheveux (rigide d'une pose à l'autre).
+// Échelle : mains = distance mains-pieds ; pieds = longueur des baskets ; milieu = stature corrigée de l’écart des jambes.
 // Position : le sol sur la même ligne ; en x, les pieds (squat), les mains (pompes),
 // le milieu des pieds (jumping jacks, pieds qui s'écartent).
 // usage : node recaler-poses.mjs mode sortieDir ref.png pose2.png pose3.png   (mode : pieds | mains | milieu)
