@@ -145,3 +145,12 @@ Côté rêve : le toit, la plage, la forêt, le lac, les nuages. Côté quotidie
 - Points d'ancrage par décor : `mouvements-src/decors/ancres.js` (`sol` = hauteur des pieds, `taille` = hauteur d'un adulte debout, `x` = centre ; fractions de l'image).
 - Banc d'essai avec squat, pompes et jumping jacks, Sasha et Nora : https://claude.ai/artifact/XHaZ4t87wtSgtv2aAES6Tt (« Copier les réglages » rend le JSON des ancrages à reporter ici).
 - Fabrication d'un sprite : détourage du fond gris (ombre gardée en noir semi-transparent), même boîte pour toutes les poses d'un mouvement, ligne des pieds mesurée, centre pris sur les pieds pour un mouvement debout et sur le corps pour un mouvement allongé. Un personnage plus large que le cadre rétrécit, les pieds restent sur le sol.
+
+### Recalage des poses (2026-12-08)
+
+ChatGPT cadre chaque pose à sa façon : sur les poses brutes, le sol dérive jusqu'à 80 px et une pose peut être 11 % plus petite (pose 2 des jumping jacks). Avant tout usage, chaque mouvement passe par `scripts/mouvements/recaler-poses.mjs` (poses détourées, la première sert de référence) :
+- `mains` (pompes, gainage) : échelle par la distance mains-pieds, mains fixes ;
+- `pieds` (squat, fentes, mouvements de profil) : échelle par la longueur des baskets, pieds fixes ;
+- `milieu` (jumping jacks, face caméra) : échelle par la stature corrigée de l'écart des jambes, milieu des pieds fixe.
+Le sol tombe alors à 2 px près. La forme des cheveux ne sert pas d'échelle : la tête n'est pas dessinée à la même taille d'une image à l'autre.
+Ensuite `controle-milieu.mjs` sur les poses recalées : les pompes (Sasha 71 %, Nora 76 %) échouaient, leur pose du milieu a été refaite le 2026-12-08 (54 % et 42 %).
