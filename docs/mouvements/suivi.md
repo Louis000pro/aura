@@ -167,3 +167,14 @@ Les 21 tenues n'ont rien à recaler. Les 81 autres, pour Sasha et Nora, passent 
   - pompes piquées (68 et 75 %, nouveaux essais pires) ;
   - dips de Sasha (33 %, nouvel essai pire).
 - Soulevé de terre classique : la barre ne suit pas une verticale d'une pose à l'autre (défaut de dessin, pas de calage).
+
+### Coupures aux bords (2026-12-08)
+
+`scripts/mouvements/controle-bords.mjs` liste les poses détourées qui touchent un bord. Le premier recalage coupait les mains des jumping jacks (pose agrandie de 16 % sur une toile de taille fixe) : `recaler-poses.mjs` pose désormais tout sur une toile agrandie de 400 px de chaque côté, et plus aucune pose recalée n'est coupée par lui.
+
+Coupés dans l'image générée, à refaire (prolonger l'image) :
+- militaire-haut (Sasha et Nora) : le haut des disques ;
+- oiseauhalteres-haut (Sasha) : les bouts des haltères ;
+- squatsaute-haut (Sasha) : le bout des doigts.
+
+Appareils qui sortent du cadre, à trancher pour les décors (un bord net se verra) : câbles d'écarté à la poulie, barre de traction, mur des étirements du mollet et des pectoraux, poteau du face pull et du kickback à la poulie, plateforme de la presse.
