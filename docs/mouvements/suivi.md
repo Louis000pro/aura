@@ -162,8 +162,8 @@ Les 21 tenues n'ont rien à recaler. Les 81 autres, pour Sasha et Nora, passent 
 - Appuis : tous fixes après recalage (sol à 2 px près), sauf thread the needle chez Nora (le bras glissé sous le corps trompe le calage) et l'oiseau à quatre pattes, qui bouge un peu aux genoux.
 - Milieu sur 122 mouvements à trois poses : 87 dans la plage 40 à 60 %, 21 limites (34 à 39 % ou 61 à 66 %, déjà acceptées à la génération), 6 sauts jugés à l'œil (squat sauté, box jump, pompes explosives : la pose en l'air ne se cale pas sur le sol).
 - Refaits le 2026-12-08 : pompes (Sasha et Nora), extension triceps haltère (Sasha, 72 % → 60 %), rowing inversé (Nora, 24 % → 50 %), extension lombaire au banc (Nora, 67 % → 43 %).
+- Fentes : passées en fente sur place le 2026-12-08 (choix de Louis). Nouveau départ pieds déjà écartés, jambes presque tendues ; famille « mains » (les deux pieds restent fixes) ; milieu à 62 % pour Sasha et 65 % pour Nora (trois formulations essayées, la limite ChatGPT est tombée au troisième tour).
 - Restent faux après deux essais :
-  - fentes (73 %, les deux Guides) : le départ debout pieds joints fait du pas en avant la moitié du chemin. À trancher : passer à une fente sur place (pieds déjà écartés au départ) ;
   - pompes piquées (68 et 75 %, nouveaux essais pires) ;
   - dips de Sasha (33 %, nouvel essai pire).
 - Soulevé de terre classique : la barre ne suit pas une verticale d'une pose à l'autre (défaut de dessin, pas de calage).

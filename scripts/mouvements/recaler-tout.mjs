@@ -8,7 +8,7 @@ import { execFileSync } from "child_process";
 import fs from "fs";
 import { fileURLToPath } from "url";
 const MODES = {
-  squat: "pieds", pompes: "mains", fentes: "droite", crunch: "mainsfixe", curl: "pieds", developpecouche: "fixe",
+  squat: "pieds", pompes: "mains", fentes: "mains", crunch: "mainsfixe", curl: "pieds", developpecouche: "fixe",
   souleveterre: "droite", militaire: "pieds", tractions: "visuel", hipthrust: "fixe", elevationslaterales: "milieu",
   jumpingjacks: "milieu", mountainclimbers: "mainsfixe", dips: "fixe", burpees: "droite", superman: "fixe",
   relevesjambes: "fixe", birddog: "mainsfixe", russiantwist: "fixe", situps: "mainsfixe", gobletsquat: "pieds",

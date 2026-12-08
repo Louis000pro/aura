@@ -9,7 +9,7 @@ même nom.
 | --- | --- | --- |
 | squat | depart, milieu, bas |  |
 | pompes | depart, milieu, bas |  |
-| fentes | depart, milieu, bas |  |
+| fentes | depart, milieu, bas | Fente sur place depuis le 2026-12-08 : pieds fixes, départ jambes presque tendues. Milieu à 62 % (Nora 65 %). |
 | crunch | depart, milieu, haut |  |
 | curl | depart, milieu, haut |  |
 | developpecouche | depart, milieu, bas | Logo de cuisse mal orienté (retouche à la fin). |
