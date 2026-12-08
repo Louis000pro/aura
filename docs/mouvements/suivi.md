@@ -26,7 +26,8 @@ la note de `LISTE.md` le dit.
 
 Point du 2026-12-08 (Claude) : 74 mouvements complets, 201 poses. Claude a fait
 les 5 mouvements recalés côté Sasha (tractions, burpees, fentes, squat barre,
-soulevé de terre) et 22 autres. Le dead bug n'a que sa pose  : la pose se fait avec  comme image 3. Reste à faire 49 poses :
+soulevé de terre) et 22 autres. Le dead bug n'a que sa pose `1` : la pose `2`
+se fait avec `nora/deadbug-1.webp` comme image 3. Reste à faire 49 poses :
 bearcrawl, bicyclecrunch, boxjump, catcow, cercleshanches, coherencecardiaque,
 corde, coursetapis, deadbug (2), donkeykick, downwarddogcobra,
 etirementchaineposterieure, etirementcou, etirementmolletmur,
