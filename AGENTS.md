@@ -85,7 +85,7 @@ puis Nora, décors plus tard. ⚠️ La pose du milieu doit tomber à mi-chemin
 (`controle-milieu.mjs`, 40 à 60 %). Un mouvement qui bloque après deux ou trois
 essais est mis de côté dans `docs/mouvements/suivi.md`. **Depuis le 2026-12-06 :
 le côté gauche du personnage face à la caméra (logos visibles) ; Claude dessine
-Sasha (`mouvements-src/sasha/`, liste dans `LISTE.md`, 36 mouvements), Codex
+Sasha (`mouvements-src/sasha/`, liste dans `LISTE.md`, les 102 mouvements faits le 2026-12-08), Codex
 adapte Nora (`mouvements-src/nora/`, brief `docs/mouvements/nora-codex.md`).**
 Rien n'est encore dans l'app.
 

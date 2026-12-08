@@ -94,6 +94,21 @@ même nom.
 | coursetapis | 1, 2 | Cycle de deux foulées. |
 | veloappartement | 1, 2 | Cycle de deux coups de pédale. |
 | catcow | 1, 2 | 1 dos rond, 2 dos creusé. |
+| cercleshanches | 1, 2 | De face. Hanches à gauche, puis à droite. |
+| rameur | depart, milieu, fin |  |
+| threadtheneedle | depart, fin | Deux poses. |
+| downwarddogcobra | depart, fin | Deux poses : chien tête en bas, puis cobra. |
+| worldsgreateststretch | depart, fin | Deux poses. |
+| fentessautees | 1, 2 | Les bras alternent ; de profil, les jambes se distinguent peu. |
+| etirementchaineposterieure | tenue |  |
+| etirementcou | tenue | De face. |
+| etirementmolletmur | tenue |  |
+| etirementpectorauxmur | tenue | Mur au 2e essai. |
+| ouvertureepaules | tenue |  |
+| pigeonyoga | tenue |  |
+| papillonhanches | tenue | De face. |
+| torsionallongee | tenue |  |
+| coherencecardiaque | tenue | De face. |
 
 Ordre de lecture dans l’app : trois poses `depart, milieu, bas|haut` se jouent
 en aller-retour (départ, milieu, arrivée, milieu). L’arrivée s’appelle `bas`, `haut`

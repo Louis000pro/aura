@@ -15,11 +15,12 @@ dans l'app se fera pour les deux ensemble.
 
 ## Sasha
 
-53 mouvements listés, 142 poses. La liste, les poses et les notes
+**Les 102 mouvements de `GUIDE_RULES` sont faits** (2026-12-08), 250 poses. La liste, les poses et les notes
 de chaque mouvement sont dans `mouvements-src/sasha/LISTE.md`.
 
-Restent à dessiner : les autres clés de `GUIDE_RULES` (machines, poulies,
-mobilité, étirements, sauts).
+Les mouvements ajoutés le 2026-12-08 (49 depuis le dernier point de Codex) sont à adapter pour
+Nora. Ceux qui regardaient à droite ont été retournés en miroir au rangement :
+la note de `LISTE.md` le dit.
 
 ## Nora
 
