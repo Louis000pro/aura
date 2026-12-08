@@ -24,8 +24,8 @@ la note de `LISTE.md` le dit.
 
 ## Nora
 
-**83 mouvements complets, 214 poses pour Nora.**
-Reste à faire 36 poses sur 19 mouvements : reversecrunch, vups, gainagedynamique, donkeykick, corde, sprintsurplace, coursetapis, veloappartement, catcow, cercleshanches, rameur, threadtheneedle, downwarddogcobra, worldsgreateststretch, fentessautees, ouvertureepaules, pigeonyoga, papillonhanches, torsionallongee.
+**87 mouvements complets, 222 poses pour Nora.**
+Reste à faire 28 poses sur 15 mouvements : reversecrunch, vups, gainagedynamique, donkeykick, sprintsurplace, veloappartement, rameur, threadtheneedle, downwarddogcobra, worldsgreateststretch, fentessautees, ouvertureepaules, pigeonyoga, papillonhanches, torsionallongee.
 
 Ce qui a demandé un second essai : ChatGPT recopie parfois la pose de l'image 3
 (la première Nora) au lieu de celle de Sasha. Ajouter au prompt B une phrase
@@ -97,6 +97,10 @@ recadre au format de Sasha, jamais en la déformant.
 | Bear crawl (`bearcrawl`) | Fait | 2 poses. |
 | Étirement du mollet au mur (`etirementmolletmur`) | Fait | 1 pose. |
 | Étirement des pectoraux au mur (`etirementpectorauxmur`) | Fait | 1 pose. |
+| Cat cow (`catcow`) | Fait | 2 poses. |
+| Cercles de hanches (`cercleshanches`) | Fait | 2 poses. |
+| Corde à sauter (`corde`) | Fait | 2 poses. |
+| Course sur tapis (`coursetapis`) | Fait | 2 poses. |
 
 ## Retouches à faire à l'intégration
 
