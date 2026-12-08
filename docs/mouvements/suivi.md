@@ -24,8 +24,8 @@ la note de `LISTE.md` le dit.
 
 ## Nora
 
-**98 mouvements complets, 241 poses pour Nora.**
-Reste à faire 9 poses sur 4 mouvements : vups, veloappartement, threadtheneedle, worldsgreateststretch.
+**100 mouvements complets, 246 poses pour Nora.**
+Reste à faire 4 poses sur 2 mouvements : threadtheneedle, worldsgreateststretch.
 
 Ce qui a demandé un second essai : ChatGPT recopie parfois la pose de l'image 3
 (la première Nora) au lieu de celle de Sasha. Ajouter au prompt B une phrase
@@ -112,6 +112,8 @@ recadre au format de Sasha, jamais en la déformant.
 | Torsion allongée (`torsionallongee`) | Fait | 1 pose. |
 | Crunch inversé (`reversecrunch`) | Fait | 2 poses. |
 | Sprint sur place (`sprintsurplace`) | Fait | 2 poses. |
+| Vélo appartement (`veloappartement`) | Fait | 2 poses. |
+| V-ups (`vups`) | Fait | 3 poses. |
 
 ## Retouches à faire à l'intégration
 
