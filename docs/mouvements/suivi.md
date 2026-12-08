@@ -154,3 +154,16 @@ ChatGPT cadre chaque pose à sa façon : sur les poses brutes, le sol dérive ju
 - `milieu` (jumping jacks, face caméra) : échelle par la stature corrigée de l'écart des jambes, milieu des pieds fixe.
 Le sol tombe alors à 2 px près. La forme des cheveux ne sert pas d'échelle : la tête n'est pas dessinée à la même taille d'une image à l'autre.
 Ensuite `controle-milieu.mjs` sur les poses recalées : les pompes (Sasha 71 %, Nora 76 %) échouaient, leur pose du milieu a été refaite le 2026-12-08 (54 % et 42 %).
+
+### Contrôle des 102 mouvements (2026-12-08)
+
+Les 21 tenues n'ont rien à recaler. Les 81 autres, pour Sasha et Nora, passent par `scripts/mouvements/recaler-tout.mjs` (la famille de chaque mouvement est dans `MODES`), puis par le contrôle du milieu. Chaque superposition a aussi été regardée à l'œil.
+
+- Appuis : tous fixes après recalage (sol à 2 px près), sauf thread the needle chez Nora (le bras glissé sous le corps trompe le calage) et l'oiseau à quatre pattes, qui bouge un peu aux genoux.
+- Milieu sur 122 mouvements à trois poses : 87 dans la plage 40 à 60 %, 21 limites (34 à 39 % ou 61 à 66 %, déjà acceptées à la génération), 6 sauts jugés à l'œil (squat sauté, box jump, pompes explosives : la pose en l'air ne se cale pas sur le sol).
+- Refaits le 2026-12-08 : pompes (Sasha et Nora), extension triceps haltère (Sasha, 72 % → 60 %), rowing inversé (Nora, 24 % → 50 %), extension lombaire au banc (Nora, 67 % → 43 %).
+- Restent faux après deux essais :
+  - fentes (73 %, les deux Guides) : le départ debout pieds joints fait du pas en avant la moitié du chemin. À trancher : passer à une fente sur place (pieds déjà écartés au départ) ;
+  - pompes piquées (68 et 75 %, nouveaux essais pires) ;
+  - dips de Sasha (33 %, nouvel essai pire).
+- Soulevé de terre classique : la barre ne suit pas une verticale d'une pose à l'autre (défaut de dessin, pas de calage).

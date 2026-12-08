@@ -1,5 +1,5 @@
 // Recale les poses d'un mouvement sur la première : même échelle, appuis fixes.
-// Échelle : mains = distance mains-pieds ; pieds = longueur des baskets ; milieu = stature corrigée de l’écart des jambes.
+// Échelle : mains = écart de deux appuis ; pieds = longueur des baskets ; milieu = stature corrigée de l’écart des jambes ; fixe, mainsfixe, droite = pas d’échelle, décalage cherché sur la bande basse.
 // Position : le sol sur la même ligne ; en x, les pieds (squat), les mains (pompes),
 // le milieu des pieds (jumping jacks, pieds qui s'écartent).
 // usage : node recaler-poses.mjs mode sortieDir ref.png pose2.png pose3.png   (mode : pieds | mains | milieu)
@@ -82,13 +82,22 @@ function echelleCheveux(pts) {
 }
 
 const W = ref.W, H = ref.H;
+const MARGE = 400;
 const nomRef = path.join(sortie, path.basename(fichiers[0]));
-await sharp(fichiers[0]).toFile(nomRef);
+await sharp(fichiers[0]).extend({ top: MARGE, bottom: MARGE, left: MARGE, right: MARGE, background: { r: 0, g: 0, b: 0, alpha: 0 } }).toFile(nomRef);
+// masque de la bande basse de la référence (1/2 résolution), pour le recalage par zone
+async function masqueDemi(buf) {
+  const { data, info } = await sharp(buf).ensureAlpha().resize({ width: Math.round((await sharp(buf).metadata()).width / 2), kernel: "nearest" }).raw().toBuffer({ resolveWithObject: true });
+  const m = new Uint8Array(info.width * info.height);
+  for (let k = 0; k < m.length; k++) { const i = k * 4; m[k] = data[i + 3] > 128 && data[i] + data[i + 1] + data[i + 2] > 0 ? 1 : 0; }
+  return { m, w: info.width, h: info.height };
+}
 console.log(path.basename(fichiers[0]), "référence");
 for (const f of fichiers.slice(1)) {
   const m = await mesurer(f);
   let s;
   if (mode === "mains") s = (ref.appuis[1] - ref.appuis[0]) / (m.appuis[1] - m.appuis[0]);
+  else if (mode === "fixe" || mode === "mainsfixe" || mode === "droite") s = 1;
   else if (mode === "pieds") s = (await basket(fichiers[0], ref.sol)) / (await basket(f, m.sol));
   else {
     // stature : sommet des cheveux au sol ; les jambes écartées abaissent la tête de L(1-cos a)
@@ -104,14 +113,30 @@ for (const f of fichiers.slice(1)) {
   const img = await sharp(f).resize(w, h).png().toBuffer();
   // ancre x dans la pose redimensionnée
   let ax, rax;
-  if (mode === "mains") { ax = m.appuis[0] * s; rax = ref.appuis[0]; }
+  if (mode === "mains" || mode === "mainsfixe") { ax = m.appuis[0] * s; rax = ref.appuis[0]; }
+  else if (mode === "droite") { ax = m.appuis[1] * s; rax = ref.appuis[1]; }
   else if (mode === "milieu") { ax = (m.appuis[0] + m.appuis[1]) / 2 * s; rax = (ref.appuis[0] + ref.appuis[1]) / 2; }
   else { ax = (await piedsX(f, m.sol)) * s; rax = refPieds; }
-  const left = Math.round(rax - ax), top = Math.round(ref.sol - m.sol * s);
-  // placer sur une toile de la taille de la référence (on coupe ce qui dépasse, marge assurée par le détourage)
-  const pad = 300;
+  let left = Math.round(rax - ax), top = Math.round(ref.sol - m.sol * s);
+  // familles sans échelle : on affine le décalage en superposant la bande basse (12 % du corps)
+  if (mode === "fixe" || mode === "mainsfixe" || mode === "droite") {
+    const A = await masqueDemi(fichiers[0]), B = await masqueDemi(img);
+    const z0 = Math.round((ref.sol - 0.12 * (ref.sol - ref.boite[1])) / 2), z1 = Math.round(ref.sol / 2);
+    let best = { v: -1, dx: 0, dy: 0 };
+    const l0 = left / 2, t0 = top / 2;
+    for (let dy = -12; dy <= 12; dy++) for (let dx = -60; dx <= 60; dx++) {
+      let inter = 0, uni = 0;
+      for (let y = z0; y <= z1; y++) { const yb = Math.round(y - t0 - dy); for (let x = 0; x < A.w; x++) {
+        const xb = Math.round(x - l0 - dx); const b = yb >= 0 && yb < B.h && xb >= 0 && xb < B.w ? B.m[yb * B.w + xb] : 0; const a = A.m[y * A.w + x];
+        if (a & b) inter++; if (a | b) uni++; } }
+      const v = uni ? inter / uni : 0;
+      if (v > best.v) best = { v, dx, dy };
+    }
+    left += best.dx * 2; top += best.dy * 2;
+  }
+  const pad = MARGE + 400;
   const toile = await sharp({ create: { width: W + 2 * pad, height: H + 2 * pad, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite([{ input: img, left: left + pad, top: top + pad }]).png().toBuffer();
-  await sharp(toile).extract({ left: pad, top: pad, width: W, height: H }).toFile(path.join(sortie, path.basename(f)));
+  await sharp(toile).extract({ left: pad - MARGE, top: pad - MARGE, width: W + 2 * MARGE, height: H + 2 * MARGE }).toFile(path.join(sortie, path.basename(f)));
   console.log(path.basename(f), "échelle", s.toFixed(3), "décalage", left, top);
 }
