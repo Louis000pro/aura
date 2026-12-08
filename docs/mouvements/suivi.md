@@ -24,6 +24,22 @@ la note de `LISTE.md` le dit.
 
 ## Nora
 
+Point du 2026-12-08 (Claude) : 74 mouvements complets, 201 poses. Claude a fait
+les 5 mouvements recalés côté Sasha (tractions, burpees, fentes, squat barre,
+soulevé de terre) et 22 autres. Le dead bug n'a que sa pose  : la pose se fait avec  comme image 3. Reste à faire 49 poses :
+bearcrawl, bicyclecrunch, boxjump, catcow, cercleshanches, coherencecardiaque,
+corde, coursetapis, deadbug (2), donkeykick, downwarddogcobra,
+etirementchaineposterieure, etirementcou, etirementmolletmur,
+etirementpectorauxmur, fentessautees, gainagedynamique, ouvertureepaules,
+papillonhanches, pigeonyoga, rameur, reversecrunch, sprintsurplace,
+threadtheneedle, torsionallongee, veloappartement, vups, worldsgreateststretch.
+
+Ce qui a demandé un second essai : ChatGPT recopie parfois la pose de l'image 3
+(la première Nora) au lieu de celle de Sasha. Ajouter au prompt B une phrase
+qui décrit la pose de l'image 2 (« les hanches sont levées », « elle est debout
+sur le banc ») suffit. Une image sortie en paysage ou en 4:3 se refait ou se
+recadre au format de Sasha, jamais en la déformant.
+
 | Mouvement | État | Note |
 | --- | --- | --- |
 | Tractions (`tractions`) | À faire (Sasha recalée le 2026-12-08) | Barre à la même hauteur et Sasha à la même échelle sur les trois poses. |
