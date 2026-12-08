@@ -60,6 +60,40 @@ même nom.
 | ecartepoulie | depart, milieu, fin | De face. |
 | pecdeck | depart, milieu, fin | De face. |
 | legcurlallonge | depart, milieu, haut | Milieu au 2e essai. |
+| legcurlassis | depart, milieu, bas | Les pieds touchent le bord. Retourné en miroir au rangement. |
+| pulloverhaltere | depart, milieu, bas | Milieu à 62 %. |
+| oiseauhalteres | depart, milieu, haut | De face. |
+| developpearnold | depart, milieu, haut | De face. |
+| tiragementonhalteres | depart, milieu, haut | De face. |
+| thrusterhalteres | depart, milieu, haut | Retourné en miroir au rangement. Milieu au 2e essai. |
+| stepupbanc | depart, milieu, haut | Milieu à 64 %. |
+| squatsaute | depart, milieu, haut | Milieu à 66 % (geste rapide). |
+| overheadsquat | depart, milieu, bas | De trois quarts. |
+| pompesexplosives | depart, milieu, haut | Départ = bas de la pompe, milieu = bras tendus, haut = en l’air. |
+| dipsbarresparalleles | depart, milieu, bas | Milieu au 2e essai. |
+| rowinginverse | depart, milieu, haut | Tête à droite après le miroir. Milieu à 36 % (2e essai). |
+| hipthrustmachine | depart, milieu, haut | Retourné en miroir au rangement. |
+| abducteursmachine | depart, fin | De face. Deux poses. |
+| developpeepaulesmachine | depart, milieu, haut | Milieu à 36 %. |
+| dipsmachine | depart, milieu, bas | Retourné en miroir au rangement. Milieu au 2e essai. |
+| rowingassispoulie | depart, milieu, fin |  |
+| kickbackfessierpoulie | depart, fin | Deux poses. |
+| extensionslombairesbanc | depart, milieu, haut |  |
+| molletsassis | depart, haut | Deux poses. |
+| hollowhold | tenue |  |
+| deadbug | 1, 2 | 1 bras et jambe tendus, 2 position de départ (de profil, changer de côté ne se voit pas). |
+| reversecrunch | depart, haut | Deux poses. |
+| vups | depart, milieu, haut |  |
+| bicyclecrunch | 1, 2 | Cycle : jambe proche pliée, puis jambe loin pliée. |
+| gainagedynamique | depart, haut | Deux poses : planche sur les avant-bras, puis bras tendus. |
+| donkeykick | depart, haut | Deux poses. |
+| bearcrawl | 1, 2 | Cycle de deux pas. |
+| boxjump | depart, milieu, haut |  |
+| corde | 1, 2 | De face. |
+| sprintsurplace | 1, 2 | Cycle : genou loin, puis genou proche. |
+| coursetapis | 1, 2 | Cycle de deux foulées. |
+| veloappartement | 1, 2 | Cycle de deux coups de pédale. |
+| catcow | 1, 2 | 1 dos rond, 2 dos creusé. |
 
 Ordre de lecture dans l’app : trois poses `depart, milieu, bas|haut` se jouent
 en aller-retour (départ, milieu, arrivée, milieu). L’arrivée s’appelle `bas`, `haut`
