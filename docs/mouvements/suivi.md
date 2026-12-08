@@ -134,3 +134,14 @@ onglets neufs. On y revient à la fin.
 | Mouvement | Ce qui coince |
 | --- | --- |
 | Pompes diamant (Sasha) | Le milieu a raté trois fois : gardé en deux poses. |
+
+## Les décors (2026-12-08)
+
+Dix fonds dans le même univers : rendu 3D doux de Sasha et Nora, caméra à hauteur de hanches, palette lavande, violet et pêche, centre du sol vide.
+Côté rêve : le toit, la plage, la forêt, le lac, les nuages. Côté quotidien : la salle, le salon, le parc, le studio, le garage.
+
+- Images : `mouvements-src/decors/<id>.webp` (1536 x 1024, ChatGPT Images).
+- Prompt commun et scènes : `docs/mouvements/decors-prompts.js` (`V.DC` + `V.DS`). Vider la zone de saisie avant d'envoyer : ChatGPT garde un brouillon partagé entre onglets (le premier lot est sorti avec quatre fois le toit).
+- Points d'ancrage par décor : `mouvements-src/decors/ancres.js` (`sol` = hauteur des pieds, `taille` = hauteur d'un adulte debout, `x` = centre ; fractions de l'image).
+- Banc d'essai avec squat, pompes et jumping jacks, Sasha et Nora : https://claude.ai/artifact/XHaZ4t87wtSgtv2aAES6Tt (« Copier les réglages » rend le JSON des ancrages à reporter ici).
+- Fabrication d'un sprite : détourage du fond gris (ombre gardée en noir semi-transparent), même boîte pour toutes les poses d'un mouvement, ligne des pieds mesurée, centre pris sur les pieds pour un mouvement debout et sur le corps pour un mouvement allongé. Un personnage plus large que le cadre rétrécit, les pieds restent sur le sol.
