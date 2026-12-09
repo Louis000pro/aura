@@ -22,7 +22,7 @@ même nom.
 | jumpingjacks | 1, 2, 3 | De face. Cycle 1 fermé, 2 bras à l’horizontale, 3 ouvert. |
 | mountainclimbers | 1, 2 | Cycle : genou gauche, puis genou droit. |
 | chaisemur | tenue | Le mur est presque du gris du fond. |
-| dips | depart, milieu, bas |  |
+| dips | depart, milieu, bas | Milieu refait le 2026-12-09 (40 %, 3e essai). |
 | burpees | 1, 2, 3 | 1 debout, 2 accroupi, 3 planche (joué en aller-retour). |
 | superman | depart, haut | Deux poses. |
 | relevesjambes | depart, milieu, haut |  |
@@ -39,7 +39,7 @@ même nom.
 | kettlebellswing | depart, milieu, haut |  |
 | curlmarteau | depart, milieu, haut |  |
 | extensiontricepshaltere | depart, milieu, bas | Le bas est un peu plus petit (échelle à recaler à l’intégration). |
-| pikepushups | depart, milieu, bas |  |
+| pikepushups | depart, milieu, bas | Milieu refait le 2026-12-09 (45 %). |
 | elevationsfrontales | depart, milieu, haut |  |
 | etirementquadriceps | tenue |  |
 | postureenfant | tenue |  |
