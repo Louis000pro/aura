@@ -146,6 +146,18 @@ Côté rêve : le toit, la plage, la forêt, le lac, les nuages. Côté quotidie
 - Banc d'essai avec squat, pompes et jumping jacks, Sasha et Nora : https://claude.ai/artifact/XHaZ4t87wtSgtv2aAES6Tt (« Copier les réglages » rend le JSON des ancrages à reporter ici).
 - Fabrication d'un sprite : détourage du fond gris (ombre gardée en noir semi-transparent), même boîte pour toutes les poses d'un mouvement, ligne des pieds mesurée, centre pris sur les pieds pour un mouvement debout et sur le corps pour un mouvement allongé. Un personnage plus large que le cadre rétrécit, les pieds restent sur le sol.
 
+### Le système des décors (décidé par Louis le 2026-12-09)
+
+- **Un seul univers** : le rendu des personnages et la palette des dix premiers décors. Jamais de photo réaliste, jamais un autre style.
+- **Les décors de base, toujours disponibles** (14), choisis tout seuls : le lieu de la séance (salle, maison, voyage, dehors) et l'heure. Un décor par séance, jamais un par exercice.
+- **Les décors à gagner** (14), plus rares et plus rêveurs, débloqués par des réussites.
+  - Proposition de correspondance, à valider : les rangs suivent le ciel des cartes de rang (Argent la forêt, Or le désert, Platine le sommet, Diamant l'aurore, Éternel la Lune) ; les flammes donnent la lavande (Feu), les cerisiers (Brasier) et les nuages (Feu sacré) ; enfin 10, 50 et 100 séances, un programme terminé, 50 repas notés et un relais gagné.
+- 18 décors ajoutés le 2026-12-09 (`V.DS2` dans `decors-prompts.js`).
+  - De base : chambre, salon et salle le soir, balcon, piste, quai, chambre d'hôtel, loft.
+  - À gagner : lavande, cerisiers, désert, sommet, lagon, serre, cascade, aurore, étoiles, Lune.
+  - Tous vérifiés avec un personnage : le sol à 86 % de la hauteur et le centre vide tiennent partout.
+- Plus tard : un choix discret du décor dans la fiche d'une séance.
+
 ### Recalage des poses (2026-12-08)
 
 ChatGPT cadre chaque pose à sa façon : sur les poses brutes, le sol dérive jusqu'à 80 px et une pose peut être 11 % plus petite (pose 2 des jumping jacks). Avant tout usage, chaque mouvement passe par `scripts/mouvements/recaler-poses.mjs` (poses détourées, la première sert de référence) :

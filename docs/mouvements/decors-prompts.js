@@ -14,3 +14,29 @@ nuages:"a stone terrace floating above a sea of soft clouds at sunrise, flat pal
 V.vide=async()=>{for(let i=0;i<20&&!document.querySelector('.ProseMirror');i++)await new Promise(r=>setTimeout(r,500));const ed=document.querySelector('#prompt-textarea')||document.querySelector('.ProseMirror');ed.focus();document.execCommand('selectAll');document.execCommand('delete');await new Promise(r=>setTimeout(r,400));return ed.innerText.trim().length;};
 V.dc=async(k)=>{await V.vide();return V.go(V.DC+V.DS[k],[]);};
 V.dok=(k)=>V.garder('D_'+k+'.webp');
+// Deuxième série de décors (2026-12-09). Même consigne commune V.DC que decors.js.
+// base : toujours disponibles (le lieu et l'heure de la séance) ; recompense : à gagner, plus rares.
+V.DS2={
+// --- Base : compléter les lieux et les heures ---
+chambre:"a bright bedroom in the morning, light wooden floor with a soft round rug in the middle, a made bed and a small plant at the far sides, a window with sheer curtains and soft sunlight.",
+salonsoir:"a cozy apartment living room in the evening, light wooden floor with a large soft rug in the middle, a sofa and plants at the sides, warm floor lamps glowing, the window showing a lavender dusk sky.",
+sallesoir:"a modern gym at night, light wooden floor, dumbbell racks and a few machines against the back wall, warm hanging lamps, big windows showing city lights in a deep violet night.",
+balcon:"a large apartment balcony at sunset, light wooden deck floor, a few potted plants and a glass railing at the far edges, the city skyline below under a peach and lavender sunset sky.",
+piste:"an empty outdoor running track and sports field in the morning, the flat lavender-tinted track and green field in the foreground, low stands and trees in the distance, soft golden sunlight.",
+quai:"a calm riverside promenade in the morning, flat pale stone paving in the foreground, a low railing, the river and a softly lit old city on the far bank, gentle morning haze.",
+hotel:"a calm modern hotel room, soft carpet floor with a clear open space in the middle, a neatly made bed and an armchair at the far sides, a large window with a view of a sunny city.",
+loft:"an industrial loft gym, smooth concrete floor, brick walls with tall arched windows, a few kettlebells and a rope against the walls, warm afternoon light pouring in.",
+// --- Récompenses : plus rares, plus rêveuses, même rendu ---
+lavande:"a lavender field in Provence at sunset, a flat dirt path area in the foreground, endless rows of purple lavender on each side, a warm golden sun low on the horizon.",
+cerisiers:"a Japanese zen garden in spring, a flat wooden deck in the foreground, cherry blossom trees in full bloom at the sides with falling pink petals, a calm pond and a small red bridge in the distance.",
+desert:"smooth sand dunes in the desert at sunset, flat compact sand in the foreground, tall soft dunes behind, a huge peach and gold sun low in a lavender sky.",
+sommet:"a flat rocky summit high in the mountains at sunrise, flat pale rock in the foreground, a sea of clouds below and snowy peaks glowing pink and gold in the distance.",
+lagon:"a wooden pier over a turquoise lagoon in the tropics, flat wooden planks in the foreground, crystal clear water, a small island with palm trees in the distance, golden late afternoon light.",
+serre:"a large glass greenhouse full of lush tropical plants, a flat tiled floor in the foreground, tall green plants and hanging vines at the sides, warm sunlight through the glass roof.",
+cascade:"a tropical waterfall pool, a flat smooth stone platform in the foreground, a tall waterfall falling into a calm pool behind, lush jungle around, soft mist and sunbeams.",
+aurore:"a snowy plain at night under the northern lights, flat smooth snow in the foreground, a few snowy pine trees in the distance, green and violet aurora waving across a starry sky.",
+etoiles:"a rooftop observatory terrace at night, flat stone floor in the foreground, a small dome and a telescope at the far side, a deep violet sky full of stars and the Milky Way.",
+lune:"the surface of the moon, flat pale grey lunar ground in the foreground with a few small craters at the sides, the Earth rising big and glowing in a black and deep violet starry sky."
+};
+V.dc2=async(k)=>{await V.vide();return V.go(V.DC+V.DS2[k],[]);};
+V.dok2=(k)=>V.garder('D2_'+k+'.webp');

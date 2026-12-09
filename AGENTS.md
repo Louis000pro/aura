@@ -87,7 +87,14 @@ essais est mis de côté dans `docs/mouvements/suivi.md`. **Depuis le 2026-12-06
 le côté gauche du personnage face à la caméra (logos visibles) ; Claude dessine
 Sasha (`mouvements-src/sasha/`, liste dans `LISTE.md`, les 102 mouvements faits le 2026-12-08), Codex
 adapte Nora (`mouvements-src/nora/`, brief `docs/mouvements/nora-codex.md`).**
-Rien n'est encore dans l'app.
+Le 2026-12-09 : les 102 mouvements des deux Guides sont recalés et plus aucune pose ne
+touche un bord. **Décors (décidé par Louis le 2026-12-09)** : un seul univers (le rendu
+des personnages, palette lavande, violet, pêche), 14 décors de base choisis tout seuls
+selon le lieu et l'heure de la séance (un par séance), et 14 décors à gagner, plus
+rêveurs (correspondance avec les rangs et réussites à valider). Détail dans
+`docs/mouvements/suivi.md`, banc d'essai https://claude.ai/artifact/XHaZ4t87wtSgtv2aAES6Tt.
+Rien n'est encore dans l'app : reste le format du tunnel, le branchement par Guide, puis
+un essai sur une adresse de test avant `main`.
 
 ## La semaine qui varie, EN MAQUETTE — 2026-12-05
 
