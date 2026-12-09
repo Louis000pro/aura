@@ -157,6 +157,7 @@ Côté rêve : le toit, la plage, la forêt, le lac, les nuages. Côté quotidie
   - À gagner : lavande, cerisiers, désert, sommet, lagon, serre, cascade, aurore, étoiles, Lune.
   - Tous vérifiés avec un personnage : le sol à 86 % de la hauteur et le centre vide tiennent partout.
 - Maquette du tunnel avec les décors (2026-12-09, diaporama guidé, GO attendu) : https://claude.ai/artifact/VodfYpujHkHxxMzLbP8GYR. Proposé : le décor remplit le haut de l'écran et s'efface dans le blanc sous les pieds (la console ne bouge pas), un décor pour toute la séance, une ligne « Changer » dans la fiche d'avant séance (pour cette séance ou toutes celles du lieu), un décor gagné passe une fois tout seul à la séance suivante, tout gratuit. Règle du choix lieu × heure dans la maquette.
+- **Décors en hauteur (essai du 2026-12-09, idée de Louis)** : coupé dans un téléphone, un décor horizontal perdait ce qui dit le lieu (le salon ne montrait qu'une fenêtre et un sol). Quatre essais en 2:3 (salon, salle, parc, Lune) dans `mouvements-src/decors/hauteur/`, consigne `V.DCV` dans `decors-prompts.js` : le canapé, le banc, les haltères et la Terre restent dans le cadre. Comparaison : `docs/maquettes/decors-en-hauteur.png`.
 
 ### Recalage des poses (2026-12-08)
 
