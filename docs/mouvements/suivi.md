@@ -172,9 +172,18 @@ Les 21 tenues n'ont rien à recaler. Les 81 autres, pour Sasha et Nora, passent 
 
 `scripts/mouvements/controle-bords.mjs` liste les poses détourées qui touchent un bord. Le premier recalage coupait les mains des jumping jacks (pose agrandie de 16 % sur une toile de taille fixe) : `recaler-poses.mjs` pose désormais tout sur une toile agrandie de 400 px de chaque côté, et plus aucune pose recalée n'est coupée par lui.
 
-Coupés dans l'image générée, à refaire (prolonger l'image) :
-- militaire-haut (Sasha et Nora) : le haut des disques ;
-- oiseauhalteres-haut (Sasha) : les bouts des haltères ;
-- squatsaute-haut (Sasha) : le bout des doigts.
+Prolongés le 2026-12-09 (méthode : `scripts/mouvements/prolonger.mjs` et voisins) :
+- **Ce qui était coupé dans l'image** : militaire-haut (Sasha et Nora), oiseauhalteres-haut et squatsaute-haut (Sasha).
+- **Les appareils qui sortaient du cadre** : barre de traction, écarté à la poulie, face pull, kickback à la poulie, presse à cuisses, mur des étirements du mollet et des pectoraux, pour les deux Guides.
 
-Appareils qui sortent du cadre, à trancher pour les décors (un bord net se verra) : câbles d'écarté à la poulie, barre de traction, mur des étirements du mollet et des pectoraux, poteau du face pull et du kickback à la poulie, plateforme de la presse.
+La méthode : ChatGPT redessine la pose avec la caméra reculée. L'image élargie est calée sur la pose d'origine par la bande proche des bords coupés (là où l'appareil se raccorde). L'origine garde tout son cadre, l'image élargie ne donne que ce qui dépasse.
+- Pour un appareil fixe, les autres poses prennent l'appareil prolongé du départ, avec leur propre transformation de recalage.
+- La presse a un prolongement par pose, parce que le chariot et son disque bougent.
+- Les câbles de l'écarté sont retracés en droite, de la poulie (image élargie) à la poignée de chaque pose (`retracer-cables.mjs`).
+- Les murs répètent la rangée de bord du mur d'origine, arrêtés à la hauteur des pieds (`mur.mjs`).
+- Le kickback a demandé une consigne plus précise (un seul montant, rien qui dépasse à droite).
+- Les trous de détourage du chapeau du face pull sont bouchés avec l'image d'origine (`boucher-trous.mjs`).
+
+Toutes les poses d'un mouvement partagent la même toile ; les poses non prolongées reçoivent la même marge. Plus aucune pose ne touche un bord.
+
+Reste, déjà présent avant : chez Nora, le dessus du chapeau du face pull (milieu, haut) a été pris pour de l'ombre au détourage et se lit comme un carré clair en grand.

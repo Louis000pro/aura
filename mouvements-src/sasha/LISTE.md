@@ -15,8 +15,8 @@ même nom.
 | developpecouche | depart, milieu, bas | Logo de cuisse mal orienté (retouche à la fin). |
 | planche | tenue |  |
 | souleveterre | depart, milieu, haut |  |
-| militaire | depart, milieu, haut | De trois quarts. |
-| tractions | depart, milieu, haut | De face. Recalé le 2026-12-08 (barre et échelle communes). |
+| militaire | depart, milieu, haut | De trois quarts. Haut prolongé (disques) le 2026-12-09. |
+| tractions | depart, milieu, haut | De face. Recalé le 2026-12-08 (barre et échelle communes). Barre prolongée avec ses montants le 2026-12-09. |
 | hipthrust | depart, milieu, haut | Milieu à 64 % (3e essai). |
 | elevationslaterales | depart, milieu, haut | De face. |
 | jumpingjacks | 1, 2, 3 | De face. Cycle 1 fermé, 2 bras à l’horizontale, 3 ouvert. |
@@ -49,25 +49,25 @@ même nom.
 | squatbarre | depart, milieu, bas | De trois quarts. Milieu au 2e essai. |
 | souleveterreclassique | depart, milieu, haut |  |
 | mollets | depart, haut | Deux poses. Retourné en miroir au rangement. |
-| pressecuisses | depart, milieu, bas | La plateforme touche le bord gauche. Milieu à 37 % (2e essai). |
+| pressecuisses | depart, milieu, bas | La plateforme touche le bord gauche. Milieu à 37 % (2e essai). Presse prolongée, une image par pose, le 2026-12-09. |
 | tiragepoitrine | depart, milieu, bas | De trois quarts. Milieu au 2e essai. |
 | planchelaterale | tenue | De face. |
 | curlbarreez | depart, milieu, haut | Retourné en miroir au rangement. |
-| facepullpoulie | depart, milieu, haut |  |
+| facepullpoulie | depart, milieu, haut | Poteau prolongé le 2026-12-09. |
 | extensiontricepspoulie | depart, milieu, bas |  |
 | developpeinclinehalteres | depart, milieu, bas | Milieu à 61 % (2e essai). |
 | rowingunilateralhaltere | depart, milieu, haut |  |
-| ecartepoulie | depart, milieu, fin | De face. |
+| ecartepoulie | depart, milieu, fin | De face. Poulies prolongées, câbles retracés le 2026-12-09. |
 | pecdeck | depart, milieu, fin | De face. |
 | legcurlallonge | depart, milieu, haut | Milieu au 2e essai. |
 | legcurlassis | depart, milieu, bas | Les pieds touchent le bord. Retourné en miroir au rangement. |
 | pulloverhaltere | depart, milieu, bas | Milieu à 62 %. |
-| oiseauhalteres | depart, milieu, haut | De face. |
+| oiseauhalteres | depart, milieu, haut | De face. Haut prolongé (haltères) le 2026-12-09. |
 | developpearnold | depart, milieu, haut | De face. |
 | tiragementonhalteres | depart, milieu, haut | De face. |
 | thrusterhalteres | depart, milieu, haut | Retourné en miroir au rangement. Milieu au 2e essai. |
 | stepupbanc | depart, milieu, haut | Milieu à 64 %. |
-| squatsaute | depart, milieu, haut | Milieu à 66 % (geste rapide). |
+| squatsaute | depart, milieu, haut | Milieu à 66 % (geste rapide). Haut prolongé (doigts) le 2026-12-09. |
 | overheadsquat | depart, milieu, bas | De trois quarts. |
 | pompesexplosives | depart, milieu, haut | Départ = bas de la pompe, milieu = bras tendus, haut = en l’air. |
 | dipsbarresparalleles | depart, milieu, bas | Milieu au 2e essai. |
@@ -77,7 +77,7 @@ même nom.
 | developpeepaulesmachine | depart, milieu, haut | Milieu à 36 %. |
 | dipsmachine | depart, milieu, bas | Retourné en miroir au rangement. Milieu au 2e essai. |
 | rowingassispoulie | depart, milieu, fin |  |
-| kickbackfessierpoulie | depart, fin | Deux poses. |
+| kickbackfessierpoulie | depart, fin | Deux poses. Poteau prolongé le 2026-12-09. |
 | extensionslombairesbanc | depart, milieu, haut |  |
 | molletsassis | depart, haut | Deux poses. |
 | hollowhold | tenue |  |
@@ -102,8 +102,8 @@ même nom.
 | fentessautees | 1, 2 | Les bras alternent ; de profil, les jambes se distinguent peu. |
 | etirementchaineposterieure | tenue |  |
 | etirementcou | tenue | De face. |
-| etirementmolletmur | tenue |  |
-| etirementpectorauxmur | tenue | Mur au 2e essai. |
+| etirementmolletmur | tenue | Mur prolongé le 2026-12-09. |
+| etirementpectorauxmur | tenue | Mur au 2e essai. Mur prolongé le 2026-12-09. |
 | ouvertureepaules | tenue |  |
 | pigeonyoga | tenue |  |
 | papillonhanches | tenue | De face. |
