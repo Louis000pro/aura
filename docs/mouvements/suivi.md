@@ -156,7 +156,7 @@ Côté rêve : le toit, la plage, la forêt, le lac, les nuages. Côté quotidie
   - De base : chambre, salon et salle le soir, balcon, piste, quai, chambre d'hôtel, loft.
   - À gagner : lavande, cerisiers, désert, sommet, lagon, serre, cascade, aurore, étoiles, Lune.
   - Tous vérifiés avec un personnage : le sol à 86 % de la hauteur et le centre vide tiennent partout.
-- Plus tard : un choix discret du décor dans la fiche d'une séance.
+- Maquette du tunnel avec les décors (2026-12-09, diaporama guidé, GO attendu) : https://claude.ai/artifact/VodfYpujHkHxxMzLbP8GYR. Proposé : le décor remplit le haut de l'écran et s'efface dans le blanc sous les pieds (la console ne bouge pas), un décor pour toute la séance, une ligne « Changer » dans la fiche d'avant séance (pour cette séance ou toutes celles du lieu), un décor gagné passe une fois tout seul à la séance suivante, tout gratuit. Règle du choix lieu × heure dans la maquette.
 
 ### Recalage des poses (2026-12-08)
 
