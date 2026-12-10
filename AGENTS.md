@@ -94,6 +94,7 @@ selon le lieu et l'heure de la séance (un par séance), et 14 décors à gagner
 rêveurs (correspondance avec les rangs et réussites à valider). Détail dans
 `docs/mouvements/suivi.md`, banc d'essai https://claude.ai/artifact/XHaZ4t87wtSgtv2aAES6Tt.
 Maquette du tunnel avec décors (GO attendu) : https://claude.ai/artifact/VodfYpujHkHxxMzLbP8GYR.
+Le 2026-12-10 (idée de Louis) : les 28 décors existent aussi en hauteur (2:3, `mouvements-src/decors/hauteur/`), parce qu’un décor horizontal coupé dans le téléphone perdait ce qui dit le lieu ; proposé : en hauteur sur téléphone, horizontal sur ordinateur.
 Rien n'est encore dans l'app : reste le format du tunnel, le branchement par Guide, puis
 un essai sur une adresse de test avant `main`.
 

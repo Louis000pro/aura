@@ -52,3 +52,35 @@ lune:"the surface of the moon, flat pale grey lunar ground in the foreground wit
 };
 V.dv=async(k)=>{await V.vide();return V.go(V.DCV+V.DSV[k],[]);};
 V.dvok=(k)=>V.garder('V_'+k+'.webp');
+
+// Les 24 autres décors en hauteur (2026-12-10), même consigne V.DCV.
+// Les 24 autres décors en hauteur (2026-12-09), même consigne V.DCV.
+V.DSV2={
+// --- Base ---
+loft:"an industrial loft gym in the afternoon, smooth concrete floor; behind the empty spot a red brick wall with a tall arched window full of warm light; on the left a climbing rope hanging from a beam and a few kettlebells on the floor, on the right a wooden plyo box and a wall rack with jump ropes.",
+sallesoir:"a modern gym at night, light wooden floor; on the left a dumbbell rack with round dumbbells, on the right a squat rack with a barbell, behind the empty spot a tall window showing city lights in a deep violet night, warm round hanging lamps glowing above.",
+garage:"a tidy home garage gym, smooth concrete floor; behind the empty spot the garage door half open on a sunny suburban street; on the left a weight bench and a few kettlebells, on the right metal shelves with dumbbells and a towel, warm hanging light bulbs.",
+chambre:"a bright bedroom in the morning, light wooden floor with a soft round rug in the middle; on the left a made bed with pillows and a soft throw, on the right a small wooden nightstand with a lamp and a potted plant, behind a window with sheer curtains and soft sunlight.",
+salonsoir:"a cozy apartment living room in the evening, light wooden floor with a large soft rug in the middle; right behind the empty spot a low sofa with cushions, on the left a tall plant and a warm glowing floor lamp, on the right a bookshelf with books and a candle, a window above the sofa showing a lavender dusk sky over the city.",
+studio:"a calm yoga studio, light wooden floor; behind the empty spot a large window with a view of green trees; on the left a stack of rolled yoga mats and round cushions, on the right a big plant in a pot and a wooden bench with folded towels, soft daylight.",
+hotel:"a calm modern hotel room, soft carpet floor with a clear open space in the middle; on the left a neatly made bed with white pillows, on the right an armchair and a small desk with a lamp, behind a large window with a view of a sunny city, a small suitcase near the bed.",
+piste:"an outdoor running track in the morning, the flat lavender-tinted track lanes with white lines in the foreground; behind the empty spot the green field and a goal, low stands on the right, trees on the left, soft golden sunlight.",
+quai:"a calm riverside promenade in the morning, flat pale stone paving in the foreground; behind the empty spot a low iron railing and the river, an old stone bridge and softly lit old buildings on the far bank, a lamppost and a bench on the side, gentle morning haze.",
+toits:"a rooftop terrace at dawn, wooden deck floor; behind the empty spot a railing and a calm city skyline, the sun just rising in a lavender and peach sky; on the left a potted olive tree, on the right a chimney and a water tank on a neighbouring roof.",
+balcon:"a large apartment balcony at sunset, light wooden deck floor; behind the empty spot a glass railing and the city skyline below a peach and lavender sunset; on the left big potted plants, on the right a small round table with two chairs and string lights above.",
+// --- Récompenses ---
+foret:"a misty forest clearing in the early morning, flat mossy ground in the foreground; tall trees close on both sides, big roots and ferns, soft sunbeams falling through the mist right behind the empty spot.",
+desert:"smooth sand dunes in the desert at sunset, flat compact sand in the foreground; tall soft dunes close behind on both sides, a huge peach and gold sun low just behind the empty spot in a lavender sky, a lone cactus on the side.",
+sommet:"a flat rocky summit high in the mountains at sunrise, flat pale rock in the foreground; a small stone cairn on one side, a sea of clouds below and a big snowy peak glowing pink and gold right behind the empty spot.",
+aurore:"a snowy plain at night under the northern lights, flat smooth snow in the foreground; snowy pine trees close on both sides, green and violet aurora waving tall across the starry sky right above the empty spot.",
+lavande:"a lavender field in Provence at sunset, a flat dirt path area in the foreground; rows of purple lavender close on both sides leading to a small stone farmhouse and an olive tree behind, a warm golden sun low on the horizon.",
+cerisiers:"a Japanese zen garden in spring, a flat wooden deck in the foreground; cherry blossom trees in full bloom close on both sides with falling pink petals, a small red arched bridge over a calm pond right behind the empty spot, a stone lantern on the side.",
+nuages:"a stone terrace floating above a sea of soft clouds at sunrise, flat pale stone floor in the foreground; two low stone columns with small plants on both sides, a glowing golden sun rising out of the clouds right behind the empty spot in a lavender sky.",
+plage:"a quiet sandy beach at golden hour, flat smooth sand in the foreground; a palm tree leaning in from one side, a beach umbrella and a towel on the other side, calm sea and gentle waves behind, a warm lavender and peach sky with the sun low.",
+lac:"an alpine lakeside meadow at dawn, flat grass in the foreground; a calm mirror lake right behind the empty spot reflecting a big soft mountain, a small wooden pier and pine trees on the sides, lavender sky.",
+serre:"a large glass greenhouse full of lush tropical plants, a flat tiled floor in the foreground; tall monstera and banana plants close on both sides, hanging vines and a white iron glass roof above, a small watering can, warm sunlight through the glass.",
+lagon:"a wooden pier over a turquoise lagoon in the tropics, flat wooden planks in the foreground; crystal clear water on both sides, a thatched overwater bungalow on one side and a small island with palm trees right behind the empty spot, golden late afternoon light.",
+cascade:"a tropical waterfall pool, a flat smooth stone platform in the foreground; a tall waterfall falling right behind the empty spot into a calm pool, lush jungle plants and big leaves close on both sides, soft mist and sunbeams.",
+etoiles:"a rooftop observatory terrace at night, flat stone floor in the foreground; a white observatory dome on one side and a telescope on a tripod on the other side, a deep violet sky full of stars with the Milky Way rising right behind the empty spot."
+};
+V.dv2=async(k)=>{await V.vide();return V.go(V.DCV+V.DSV2[k],[]);};
