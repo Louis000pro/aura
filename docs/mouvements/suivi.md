@@ -121,7 +121,8 @@ recadre au format de Sasha, jamais en la déformant.
 Plutôt que de relancer ChatGPT, une passe de retouche à la fin (script ou
 Photoshop), au même endroit sur toutes les poses d'un mouvement.
 
-- Développé couché (Sasha) : logo de cuisse mal orienté.
+- ~~Développé couché (Sasha) : logo de cuisse mal orienté.~~ Fait le 2026-12-10, avec tous les logos mal orientés (voir juste en dessous).
+- **Logos de la tenue remis dans l'axe (Sasha, 2026-12-10)** : 37 logos sur 34 poses (dead bug, développés couchés et inclinés, chaise au mur, hollow hold, planche, pompes, pike push-ups, leg extension, rameur, sit-ups, reverse crunch…). Le V suit la cuisse (pointe vers le genou) ou le torse (pointe vers les hanches). Poses retouchées dans `mouvements-src/sasha-logos/`, **les générations d'origine restent dans `mouvements-src/sasha/`** ; liste dans `sasha-logos/corrections.json`, refaites par `node scripts/mouvements/logos-lot.mjs sasha` (outil `logos-orienter.mjs`). Le logo d'origine est découpé et pivoté (épaisseur et relief gardés, Louis préfère le trait généré) ; un logo abîmé reçoit `references/logo-gabarit.png`. Laissés tels quels exprès : un logo déjà tourné ou courbé avec le tissu (t-shirt qui pend sous les pompes, Louis), un logo à moitié caché, un V penché de 20° qui suit déjà la cuisse. À l'intégration, prendre la version de `sasha-logos/` quand elle existe. Nora pas encore passée.
 - Russian twist (Sasha) : tourné vers la droite, à retourner en miroir.
 - Extension triceps (Sasha) : le bas est plus petit que les deux autres poses.
 - Chaise contre le mur (Sasha) : le mur risque de disparaître au détourage.
