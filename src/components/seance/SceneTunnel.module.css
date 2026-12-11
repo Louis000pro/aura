@@ -36,8 +36,35 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: opacity 500ms ease-in-out;
+  /* 80 ms, comme partout (FONDU_POSE_MS) : à 0,6 s par pose, un fondu plus long mêle
+     deux poses presque tout le temps, et l'œil lit une image floue. */
+  transition: opacity 80ms linear;
 }
+/* Le décor de la séance (decorsTunnel.ts). Son sol (85 % de l'image, version en hauteur) se pose sur la ligne des pieds du personnage (972 / 1024 de son carré), à une
+   échelle où un adulte debout fait la taille du personnage (55 % de l'image), sans jamais laisser de vide : l'image grandit si la scène l'exige.
+   Sous les pieds, il s'efface dans le fond clair du tunnel. */
+.decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 26px;
+  pointer-events: none;
+  --p: min(calc(100cqh - 14px), calc(100cqw - 8px));
+  --pieds: calc(100cqh - 14px - var(--p) * 0.051);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--pieds) + 2px), transparent calc(var(--pieds) + 34px));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--pieds) + 2px), transparent calc(var(--pieds) + 34px));
+}
+.decorImage {
+  position: absolute;
+  left: 50%;
+  --h: max(calc(var(--p) * 1.64), calc(var(--pieds) / 0.85), calc(100cqw * 1.5));
+  height: var(--h);
+  width: calc(var(--h) * 2 / 3);
+  top: calc(var(--pieds) - var(--h) * 0.85);
+  transform: translateX(-50%);
+  max-width: none;
+}
+
 /* L'ombre tombe sur la ligne de sol du canevas (972 / 1024). */
 .ombre {
   position: absolute;

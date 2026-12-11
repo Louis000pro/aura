@@ -23,9 +23,10 @@
 import { useEffect, useState } from "react";
 import { Maximize2, Pause } from "lucide-react";
 import { useAnimationGuide } from "@/hooks/useAnimationGuide";
+import { cheminDecor, type DecorBase } from "@/lib/decorsTunnel";
 import styles from "./SceneTunnel.module.css";
 
-export default function SceneTunnel({ nom, fige = false, enPause = false, barre = null, encreBarre = "feu", coin, onOuvrir }: {
+export default function SceneTunnel({ nom, fige = false, enPause = false, barre = null, encreBarre = "feu", coin, onOuvrir, decor = null }: {
   nom: string;
   /** La première pose, immobile : la position de départ. */
   fige?: boolean;
@@ -38,6 +39,8 @@ export default function SceneTunnel({ nom, fige = false, enPause = false, barre 
   coin?: React.ReactNode;
   /** Ouvre la fiche du mouvement. Absent : la scène ne s'ouvre pas. */
   onOuvrir?: () => void;
+  /** Le décor de la séance (decorsTunnel.ts) : seulement derrière les poses de Nora et Sasha. */
+  decor?: DecorBase | null;
 }) {
   const anim = useAnimationGuide(nom);
   const anime = !!anim && anim.ordre.length > 1 && !fige && !enPause;
@@ -52,6 +55,15 @@ export default function SceneTunnel({ nom, fige = false, enPause = false, barre 
 
   return (
     <div className={styles.scene}>
+      {/* Le décor, en hauteur : le tunnel est une colonne, sur ordinateur aussi (448 px).
+          Son sol se pose sur la ligne des pieds et il s'efface dans le blanc juste dessous
+          (decorsTunnel.ts). Jamais derrière l'ancien démonstrateur, dessiné pour le fond clair. */}
+      {decor && anim?.ombre && (
+        <div className={styles.decor} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={cheminDecor(decor)} alt="" decoding="async" className={styles.decorImage} />
+        </div>
+      )}
       <div className={styles.perso} aria-hidden="true">
         {/* Les poses de Nora et Sasha portent leur ombre de contact : on n'en ajoute pas une seconde. */}
         {!anim?.ombre && <span className={styles.ombre} />}

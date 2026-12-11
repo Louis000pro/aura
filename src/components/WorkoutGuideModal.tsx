@@ -81,6 +81,8 @@ import { afficheDuRecordBattu, partagerAfficheRecord } from "@/lib/recordShareEx
 import { choixApplicable, pasDeLEffort, pasDuRepos, repsADeclarer, type PositionTunnel, type SaisieReps } from "@/lib/transitionsTunnel";
 import { useGestesAssistant } from "@/context/AssistantContext";
 import { exerciseData } from "@/lib/exercicesCatalogue";
+import { readLieu } from "@/lib/planning";
+import { decorDeSeance, numeroJour } from "@/lib/decorsTunnel";
 
 /* ── LE MOMENT DE REPOS, DÉDUIT DU COMPTEUR ────────────────────────────
    Le repos revient quinze à vingt-cinq fois par séance : une phrase unique
@@ -577,6 +579,14 @@ export default function WorkoutGuideModal({
   const [afficheProprio, setAfficheProprio] = useState<string | null>(null);
 
   const { user, session } = useAuth();
+
+  /* Le décor de la séance (decorsTunnel.ts) : un seul pour toute la séance, choisi au
+     lancement selon le lieu des réglages et l'heure du téléphone. */
+  const [lancement] = useState(() => new Date());
+  const decorSeance = useMemo(() => {
+    const lieu = user?.id ? readLieu(user.id) : { location: null, equip: null };
+    return decorDeSeance({ sessionId, categorie: category ?? null, titre: title, lieu: lieu.location, equip: lieu.equip, heure: lancement.getHours(), jour: numeroJour(lancement) });
+  }, [user?.id, sessionId, category, title, lancement]);
 
   /* R1 bis · le compte qui a COMMENCÉ la séance, figé au départ. Le
      journal et ses suites lui appartiennent, même si la session change
@@ -1534,6 +1544,7 @@ export default function WorkoutGuideModal({
                   encreBarre={isHiit && hiitSub === "rest" ? "teal" : "feu"}
                   coin={coin}
                   onOuvrir={exoScene ? () => ouvrirFiche(exoScene) : undefined}
+                  decor={decorSeance}
                 />
               );
             })()}
