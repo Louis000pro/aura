@@ -26,7 +26,7 @@
  "pompes-depart": [{"x":786,"y":557,"dir":18}],
  "pompesdiamant-depart": [{"x":776,"y":608,"dir":20}],
  "rameur-fin": [{"x":1137,"y":599,"dir":180,"tpl":true}],
- "rameur-milieu": [{"x":1117,"y":565,"dir":180,"tpl":true,"k0":0.85}],
+ "rameur-milieu": [{"x":1117,"y":565,"dir":180,"tpl":true,"k0":0.85,"vmin":0}],
  "reversecrunch-depart": [{"x":698,"y":587,"dir":-90}],
  "reversecrunch-haut": [{"x":792,"y":584,"dir":-55}],
  "rowingassispoulie-fin": [{"x":720,"y":859,"dir":180,"tpl":true}],

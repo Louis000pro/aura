@@ -30,11 +30,12 @@ for (const j of jobs){
   const garde=[];
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
     const k=(y-y0)*bw+(x-x0); if(lab[k]||viol(px(x,y),src)<S) continue;
-    const st=[[x,y]]; lab[k]=1; const pts=[]; let sort=false;
-    while(st.length){const [cx,cy]=st.pop(); pts.push([cx,cy]); if(Math.hypot(cx-j.x,cy-j.y)>R) sort=true;
+    const st=[[x,y]]; lab[k]=1; const pts=[]; let sort=false, vmax=0;
+    while(st.length){const [cx,cy]=st.pop(); pts.push([cx,cy]); vmax=Math.max(vmax,viol(px(cx,cy),src)); if(Math.hypot(cx-j.x,cy-j.y)>R) sort=true;
       for(const [ddx,ddy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=cx+ddx,ny=cy+ddy; if(nx<x0||nx>x1||ny<y0||ny>y1)continue;
         const kk=(ny-y0)*bw+(nx-x0); if(lab[kk]||viol(px(nx,ny),src)<S)continue; lab[kk]=1; st.push([nx,ny]);}}
-    if(!sort && pts.length>=3) garde.push(...pts);
+    // une tache de tissu à peine violette n'est pas du logo : il faut un vrai violet quelque part (vmin, 70)
+    if(!sort && pts.length>=3 && vmax>=(j.vmin??70)) garde.push(...pts);
   }
   if(!garde.length){console.log('rien près de',j.x,j.y);continue;}
   // mesure de la pointe d'origine : du centre des ailes vers le point
@@ -54,7 +55,20 @@ for (const j of jobs){
   // masque dilaté (halo d'anticrénelage compris)
   const mask=new Uint8Array(W*H);
   for(const [x,y] of garde)for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const nx=x+dx,ny=y+dy;if(dx*dx+dy*dy<=10)mask[ny*W+nx]=1;}
-  const M=j.tpl?Math.ceil(Math.max(Mx-mx,My-my)*0.4)+8:6;const bx0=Math.max(1,mx-M),bx1=Math.min(W-2,Mx+M),by0=Math.max(1,my-M),by1=Math.min(H-2,My+M);
+  // halo : pixels légèrement violets proches du logo (anticrénelage pâle), sinon il reste une trace
+  const gset=new Set(garde.map(([x,y])=>y*W+x));
+  if(j.halo!==false){const hs=j.halo||18;for(const [x,y] of garde)for(let dy=-6;dy<=6;dy++)for(let dx=-6;dx<=6;dx++){const nx=x+dx,ny=y+dy;if(nx<1||ny<1||nx>=W-1||ny>=H-1||dx*dx+dy*dy>36)continue;if(mask[ny*W+nx]||viol(px(nx,ny),src)<=hs||viol(px(nx,ny),src)>=S)continue;let pres=false;for(let ey=-3;ey<=3&&!pres;ey++)for(let ex=-3;ex<=3;ex++){const q=(ny+ey)*W+nx+ex;if(!gset.has(q)&&viol(px(nx+ex,ny+ey),src)>=S){pres=true;break}}if(!pres)mask[ny*W+nx]=1;}}
+  // ombre du relief : le logo généré projette une petite ombre grise, on l'efface aussi
+  if(j.ombre!==false){
+    const lum=(q)=>(src[q]+src[q+1]+src[q+2])/3; let sl=0,nl=0;
+    for(const [x,y] of garde)for(const [dx,dy] of [[9,0],[-9,0],[0,9],[0,-9],[7,7],[-7,7],[7,-7],[-7,-7]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=W||ny>=H||mask[ny*W+nx])continue;const q=px(nx,ny);if(viol(q,src)>15)continue;sl+=lum(q);nl++}
+    const Lr=nl?sl/nl:255, so=j.ombre||7;
+    for(const [x,y] of garde)for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){const nx=x+dx,ny=y+dy;if(nx<1||ny<1||nx>=W-1||ny>=H-1||dx*dx+dy*dy>25||mask[ny*W+nx])continue;const q=px(nx,ny);if(viol(q,src)<=15&&lum(q)<Lr-so)mask[ny*W+nx]=1;}
+  }
+  // noyau : seul ce qui touche le logo lui-même est recollé (le halo et l'ombre sont effacés, jamais recollés)
+  const coeur=new Uint8Array(W*H);for(const [x,y] of garde)for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){if(dx*dx+dy*dy<=5)coeur[(y+dy)*W+x+dx]=1;}
+  // la zone retouchée dépasse le masque le plus large (halo de 6 px), sinon son bord garde une trace
+  const M=j.tpl?Math.ceil(Math.max(Mx-mx,My-my)*0.4)+8:10;const bx0=Math.max(1,mx-M),bx1=Math.min(W-2,Mx+M),by0=Math.max(1,my-M),by1=Math.min(H-2,My+M);
   // tissu reconstitué par diffusion
   const fab=new Float32Array(W*H*3);
   let bord=[0,0,0],nb=0;
@@ -66,10 +80,10 @@ for (const j of jobs){
   // calque du logo : alpha par projection sur l'axe tissu -> violet, couleur démélangée
   const LW=bx1-bx0+1, LH=by1-by0+1, lay=new Float32Array(LW*LH*4);
   for(let y=by0;y<=by1;y++)for(let x=bx0;x<=bx1;x++){const i=px(x,y),q=((y-by0)*LW+(x-bx0))*4;
-    if(!mask[y*W+x]){lay[q+3]=0;continue}
+    if(!mask[y*W+x]||!coeur[y*W+x]){lay[q+3]=0;continue}
     const f=[fab[i],fab[i+1],fab[i+2]], d=[lc[0]-f[0],lc[1]-f[1],lc[2]-f[2]], dd=d[0]**2+d[1]**2+d[2]**2;
     let a=((src[i]-f[0])*d[0]+(src[i+1]-f[1])*d[1]+(src[i+2]-f[2])*d[2])/dd; a=Math.max(0,Math.min(1,a*1.1));
-    lay[q+3]=a; for(let c=0;c<3;c++) lay[q+c]= a>0.02 ? Math.max(0,Math.min(255,(src[i+c]-(1-a)*f[c])/a)) : lc[c];}
+    if(a<0.12)a=0; lay[q+3]=a; for(let c=0;c<3;c++) lay[q+c]= a>0.35 ? Math.max(0,Math.min(255,(src[i+c]-(1-a)*f[c])/a)) : lc[c];}
   if(j.tpl){
     const G0=await sharp(GABARIT).metadata();
     const ax0=(j.a0||0)*Math.PI/180,uu=[Math.cos(ax0),Math.sin(ax0)],vv=[-uu[1],uu[0]];

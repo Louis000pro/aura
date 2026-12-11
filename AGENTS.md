@@ -95,7 +95,7 @@ rêveurs (correspondance avec les rangs et réussites à valider). Détail dans
 `docs/mouvements/suivi.md`, banc d'essai https://claude.ai/artifact/XHaZ4t87wtSgtv2aAES6Tt.
 Maquette du tunnel avec décors (GO attendu) : https://claude.ai/artifact/VodfYpujHkHxxMzLbP8GYR.
 Le 2026-12-10 (idée de Louis) : les 28 décors existent aussi en hauteur (2:3, `mouvements-src/decors/hauteur/`), parce qu’un décor horizontal coupé dans le téléphone perdait ce qui dit le lieu ; proposé : en hauteur sur téléphone, horizontal sur ordinateur.
-Le 2026-12-10 aussi : les logos de la tenue restés droits sur un membre couché sont remis dans l’axe (37 logos, Sasha) ; poses retouchées dans `mouvements-src/sasha-logos/`, originaux intacts dans `mouvements-src/sasha/` (Louis : toujours garder l’original), à préférer à l’intégration.
+Le 2026-12-10 aussi : les logos de la tenue restés droits sur un membre couché sont remis dans l’axe (37 logos chez Sasha, 40 chez Nora le 2026-12-11) ; poses retouchées dans `mouvements-src/<guide>-logos/`, originaux intacts dans `mouvements-src/<guide>/` (Louis : toujours garder l’original), à préférer à l’intégration.
 Rien n'est encore dans l'app : reste le format du tunnel, le branchement par Guide, puis
 un essai sur une adresse de test avant `main`.
 
