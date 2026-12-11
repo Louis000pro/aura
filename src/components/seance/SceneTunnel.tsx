@@ -22,7 +22,7 @@
 
 import { useEffect, useState } from "react";
 import { Maximize2, Pause } from "lucide-react";
-import { frameSrc, pickGenre, resolveGuide } from "@/lib/exerciseGuides";
+import { useAnimationGuide } from "@/hooks/useAnimationGuide";
 import styles from "./SceneTunnel.module.css";
 
 export default function SceneTunnel({ nom, fige = false, enPause = false, barre = null, encreBarre = "feu", coin, onOuvrir }: {
@@ -39,27 +39,27 @@ export default function SceneTunnel({ nom, fige = false, enPause = false, barre 
   /** Ouvre la fiche du mouvement. Absent : la scène ne s'ouvre pas. */
   onOuvrir?: () => void;
 }) {
-  const guide = resolveGuide(nom);
-  const anime = !!guide && guide.frames > 1 && !fige && !enPause;
+  const anim = useAnimationGuide(nom);
+  const anime = !!anim && anim.ordre.length > 1 && !fige && !enPause;
   const [tic, setTic] = useState(0);
   useEffect(() => {
     if (!anime) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setTic((n) => n + 1), 900);
+    const t = setInterval(() => setTic((n) => n + 1), anim?.tempo ?? 900);
     return () => clearInterval(t);
-  }, [anime]);
-  const pose = guide && anime ? tic % guide.frames : 0;
-  const genre = guide ? pickGenre(guide) : null;
+  }, [anime, anim?.tempo]);
+  const pose = anim && anime ? anim.ordre[tic % anim.ordre.length] : 0;
 
   return (
     <div className={styles.scene}>
       <div className={styles.perso} aria-hidden="true">
-        <span className={styles.ombre} />
-        {guide && genre ? Array.from({ length: guide.frames }).map((_, i) => (
+        {/* Les poses de Nora et Sasha portent leur ombre de contact : on n'en ajoute pas une seconde. */}
+        {!anim?.ombre && <span className={styles.ombre} />}
+        {anim ? anim.poses.map((src, i) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            key={i}
-            src={frameSrc(guide, genre, i)}
+            key={src}
+            src={src}
             alt=""
             decoding="async"
             className={styles.pose}

@@ -1,20 +1,18 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { resolveGuide, pickGenre, frameSrc, FONDU_POSE_MS, type Genre } from "@/lib/exerciseGuides";
+import { FONDU_POSE_MS, type Genre } from "@/lib/exerciseGuides";
+import { useAnimationGuide } from "@/hooks/useAnimationGuide";
 
 /* ════════════════════════════════════════════════════════════════════
-   Le personnage-guide du « tunnel » de séance : rejoue le geste de l'exo
-   en fondu-enchaîné quand un sprite existe (cf. src/lib/exerciseGuides.ts),
+   Le personnage-guide d'un exo : rejoue le geste en fondu-enchaîné quand
+   des poses existent (cf. src/lib/exerciseGuides.ts, `animationDe`),
    sinon un halo violet épuré — JAMAIS de photo hors-sujet pendant l'effort.
 
-   Les frames vivent dans  public/entrainement/guides/<key>-<genre>-<n>.webp .
-   Ajouter un exo = `npm run guides` + une règle dans exerciseGuides.ts.
-   Aucune modif ici nécessaire pour brancher une nouvelle vague de sprites.
-
-   `genre` : le jour où on laisse l'utilisateur choisir son personnage, on
-   passe son choix ici. Tant que personne ne le passe — et tant qu'un exo
-   n'a qu'une seule planche — on affiche la version qui existe.
+   Avec un Guide choisi, ce sont les poses de Nora ou de Sasha
+   (public/entrainement/mouvements/), jouées en aller-retour à 0,6 s par
+   pose. Sans Guide résolu, l'ancien démonstrateur
+   (public/entrainement/guides/).
    ════════════════════════════════════════════════════════════════════ */
 export default function ExerciseGuide({
   name,
@@ -27,17 +25,18 @@ export default function ExerciseGuide({
   loading?: "eager" | "lazy";
   compact?: boolean;
 }) {
-  const guide = resolveGuide(name);
-  const [frame, setFrame] = useState(0);
+  const anim = useAnimationGuide(name, genre);
+  const [tic, setTic] = useState(0);
 
   useEffect(() => {
-    setFrame(0);
-    if (!guide || guide.frames < 2) return;
+    setTic(0);
+    if (!anim || anim.ordre.length < 2) return;
     if (typeof window !== "undefined" &&
         window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setFrame(f => (f + 1) % guide.frames), 900);
+    const t = setInterval(() => setTic(n => n + 1), anim.tempo);
     return () => clearInterval(t);
-  }, [guide]);
+  }, [anim]);
+  const frame = anim ? anim.ordre[tic % anim.ordre.length] : 0;
 
   /* Halo violet — place réservée au personnage (fallback épuré). */
   const halo = (
@@ -51,15 +50,14 @@ export default function ExerciseGuide({
       }} />
   );
 
-  if (!guide) return halo;
-  const g = pickGenre(guide, genre);
+  if (!anim) return halo;
 
   return (
     <div className="relative z-[1] flex justify-center mt-1" style={{ height: compact ? 72 : 176 }} aria-hidden>
       {halo}
-      {Array.from({ length: guide.frames }).map((_, i) => (
+      {anim.poses.map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={i} src={frameSrc(guide, g, i)} alt="" loading={loading} decoding="async"
+        <img key={src} src={src} alt="" loading={loading} decoding="async"
           className="absolute top-0 h-full w-auto object-contain"
           style={{ opacity: i === frame ? 1 : 0, transition: `opacity ${FONDU_POSE_MS}ms linear` }} />
       ))}

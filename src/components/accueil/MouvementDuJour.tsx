@@ -29,7 +29,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Play } from "lucide-react";
 import ExerciseThumb from "@/components/seance/ExerciseThumb";
-import { frameSrc, pickGenre, resolveGuide } from "@/lib/exerciseGuides";
+import { useAnimationGuide } from "@/hooks/useAnimationGuide";
 import { EXP_MOUVEMENT } from "@/lib/aura";
 import type { LibExercise } from "@/lib/exerciseLibrary";
 import styles from "./MouvementDuJour.module.css";
@@ -102,20 +102,17 @@ export default function CarteMouvementDuJour({
     if (minuteur.current) clearTimeout(minuteur.current);
   }, []);
 
-  const guide = resolveGuide(mouvement.name);
-  const silhouette = guide ? frameSrc(guide, pickGenre(guide), 0) : null;
+  const anim = useAnimationGuide(mouvement.name);
+  const silhouette = anim ? anim.poses[0] : null;
 
   // Les poses se chargent pendant que la carte est fermée : à la
   // révélation, le personnage bouge tout de suite au lieu d'arriver vide.
   useEffect(() => {
-    const g = resolveGuide(mouvement.name);
-    if (!g) return;
-    const genre = pickGenre(g);
-    for (let i = 0; i < g.frames; i++) {
+    for (const src of anim?.poses ?? []) {
       const img = new Image();
-      img.src = frameSrc(g, genre, i);
+      img.src = src;
     }
-  }, [mouvement.name]);
+  }, [anim]);
 
   const toucher = () => {
     if (phase !== "fermee" || lancee.current) return;

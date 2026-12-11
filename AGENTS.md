@@ -96,8 +96,7 @@ rêveurs (correspondance avec les rangs et réussites à valider). Détail dans
 Maquette du tunnel avec décors (GO attendu) : https://claude.ai/artifact/VodfYpujHkHxxMzLbP8GYR.
 Le 2026-12-10 (idée de Louis) : les 28 décors existent aussi en hauteur (2:3, `mouvements-src/decors/hauteur/`), parce qu’un décor horizontal coupé dans le téléphone perdait ce qui dit le lieu ; proposé : en hauteur sur téléphone, horizontal sur ordinateur.
 Le 2026-12-10 aussi : les logos de la tenue restés droits sur un membre couché sont remis dans l’axe (37 logos chez Sasha, 39 chez Nora le 2026-12-11) ; poses retouchées dans `mouvements-src/<guide>-logos/`, originaux intacts dans `mouvements-src/<guide>/` (Louis : toujours garder l’original), à préférer à l’intégration.
-Rien n'est encore dans l'app : reste le format du tunnel, le branchement par Guide, puis
-un essai sur une adresse de test avant `main`.
+**Le 2026-12-11, les mouvements entrent dans l'app, sur la branche `mouvements-guides` (adresse de test, pas encore `main`)** : `scripts/mouvements/exporter-tunnel.mjs` exporte les 250 poses de chaque Guide vers `public/entrainement/mouvements/v1/<guide>/` (logos retouchés compris, canevas des anciens guides), `animationDe` (`exerciseGuides.ts`) et le hook `useAnimationGuide` jouent celles du Guide choisi, en aller-retour à 0,6 s, dans le tunnel, les vignettes, la fiche et le mot du jour. ⚠️ Sans Guide résolu (pages publiques, compte sans Guide), l'ancien démonstrateur anonyme reste : on ne devine jamais le Guide. Pas encore branchés : les cartes des mouvements, les affiches partagées (record, classique), la vitrine et les fiches publiques. Décors : plus tard.
 
 ## La semaine qui varie, EN MAQUETTE — 2026-12-05
 

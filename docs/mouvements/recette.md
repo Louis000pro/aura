@@ -165,7 +165,15 @@ Les scripts de `scripts/mouvements/` prennent les images brutes :
    Toujours avec `--boite=` la boîte commune aux poses du mouvement, sinon
    chaque pose a sa propre échelle.
 
-Ensuite seulement, les poses entrent dans `public/entrainement/guides/`.
+Ensuite seulement, les poses entrent dans l'app : `node scripts/mouvements/exporter-tunnel.mjs`
+(`--only=squat,pompes` pour quelques mouvements) détoure chaque pose, prend la version
+retouchée de `<guide>-logos/` quand elle existe, pose les poses d'un mouvement sur le canevas
+des anciens guides (1024, grand axe 920, sol à 972) et écrit
+`public/entrainement/mouvements/v1/<guide>/<clé>-<n>.webp` plus `src/lib/mouvementsGuides.ts`.
+`node scripts/mouvements/check-export.mjs` vérifie le résultat. L'app joue les poses du Guide
+choisi (`animationDe` dans `exerciseGuides.ts`, hook `useAnimationGuide`) ; sans Guide résolu,
+l'ancien démonstrateur de `public/entrainement/guides/` reste. Refaire un mouvement après
+coup : changer `VERSION` dans l'exporteur (v2), sinon le cache des téléphones garde l'ancien.
 
 ## Exemple complet : le squat de Sasha
 

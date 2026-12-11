@@ -28,6 +28,9 @@
    déclinaisons de squat → le même « squat »).
    ════════════════════════════════════════════════════════════════════ */
 
+import type { GuideRef } from "./guides";
+import { POSES_MOUVEMENTS, VERSION_MOUVEMENTS } from "./mouvementsGuides";
+
 /** Le personnage d'une frame : femme ou homme. */
 export type Genre = "f" | "h";
 
@@ -193,6 +196,53 @@ export const GUIDE_RULES: { re: RegExp; guide: Guide }[] = [
   { re: /^(?!.*(?:machine|bicycle|circle|velo|cercle)).*crunch/i, guide: { key: "crunch", frames: 3, genres: ["f"] } },
   { re: /superman/i,                    guide: { key: "superman",   frames: 3, genres: ["f"] } },
 ];
+
+/* ── Les mouvements de Sasha et de Nora (2026-12-11) ──────────────────
+   Les 102 mouvements refaits avec les deux Guides (docs/mouvements/), exportés
+   par scripts/mouvements/exporter-tunnel.mjs. Quelqu'un qui a choisi Nora voit
+   Nora, Sasha voit Sasha. Sans Guide résolu (page publique, compte qui n'a pas
+   encore choisi, lecture ratée), on garde l'ancien démonstrateur anonyme : on
+   ne devine jamais le Guide de quelqu'un (même règle que les photos de séance).
+   Trois poses et plus se jouent en aller-retour (départ, milieu, arrivée,
+   milieu), deux poses alternent, une seule est une tenue. 0,6 s par pose. */
+
+/** Le temps d'une pose des Guides (Louis, 2026-12-05). */
+export const TEMPO_POSE_GUIDE_MS = 600;
+/** Le temps d'une pose de l'ancien démonstrateur. */
+export const TEMPO_POSE_ANCIEN_MS = 900;
+
+export type AnimationGuide = {
+  /** Les images, chacune une fois. */
+  poses: string[];
+  /** L'ordre de lecture, en indices de `poses` (aller-retour pour trois poses). */
+  ordre: number[];
+  tempo: number;
+  /** La pose porte déjà son ombre de contact : la scène n'en dessine pas. */
+  ombre: boolean;
+};
+
+/** Ordre de lecture : 0,1,2,1 pour trois poses ; 0,1 pour deux ; 0 pour une. */
+export function ordreAllerRetour(n: number): number[] {
+  if (n < 3) return Array.from({ length: n }, (_, i) => i);
+  const aller = Array.from({ length: n }, (_, i) => i);
+  return [...aller, ...aller.slice(1, -1).reverse()];
+}
+
+/** Ce qu'il faut jouer pour un exo : les poses du Guide s'il est connu et que le
+    mouvement existe chez lui, sinon l'ancien démonstrateur, sinon null (halo). */
+export function animationDe(name: string, guideId?: GuideRef, genre?: Genre): AnimationGuide | null {
+  const guide = resolveGuide(name);
+  if (!guide) return null;
+  const n = guideId ? POSES_MOUVEMENTS[guide.key] : undefined;
+  if (guideId && n) {
+    const poses = Array.from({ length: n }, (_, i) =>
+      `/entrainement/mouvements/${VERSION_MOUVEMENTS}/${guideId}/${guide.key}-${i + 1}.webp`);
+    return { poses, ordre: ordreAllerRetour(n), tempo: TEMPO_POSE_GUIDE_MS, ombre: true };
+  }
+  const g = pickGenre(guide, genre);
+  const poses = Array.from({ length: guide.frames }, (_, i) => frameSrc(guide, g, i));
+  return { poses, ordre: poses.map((_, i) => i), tempo: TEMPO_POSE_ANCIEN_MS, ombre: false };
+}
 
 /** Retourne le sprite du personnage-guide pour un exo, ou null (→ halo épuré). */
 export function resolveGuide(name: string): Guide | null {

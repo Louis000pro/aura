@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { resolveGuide, pickGenre, frameSrc, FONDU_POSE_MS, type Genre } from "@/lib/exerciseGuides";
+import { FONDU_POSE_MS, type Genre } from "@/lib/exerciseGuides";
+import { useAnimationGuide } from "@/hooks/useAnimationGuide";
 
 /* ════════════════════════════════════════════════════════════════════
    La vignette animée d'un exercice, pour les listes (bibliothèque,
@@ -27,11 +28,11 @@ export default function ExerciseThumb({
   delay?: number;
   genre?: Genre;
 }) {
-  const guide = resolveGuide(name);
+  const anim = useAnimationGuide(name, genre);
   const boite = useRef<HTMLDivElement>(null);
   /* Navigateur sans IntersectionObserver : on affiche tout de suite. */
   const [visible, setVisible] = useState(() => typeof IntersectionObserver === "undefined");
-  const [frame, setFrame] = useState(0);
+  const [tic, setTic] = useState(0);
   /* Les poses restent montées une fois vues, mais la boucle ne tourne que
      tant que la vignette est près de l’écran (2026-11-30) : dans la
      bibliothèque, après un défilement, les cent personnages tournaient
@@ -54,17 +55,16 @@ export default function ExerciseThumb({
   }, []);
 
   useEffect(() => {
-    if (!visible || !enVue || !guide || guide.frames < 2) return;
+    if (!visible || !enVue || !anim || anim.ordre.length < 2) return;
     if (typeof window !== "undefined" &&
         window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     let boucle: ReturnType<typeof setInterval> | null = null;
     const depart = setTimeout(() => {
-      boucle = setInterval(() => setFrame(f => (f + 1) % guide.frames), 900);
-    }, delay % 900);
+      boucle = setInterval(() => setTic(n => n + 1), anim.tempo);
+    }, delay % anim.tempo);
     return () => { clearTimeout(depart); if (boucle) clearInterval(boucle); };
-  }, [visible, enVue, guide, delay]);
-
-  const g = guide ? pickGenre(guide, genre) : "f";
+  }, [visible, enVue, anim, delay]);
+  const frame = anim ? anim.ordre[tic % anim.ordre.length] : 0;
 
   return (
     <div
@@ -80,11 +80,11 @@ export default function ExerciseThumb({
           background: "radial-gradient(circle at 50% 45%, rgba(139,92,246,0.18), transparent 66%)",
         }}
       />
-      {visible && guide && Array.from({ length: guide.frames }).map((_, i) => (
+      {visible && anim && anim.poses.map((src, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          key={i}
-          src={frameSrc(guide, g, i)}
+          key={src}
+          src={src}
           alt=""
           loading="lazy"
           decoding="async"
