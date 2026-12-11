@@ -7,10 +7,11 @@ import { Fragment, useState, useEffect, useRef, useCallback, useMemo } from "rea
 import { marquesDeReprise, type AvancementSeance } from "@/lib/seanceInterrompue";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Pause, Play, ChevronRight, Check, Plus, Pencil, ArrowLeftRight, ArrowUpRight } from "lucide-react";
+import { X, Pause, ChevronRight, Check, Plus, ArrowUpRight } from "lucide-react";
 import { createPortal } from "react-dom";
-import { Compteur, ReglageCharge } from "@/components/seance/ReglageCharge";
-import { AssistantSpark, VisageGuide, CelebrationGuide, MarqueAssistant } from "@/components/AssistantMark";
+import ChiffreGlissant from "@/components/seance/ChiffreGlissant";
+import { gestesADire, noterGestesDits, SEUIL_SORTIR } from "@/lib/gestesTunnel";
+import { AssistantSpark, VisageGuide, CelebrationGuide } from "@/components/AssistantMark";
 import { voix, nomGuide, type CleVoix } from "@/lib/guides";
 import CaseDuJourFin from "@/components/matin/CaseDuJourFin";
 import { CouvertureFin, TitreFin, ChiffresFin, CarteProgres, CarteRecord, SerieEtRang, CoinAvis, gainDuFait } from "@/components/seance/FinDeSeance";
@@ -58,8 +59,8 @@ import {
 } from "@/lib/toursSeance";
 import type { ExercicePrescrit } from "@/lib/banqueEtapes";
 import {
-  chargeReglable, cibleReps, crancherReps, declareDesRepetitions,
-  libelleCharge, libelleEnregistre, libelleFait, libelleFourchette, type TypeChargeReglable,
+  chargeReglable, cibleReps, crancherCharge, crancherReps, declareDesRepetitions,
+  libelleCharge, libelleFait, libelleFourchette, type TypeChargeReglable,
 } from "@/lib/saisieSerie";
 import {
   equivalents, exerciceAffiche, exerciceCourant, lieuPourEquivalents, peutChanger, remplacer,
@@ -221,29 +222,6 @@ const CLAIR = {
    chiffre du jour en teal (réussite, système D), l'ancien en encre neutre.
    La règle vit dans `recapSeance.ts` ; ici on ne fait que la dire.
    ════════════════════════════════════════════════════════════════════ */
-/* ── Les deux gestes de navigation sous le bouton principal ──
-   Secondaires (système D) : du texte en encre discrète, jamais une
-   surface. Le retour à gauche, le saut à droite, comme on lit une
-   séance. Un geste impossible ne s'affiche pas. */
-function NavExercice({ precedent, suivant }: { precedent: (() => void) | null; suivant: (() => void) | null }) {
-  if (!precedent && !suivant) return null;
-  const style = { color: CLAIR.t2 };
-  return (
-    <div className="w-full flex items-center justify-between">
-      {precedent ? (
-        <button onClick={precedent} className="text-[13px] font-semibold py-2 pr-3 cursor-pointer" style={style}>
-          ‹ Exercice précédent
-        </button>
-      ) : <span />}
-      {suivant ? (
-        <button onClick={suivant} className="text-[13px] font-semibold py-2 pl-3 cursor-pointer" style={style}>
-          Passer l’exercice ›
-        </button>
-      ) : <span />}
-    </div>
-  );
-}
-
 /* ════════════════════════════════════════════════════════════════════
    R5 · « VOIR MES N EXERCICES »
 
@@ -494,15 +472,16 @@ export default function WorkoutGuideModal({
      `correction` : la série qu'on corrige pendant le repos. */
   const [remplacements, setRemplacements] = useState<Remplacements>(reprise?.remplacements ?? {});
   const [chargeCourante, setChargeCourante] = useState<Record<number, number | null>>(reprise?.chargeCourante ?? {});
-  const [editCharge,    setEditCharge]    = useState(false);
-  const [correction,    setCorrection]    = useState<{ emplacement: number; serie: number; reps: number; charge: number | null } | null>(reprise?.correction ?? null);
+  /* La correction ne s’ouvre plus dans un panneau (le tunnel sans boutons :
+     on règle le chiffre de la série au doigt). L’état reste à `null`, et une
+     reprise n’en restaure aucune : rien ne pourrait plus la refermer. */
+  const [correction,    setCorrection]    = useState<{ emplacement: number; serie: number; reps: number; charge: number | null } | null>(null);
   /* Le panneau « Changer » retient la série de son ouverture : son choix
      ne s'applique qu'à elle (tour 27). */
   const [changer,       setChanger]       = useState<(PositionTunnel & { choisi: Equivalent | null }) | null>(null);
   /* Les répétitions réellement faites, réglées AVANT « Fait » : elles ne
      valent que pour la série où on les a saisies (tour 27). */
   const [repsSaisie,    setRepsSaisie]    = useState<SaisieReps | null>(reprise?.repsSaisie ?? null);
-  const [editReps,      setEditReps]      = useState(false);
   /* R4 · ce qui sert à la progression, lu une fois au montage. `null` =
      pas encore lu, ou illisible : la charge de départ reste alors
      inconnue et aucun cran n'est supposé. */
@@ -532,6 +511,10 @@ export default function WorkoutGuideModal({
   const elapsedRef = useRef(reprise?.elapsed ?? 0);
   const debutPasRef = useRef(reprise?.elapsed ?? 0);
   const [paused,        setPaused]        = useState(false);
+  /* Décision 3 du tunnel sans boutons : la phrase des gestes, une seule fois. */
+  const [apprendreGestes, setApprendreGestes] = useState(false);
+  /* La première séance du jour s’ouvre sur l’intro « Prêt ? » (IntroSeance). */
+  const [introOuverte, setIntroOuverte] = useState(false);
   /* La fiche d'un mouvement, ouverte depuis la scène ou « Au programme ». */
   const [fiche,         setFiche]         = useState<LibExercise | null>(null);
   const [sessionSaved,  setSessionSaved]  = useState(false);
@@ -962,7 +945,7 @@ export default function WorkoutGuideModal({
 
   /** Pose le tunnel sur une série, chrono et décompte compris. */
   const entrerDans = useCallback((e: number, s: number) => {
-    setFiche(null); setChanger(null); setEditReps(false); setEditCharge(false);
+    setFiche(null); setChanger(null);
     validationRef.current = null;
     setRestMode("set");
     setExerciseIdx(e); setSetIdx(s);
@@ -981,7 +964,7 @@ export default function WorkoutGuideModal({
   const skipExercise = useCallback((marques?: MarquesSeance) => {
     const p = pasSuivant(exercises, (marques ?? doneMap) as MarquesTours, exerciseIdx, setIdx, "exercice");
     if (p) { entrerDans(p.e, p.s); return; }
-    setFiche(null); setChanger(null); setEditReps(false);
+    setFiche(null); setChanger(null);
     setPhase("done");
   }, [exercises, exerciseIdx, setIdx, doneMap, entrerDans]);
 
@@ -1013,7 +996,7 @@ export default function WorkoutGuideModal({
     if (blocDe(exercises, exerciseIdx)) {
       const p = pasSuivant(exercises, doneMap as MarquesTours, exerciseIdx, setIdx, "serie");
       if (p) entrerDans(p.e, p.s);
-      else { setChanger(null); setEditReps(false); setPhase("done"); }
+      else { setChanger(null); setPhase("done"); }
       return;
     }
     if (nextSet < (exercises[exerciseIdx]?.sets ?? 1)) {
@@ -1068,7 +1051,7 @@ export default function WorkoutGuideModal({
       ...prev,
       [exerciseIdx]: { ...(prev[exerciseIdx] ?? {}), [setIdx]: marque },
     }));
-    setEditCharge(false); setEditReps(false); setChanger(null);
+    setChanger(null); setApprendreGestes(false);
     finReposVibreeRef.current = false;
     const ex         = exercises[exerciseIdx];
     const dernierSet = setIdx + 1 >= (ex?.sets ?? 1);
@@ -1121,31 +1104,30 @@ export default function WorkoutGuideModal({
     skipExercise(marques);
   }, [exercises, exerciseIdx, setIdx, doneMap, skipExercise]);
 
-  /* ── R3 · Corriger la série qu'on vient d'enregistrer ──
-     Facultatif : sans y toucher, la série reste telle que le bouton l'a
+  /* ── R3 · Corriger la série qu’on vient d’enregistrer ──
+     Pendant le repos, on règle au doigt le chiffre de la série enregistrée
+     (le tunnel sans boutons) : « Corriger » et son panneau n’existent plus.
+     Facultatif : sans y toucher, la série reste telle que le geste l’a
      dite. Une correction de charge vaut aussi pour les séries suivantes du
      même exercice ; une correction de répétitions ne vaut que pour elle. */
-  const ouvrirCorrection = () => {
-    const m = doneMap[exerciseIdx]?.[setIdx];
-    if (!m || m.statut !== "terminee" || typeof m.reps !== "number") return;
-    setCorrection({ emplacement: exerciseIdx, serie: setIdx, reps: m.reps, charge: m.charge ?? null });
-  };
-  const enregistrerCorrection = () => {
-    if (!correction) return;
-    const { emplacement, serie, reps, charge } = correction;
-    const avant = doneMap[emplacement]?.[serie];
+  const corrigerSerie = (champ: "reps" | "charge", sens: 1 | -1) => {
+    const avant = doneMap[exerciseIdx]?.[setIdx];
+    if (!avant || avant.statut !== "terminee" || typeof avant.reps !== "number") return;
+    const t = avant.exercice?.chargeType ?? null;
+    if (champ === "charge" && !chargeReglable(t)) return;
+    const reps = champ === "reps" ? crancherReps(avant.reps, sens) : avant.reps;
+    const charge = champ === "charge" && chargeReglable(t) ? crancherCharge(avant.charge ?? null, t, sens) : (avant.charge ?? null);
     setDoneMap(prev => {
-      const m = prev[emplacement]?.[serie];
+      const m = prev[exerciseIdx]?.[setIdx];
       if (!m || m.statut !== "terminee") return prev;
-      return { ...prev, [emplacement]: { ...prev[emplacement], [serie]: { ...m, reps, charge } } };
+      return { ...prev, [exerciseIdx]: { ...prev[exerciseIdx], [setIdx]: { ...m, reps, charge } } };
     });
-    /* La nouvelle charge suit, tant que l'exercice n'a pas changé depuis. */
-    const pr = exercises[emplacement] as ExercicePrescrit | undefined;
-    const courant = pr ? exerciceCourant(pr, emplacement, remplacements) : null;
-    if (avant?.statut === "terminee" && avant.exercice && courant && avant.exercice.cle === courant.cle) {
-      setChargeCourante(c => ({ ...c, [emplacement]: charge }));
+    /* La nouvelle charge suit, tant que l’exercice n’a pas changé depuis. */
+    if (champ === "charge") {
+      const pr = exercises[exerciseIdx] as ExercicePrescrit | undefined;
+      const courant = pr ? exerciceCourant(pr, exerciseIdx, remplacements) : null;
+      if (avant.exercice && courant && avant.exercice.cle === courant.cle) setChargeCourante(c => ({ ...c, [exerciseIdx]: charge }));
     }
-    setCorrection(null);
   };
 
   /* ── R3 · Changer d'exercice (pour cette séance seulement) ──
@@ -1163,7 +1145,7 @@ export default function WorkoutGuideModal({
     if (!pr) return;
     setRemplacements(r => remplacer(pr, emplacement, r, par));
     setChargeCourante(c => ({ ...c, [emplacement]: null }));
-    setEditCharge(false); setEditReps(false); setFiche(null); setChanger(null);
+    setFiche(null); setChanger(null);
     if (pr.auto) { setAutoCountdown(pr.auto); setPrep(3); }
   };
 
@@ -1184,20 +1166,110 @@ export default function WorkoutGuideModal({
      temps de la lire, et reprend à la fermeture si c'est la fiche qui l'a
      arrêtée. */
   const pauseParFiche = useRef(false);
-  const ouvrirFiche = (exo: LibExercise) => {
+  /* La fiche du mouvement EN COURS (ouverte d'un appui long pendant
+     l'effort) porte « Changer de mouvement » et « Passer ce mouvement » :
+     ces deux gestes ont quitté l'écran du tunnel (Louis, 2026-12-03). */
+  const [ficheCourante, setFicheCourante] = useState(false);
+  const ouvrirFiche = (exo: LibExercise, courante = false) => {
     if (!paused && (phase === "resting" || (phase === "exercising" && isTimered))) {
       pauseParFiche.current = true;
       togglePause();
     }
+    setFicheCourante(courante);
     setFiche(exo);
   };
   const fermerFiche = () => {
     setFiche(null);
+    setFicheCourante(false);
     if (pauseParFiche.current) {
       pauseParFiche.current = false;
       if (paused) togglePause();
     }
   };
+
+  /* ══ LE TUNNEL SANS BOUTONS (maquette du 2026-12-03, GO de Louis le
+     2026-12-12). L'image est une télécommande : un toucher met en pause,
+     un appui long ouvre la fiche, glisser à gauche AVANCE, glisser à
+     droite REVIENT, glisser vers le bas SORT (le brouillon est gardé). Les
+     mêmes gestes au clavier : espace, flèches gauche et droite. ══ */
+
+  /** Glisser à gauche : la série faite, le chrono arrêté, le repos passé. */
+  const avancer = () => {
+    if (paused || choixOuvert) return;
+    if (phase === "resting") { setRestCountdown(0); return; }
+    if (phase !== "exercising" || !cur) return;
+    if (isTimered) {
+      if (prep > 0) { setPrep(0); return; }
+      /* Abréger n'est pas finir : on note la durée réellement tenue.
+         En HIIT, la marque posée sur l'effort survit au repos qui suit. */
+      const effort = isHiit ? (hiitSub === "work" ? HIIT_WORK - autoCountdown : null) : (cur.auto ?? 0) - autoCountdown;
+      if (!isHiit || hiitSub === "work") validationRef.current = { validation: "minuteur_abrege", dureeS: effort };
+      setAutoCountdown(0);
+      return;
+    }
+    /* Décision 1 : glisser à gauche vaut aussi « série faite ». */
+    completeSet("bouton");
+  };
+
+  /** Glisser à droite : l'étape d'avant, pour rattraper un geste de trop. */
+  const revenir = () => {
+    if (paused || choixOuvert) return;
+    const oublier = (e: number, s: number) => setDoneMap(m => {
+      const parSerie = { ...(m[e] ?? {}) };
+      delete parSerie[s];
+      return { ...m, [e]: parSerie };
+    });
+    /* Au repos : la série qu'on vient de marquer n'est plus faite, on y retourne. */
+    if (phase === "resting") { oublier(exerciseIdx, setIdx); entrerDans(exerciseIdx, setIdx); return; }
+    if (phase !== "exercising") return;
+    /* La série d'avant du même exercice, quand il se joue seul. */
+    if (!blocDe(exercises, exerciseIdx) && setIdx > 0) { oublier(exerciseIdx, setIdx - 1); entrerDans(exerciseIdx, setIdx - 1); return; }
+    if (pasPrecedent(exercises, doneMap as MarquesTours, exerciseIdx, setIdx)) revenirExercice();
+  };
+
+  /** Toucher l'image : la pause, ou la reprise. */
+  const toucherScene = () => { setApprendreGestes(false); togglePause(); };
+
+  /** « Terminer la séance », dans la pause seulement. Sans aucune série faite, on sort (brouillon gardé). */
+  const terminer = () => {
+    if (seriesConfirmees(doneMap) === 0) { quitter(); return; }
+    if (paused) togglePause();
+    setFiche(null); setChanger(null);
+    setPhase("done");
+  };
+
+  /* Glisser vers le bas : le tunnel suit le doigt, et sort au-delà du seuil.
+     Le style se pose directement sur l'élément : pas de rendu React à
+     chaque mouvement du doigt. */
+  const tunnelRef = useRef<HTMLDivElement>(null);
+  const tirerBas = (dy: number, fin: boolean) => {
+    const el = tunnelRef.current;
+    if (fin && dy >= SEUIL_SORTIR) { quitter(); return; }
+    if (!el) return;
+    el.style.transition = fin ? "transform 220ms ease-out, opacity 220ms ease-out" : "none";
+    el.style.transform = fin ? "" : `translateY(${dy * 0.6}px)`;
+    el.style.opacity = fin ? "" : String(1 - Math.min(0.35, dy / 600));
+  };
+
+  /* Au clavier (ordinateur) : espace = pause, flèches = avancer, revenir.
+     Les gestes se lisent dans une ref tenue à jour après chaque rendu. */
+  const gestesClavier = useRef({ avancer, revenir, toucherScene, bloque: false });
+  useEffect(() => { gestesClavier.current = { avancer, revenir, toucherScene, bloque: !!fiche || !!changer || introOuverte }; });
+  const clavierActif = (phase === "exercising" || phase === "resting") && !classique;
+  useEffect(() => {
+    if (!clavierActif) return;
+    const touche = (e: KeyboardEvent) => {
+      const g = gestesClavier.current;
+      const el = e.target as HTMLElement | null;
+      if (e.defaultPrevented || g.bloque || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(el.tagName) || el.getAttribute("role") === "spinbutton")) return;
+      if (e.key === " ") { e.preventDefault(); g.toucherScene(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); g.avancer(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); g.revenir(); }
+    };
+    window.addEventListener("keydown", touche);
+    return () => window.removeEventListener("keydown", touche);
+  }, [clavierActif]);
 
   /* L'écran reste allumé pendant la séance (maquette « Le tunnel ») : un
      repos ne doit pas laisser le téléphone se mettre en veille. Là où le
@@ -1309,7 +1381,6 @@ export default function WorkoutGuideModal({
   /* ── Start ── */
   /* La première séance du jour s'ouvre sur l'intro « Prêt ? » (IntroSeance) ;
      son 3-2-1 remplace celui du premier effort chronométré. */
-  const [introOuverte, setIntroOuverte] = useState(false);
   const lancerSeance = () => {
     if (user?.id && introDuJourAJouer(user.id, guide)) {
       noterIntroDuJour(user.id);
@@ -1326,8 +1397,12 @@ export default function WorkoutGuideModal({
     elapsedRef.current = 0; debutPasRef.current = 0;
     proprietaireRef.current = user?.id ?? null;
     setExerciseIdx(0); setSetIdx(0); setDoneMap({}); setPaused(false); setFiche(null);
-    setRemplacements({}); setChargeCourante({}); setCorrection(null); setEditCharge(false); setChanger(null);
-    setRepsSaisie(null); setEditReps(false);
+    setRemplacements({}); setChargeCourante({}); setCorrection(null); setChanger(null);
+    setRepsSaisie(null);
+    /* Décision 3 : la toute première séance, le Guide dit les deux gestes de l’image, une fois. */
+    const dire = gestesADire(user?.id);
+    if (dire) noterGestesDits(user?.id);
+    setApprendreGestes(dire);
     setPhase("exercising");
     const prep0 = sansDecompteRef.current ? 0 : 3;
     sansDecompteRef.current = false;
@@ -1356,7 +1431,6 @@ export default function WorkoutGuideModal({
 
   /* ── Timers ── */
   const autoTotal  = isHiit ? (hiitSub === "work" ? HIIT_WORK : HIIT_REST) : (cur?.auto ?? 0);
-  const add15      = () => { setRestTotal(t => t + 15); setRestCountdown(c => c + 15); };
 
   /* ── L'effort et le repos sont clairs depuis le 2026-10-18, la fin de
      séance depuis le 2026-10-22 : tout le tunnel l'est, quel que soit le thème. ── */
@@ -1423,7 +1497,8 @@ export default function WorkoutGuideModal({
             />
           </div>
         ) : tunnelActif ? (
-          <>
+          /* Le tunnel suit le doigt quand on le glisse vers le bas pour sortir. */
+          <div ref={tunnelRef} className="flex-1 min-h-0 flex flex-col">
             {/* ══ L'EN-TÊTE : les segments « stories » (teal = fait, violet =
                 en cours), le temps, le Guide, la pause, fermer ══ */}
             <div className="flex-shrink-0 px-4" style={{ paddingTop: "max(14px, env(safe-area-inset-top))" }}>
@@ -1450,32 +1525,14 @@ export default function WorkoutGuideModal({
                   );
                 })}
               </div>
-              <div className="flex items-center justify-between mt-3">
+              {/* Plus aucun bouton en haut (le tunnel sans boutons) : la pause
+                  se touche sur l'image, la sortie se glisse vers le bas, le
+                  Guide se touche dans sa phrase. Reste le temps écoulé. */}
+              <div className="flex items-center mt-3">
                 <span className="vy-nombre text-[13px] px-3 py-1.5 rounded-full"
                   style={{ color: CLAIR.t2, background: CLAIR.rond, border: `1px solid ${CLAIR.ligne}` }}>
                   {fmt(elapsed)}
                 </span>
-                <div className="flex items-center gap-2">
-                  {/* Raccourci discret vers le Guide : une question pendant l'effort */}
-                  <button onClick={() => openAssistant()}
-                    className="w-[34px] h-[34px] rounded-full flex items-center justify-center overflow-hidden cursor-pointer"
-                    style={{ background: "rgba(139,92,246,0.14)", border: "1px solid rgba(139,92,246,0.35)" }}
-                    aria-label="Poser une question au coach IA">
-                    {guide ? <MarqueAssistant guide={guide} px={28} /> : <AssistantSpark px={15} />}
-                  </button>
-                  <button onClick={togglePause}
-                    className="w-[34px] h-[34px] rounded-full flex items-center justify-center cursor-pointer"
-                    style={{ background: CLAIR.rond, border: `1px solid ${CLAIR.ligne}`, color: CLAIR.t2 }}
-                    aria-label={paused ? "Reprendre" : "Pause"}>
-                    {paused ? <Play size={14} strokeWidth={2} /> : <Pause size={14} strokeWidth={2} />}
-                  </button>
-                  <button onClick={quitter}
-                    className="w-[34px] h-[34px] rounded-full flex items-center justify-center cursor-pointer"
-                    style={{ background: CLAIR.rond, border: `1px solid ${CLAIR.ligne}`, color: CLAIR.t2 }}
-                    aria-label="Fermer">
-                    <X size={15} strokeWidth={2} />
-                  </button>
-                </div>
               </div>
             </div>
 
@@ -1492,7 +1549,6 @@ export default function WorkoutGuideModal({
               const exoScene = trouverExercice(nomScene);
               const enPrep = phase === "exercising" && isTimered && prep > 0;
               const chrono = phase === "exercising" && isTimered && !enPrep && autoTotal > 0 ? autoCountdown / autoTotal : null;
-              const changerOuvrable = phase === "exercising" && !enPrep && peutChanger(curPrescrit, setIdx);
               const coin = phase === "resting" ? (
                 ensuite ? (
                   <PastilleScene>
@@ -1508,22 +1564,11 @@ export default function WorkoutGuideModal({
                 ) : null
               ) : enPrep ? (
                 <PastilleScene>En position</PastilleScene>
-              ) : (
-                <>
-                  {isHiit && (
-                    <PastilleScene>
-                      <span style={{ color: hiitSub === "work" ? CLAIR.feuEncre : CLAIR.tealEncre }}>{hiitSub === "work" ? "Effort" : "Récupère"}</span>
-                    </PastilleScene>
-                  )}
-                  {/* R3 · « Changer » : seulement sur un exercice prescrit, tant
-                      qu'une série reste à faire (`peutChanger`). */}
-                  {changerOuvrable && (
-                    <PastilleScene onClick={() => setChanger({ emplacement: exerciseIdx, serie: setIdx, choisi: null })}>
-                      <ArrowLeftRight size={14} strokeWidth={2.4} style={{ color: CLAIR.exp }} aria-hidden="true" /> Changer
-                    </PastilleScene>
-                  )}
-                </>
-              );
+              ) : isHiit ? (
+                <PastilleScene>
+                  <span style={{ color: hiitSub === "work" ? CLAIR.feuEncre : CLAIR.tealEncre }}>{hiitSub === "work" ? "Effort" : "Récupère"}</span>
+                </PastilleScene>
+              ) : null;
               return (
                 <SceneTunnel
                   key={`${phase}-${nomScene}`}
@@ -1533,7 +1578,12 @@ export default function WorkoutGuideModal({
                   barre={enPrep ? 1 : chrono}
                   encreBarre={isHiit && hiitSub === "rest" ? "teal" : "feu"}
                   coin={coin}
-                  onOuvrir={exoScene ? () => ouvrirFiche(exoScene) : undefined}
+                  gestes={{
+                    onToucher: toucherScene,
+                    onAppuiLong: exoScene ? () => { setApprendreGestes(false); ouvrirFiche(exoScene, phase === "exercising"); } : undefined,
+                    onGlisser: (sens) => (sens === "gauche" ? avancer() : revenir()),
+                    onTirerBas: tirerBas,
+                  }}
                 />
               );
             })()}
@@ -1545,7 +1595,8 @@ export default function WorkoutGuideModal({
                 sur une ligne, consigne sur deux) : sans elle, la console du
                 repos, plus courte, faisait descendre la ligne de sol de 38 px
                 (18 en pause), et le personnage sautait d'un état à l'autre. ══ */}
-            <div className="flex-shrink-0 overflow-y-auto px-5 pt-3" style={{ minHeight: "min(210px, 32dvh)", maxHeight: "52dvh", scrollbarWidth: "none" }}>
+            <div className="flex-shrink-0 overflow-y-auto px-5 pt-3" style={{ minHeight: "min(210px, 32dvh)", maxHeight: "52dvh", scrollbarWidth: "none" }}
+              onClick={paused ? toucherScene : undefined}>
               {phase === "exercising" && cur && (
                 <div>
                   <p className="text-[13px] font-bold" style={{ color: CLAIR.exp }}>{reperes.titre}</p>
@@ -1577,32 +1628,23 @@ export default function WorkoutGuideModal({
                         )
                       ) : (
                         <div className="flex items-end gap-2.5">
-                          {/* R3 · tour 27 : sur une série prescrite, toucher le nombre
-                              règle les répétitions réellement faites AVANT « Fait ».
+                          {/* R3 · tour 27 : sur une série prescrite, on règle les
+                              répétitions réellement faites AVANT « Fait », en
+                              faisant glisser le nombre (le crayon n'existe plus).
                               La cible prescrite reste affichée et ne change pas. */}
                           {declare && repsCur !== null ? (
-                            editReps ? (
-                              <div className="flex items-center gap-2 py-2">
-                                <Compteur clair valeur={String(repsCur)}
-                                  onMoins={() => setRepsSaisie({ emplacement: exerciseIdx, serie: setIdx, reps: crancherReps(repsCur, -1) })}
-                                  onPlus={() => setRepsSaisie({ emplacement: exerciseIdx, serie: setIdx, reps: crancherReps(repsCur, 1) })} />
-                                <button type="button" onClick={() => setEditReps(false)}
-                                  className="ml-1 px-3.5 py-2 rounded-full text-[13px] font-bold cursor-pointer text-white"
-                                  style={{ background: "#8B5CF6" }}>
-                                  OK
-                                </button>
-                              </div>
-                            ) : (
-                              <button type="button" onClick={() => setEditReps(true)} className="inline-flex items-end gap-1.5 cursor-pointer"
-                                aria-label="Régler les répétitions faites">
-                                <span className="vy-nombre leading-none" style={{ fontSize: 80, fontWeight: 800, color: CLAIR.t0 }}>{repsCur}</span>
-                                <Pencil size={16} strokeWidth={2.2} style={{ color: CLAIR.exp, marginBottom: 10 }} />
-                              </button>
-                            )
+                            <ChiffreGlissant label="Répétitions faites" valeur={String(repsCur)}
+                              onCran={(sens) => setRepsSaisie((prev) => {
+                                const pos = { emplacement: exerciseIdx, serie: setIdx };
+                                const base = repsADeclarer(cibleCur, prev, pos) ?? repsCur;
+                                return { ...pos, reps: crancherReps(base, sens) };
+                              })}>
+                              <span className="vy-nombre leading-none" style={{ fontSize: 80, fontWeight: 800, color: CLAIR.t0 }}>{repsCur}</span>
+                            </ChiffreGlissant>
                           ) : (
                             <span className="vy-nombre leading-none" style={{ fontSize: String(repsHero).length > 4 ? 44 : 80, fontWeight: 800, color: CLAIR.t0 }}>{repsHero}</span>
                           )}
-                          {!editReps && (() => {
+                          {(() => {
                             /* R3 · la fourchette remplace le mot « répétitions » quand
                                la séance est prescrite ; elle ne demande aucune saisie. */
                             const f = declare ? libelleFourchette(curPrescrit?.prescription?.reps_min, curPrescrit?.prescription?.reps_max) : null;
@@ -1648,32 +1690,26 @@ export default function WorkoutGuideModal({
                     </div>
                   </div>
 
-                  {/* R3 · la charge, sous les répétitions, avec son crayon. Une
-                      charge inconnue reste inconnue : rien n'est inventé. R4 ·
-                      d'où vient la charge de départ, discrètement. */}
+                  {/* R3 · la charge, sous les répétitions : on la règle en la
+                      faisant glisser (le crayon n'existe plus). Une charge
+                      inconnue reste inconnue : rien n'est inventé. R4 · d'où
+                      vient la charge de départ, discrètement. */}
                   {!isTimered && reglable && (
                     <div className="mt-3 flex items-center gap-3 flex-wrap">
-                      {editCharge ? (
-                        <ReglageCharge
-                          clair
-                          valeur={chargeCur}
-                          type={typeCharge as TypeChargeReglable}
-                          onChange={(v) => setChargeCourante(c => ({ ...c, [exerciseIdx]: v }))}
-                          onFin={() => setEditCharge(false)}
-                        />
-                      ) : (
-                        <button onClick={() => setEditCharge(true)}
-                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full cursor-pointer"
-                          style={{ background: CLAIR.rond, border: `1px solid ${CLAIR.ligne}`, color: CLAIR.t1 }}
-                          aria-label="Modifier la charge">
-                          {/* Le visage du chiffre pour une charge, jamais pour le mot « Charge ». */}
-                          <span className={chargeCur === null ? "text-[16px]" : "vy-nombre text-[16px]"} style={{ fontWeight: 700 }}>
-                            {chargeCur === null ? "Charge ?" : libelleCharge(chargeCur, typeCharge as TypeChargeReglable)}
-                          </span>
-                          <Pencil size={13} strokeWidth={2.2} style={{ color: CLAIR.exp }} />
-                        </button>
-                      )}
-                      {departCur && !editCharge && (
+                      <ChiffreGlissant label="Charge"
+                        valeur={chargeCur === null ? "inconnue" : libelleCharge(chargeCur, typeCharge as TypeChargeReglable)}
+                        onCran={(sens) => setChargeCourante(c => ({
+                          ...c,
+                          [exerciseIdx]: crancherCharge(exerciseIdx in c ? c[exerciseIdx] : chargeCur, typeCharge as TypeChargeReglable, sens),
+                        }))}
+                        className="items-center px-3.5 py-2 rounded-full"
+                        style={{ background: CLAIR.rond, border: `1px solid ${CLAIR.ligne}`, color: CLAIR.t1 }}>
+                        {/* Le visage du chiffre pour une charge, jamais pour le mot « Charge ». */}
+                        <span className={chargeCur === null ? "text-[16px]" : "vy-nombre text-[16px]"} style={{ fontWeight: 700 }}>
+                          {chargeCur === null ? "Charge ?" : libelleCharge(chargeCur, typeCharge as TypeChargeReglable)}
+                        </span>
+                      </ChiffreGlissant>
+                      {departCur && (
                         <span className="flex flex-col text-[13px] leading-tight">
                           <span style={{ color: CLAIR.t3 }}>{departCur.origine === "acceptee" ? "Objectif accepté" : "La dernière fois"}</span>
                           {departCur.origine !== "acceptee" && (
@@ -1698,22 +1734,34 @@ export default function WorkoutGuideModal({
                       </span>
                       <p className="text-[16px] font-semibold" style={{ color: CLAIR.t1 }}>{guide ? voix(guide, "seance.pause") : "En pause"}</p>
                     </div>
+                  ) : apprendreGestes ? (
+                    /* Décision 3 : la toute première séance, une fois, les deux
+                       gestes de l'image. Aucune autre aide, jamais. */
+                    <button type="button" onClick={() => openAssistant()} className="flex gap-3 items-start mt-4 text-left cursor-pointer"
+                      aria-label={`${voix(guide, "seance.gestes")} Toucher pour parler au Guide.`}>
+                      <span className="flex-shrink-0 mt-0.5">
+                        {guide ? <VisageGuide guide={guide} etat="explain" size={30} /> : <AssistantSpark px={17} />}
+                      </span>
+                      <p className="text-[13px] leading-relaxed" style={{ color: CLAIR.t1 }}>{voix(guide, "seance.gestes")}</p>
+                    </button>
                   ) : reglable && chargeCur === null ? (
-                    <div className="flex gap-3 items-start mt-4">
+                    /* Décision 5 : le raccourci du Guide a quitté l'en-tête ;
+                       toucher sa phrase ouvre la conversation. */
+                    <button type="button" onClick={() => openAssistant()} className="flex gap-3 items-start mt-4 text-left cursor-pointer">
                       <span className="flex-shrink-0 mt-0.5">
                         {guide ? <VisageGuide guide={guide} etat="explain" size={30} /> : <AssistantSpark px={17} />}
                       </span>
                       <p className="text-[13px] leading-relaxed" style={{ color: CLAIR.t2 }}>
                         {voix(guide, "seance.charge.choisir", { reps: curPrescrit?.prescription?.reps_max ?? cibleCur ?? 12 })}
                       </p>
-                    </div>
+                    </button>
                   ) : cur.tip ? (
-                    <div className="flex gap-3 items-start mt-4">
+                    <button type="button" onClick={() => openAssistant()} className="flex gap-3 items-start mt-4 text-left cursor-pointer">
                       <span className="flex-shrink-0 mt-0.5">
                         {guide ? <VisageGuide guide={guide} etat="explain" size={30} /> : <AssistantSpark px={17} />}
                       </span>
                       <p className="text-[13px] leading-relaxed" style={{ color: CLAIR.t2 }}><b style={{ color: CLAIR.t0 }}>Le geste&nbsp;: </b>{cur.tip}</p>
-                    </div>
+                    </button>
                   ) : null}
                 </div>
               )}
@@ -1722,7 +1770,17 @@ export default function WorkoutGuideModal({
                 <div>
                   <p className="text-[13px] font-extrabold" style={{ color: CLAIR.feuEncre }}>Repos</p>
                   <div className="flex items-end gap-2.5 mt-1">
-                    <span className="vy-nombre leading-none" style={{ fontSize: 80, fontWeight: 800, color: CLAIR.t0 }}>{fmt(Math.max(0, restCountdown))}</span>
+                    {/* Le repos se règle en faisant glisser le chiffre, de 5 s en
+                        5 s (« + 15 s » n'existe plus). Pas en EMOM : la minute
+                        décide. Il ne descend jamais sous une seconde au doigt :
+                        pour passer le repos, on glisse l'image à gauche. */}
+                    <ChiffreGlissant label="Temps de repos" valeur={fmt(Math.max(0, restCountdown))} actif={(cur?.emom ?? 0) <= 0 && restCountdown > 0}
+                      onCran={(sens) => {
+                        setRestCountdown(c => Math.max(1, c + 5 * sens));
+                        if (sens > 0) setRestTotal(t => t + 5);
+                      }}>
+                      <span className="vy-nombre leading-none" style={{ fontSize: 80, fontWeight: 800, color: CLAIR.t0 }}>{fmt(Math.max(0, restCountdown))}</span>
+                    </ChiffreGlissant>
                     <span className="text-[13px] font-semibold mb-2" style={{ color: CLAIR.t3 }}>
                       {restCountdown <= 0 ? "terminé" : (cur?.emom ?? 0) > 0 ? "avant la minute suivante" : `sur ${fmt(restTotal)}`}
                     </span>
@@ -1738,52 +1796,32 @@ export default function WorkoutGuideModal({
                       }} />
                   </div>
 
-                  {/* R3 · ce qui vient d'être enregistré, et « Corriger ».
-                      Rien à remplir : sans y toucher, la série reste telle que
-                      le bouton l'a dite. */}
+                  {/* R3 · ce qui vient d’être enregistré. Rien à remplir : sans
+                      y toucher, la série reste telle que le geste l’a dite. Pour
+                      la corriger, on fait glisser ses chiffres (« Corriger » et
+                      son panneau n’existent plus). */}
                   {(() => {
                     const m = doneMap[exerciseIdx]?.[setIdx];
                     if (!declare || !m || m.statut !== "terminee" || typeof m.reps !== "number") return null;
                     const t = m.exercice?.chargeType ?? null;
-                    if (correction) {
-                      return (
-                        <div className="mt-4 rounded-2xl p-4" style={{ background: "rgba(255,255,255,0.72)", border: `1px solid ${CLAIR.ligne}` }}>
-                          <p className="text-[13px] font-bold mb-3" style={{ color: CLAIR.t0 }}>Série {correction.serie + 1} · {m.exercice?.nom ?? cur?.name}</p>
-                          <div className="flex items-center justify-between mb-2.5">
-                            <span className="text-[13px]" style={{ color: CLAIR.t2 }}>Répétitions</span>
-                            <Compteur
-                              clair
-                              valeur={String(correction.reps)}
-                              onMoins={() => setCorrection(c => c && { ...c, reps: crancherReps(c.reps, -1) })}
-                              onPlus={() => setCorrection(c => c && { ...c, reps: crancherReps(c.reps, 1) })}
-                            />
-                          </div>
-                          {chargeReglable(t) && (
-                            <div className="flex items-center justify-between">
-                              <span className="text-[13px]" style={{ color: CLAIR.t2 }}>Charge</span>
-                              <ReglageCharge clair valeur={correction.charge} type={t} onChange={(v) => setCorrection(c => c && { ...c, charge: v })} />
-                            </div>
-                          )}
-                          <div className="flex gap-2.5 mt-4">
-                            <button onClick={() => setCorrection(null)} className="flex-1 py-3 rounded-xl text-[13px] font-semibold cursor-pointer"
-                              style={{ color: CLAIR.t2, background: "rgba(26,32,44,0.05)" }}>Annuler</button>
-                            <button onClick={enregistrerCorrection} className="flex-[2] py-3 rounded-xl text-[13px] font-bold cursor-pointer text-white"
-                              style={{ background: "#8B5CF6" }}>
-                              {restCountdown <= 0 ? "Enregistrer et reprendre" : "Enregistrer"}
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    }
                     return (
-                      <div className="mt-4 flex items-center justify-between gap-3">
-                        <span className="flex items-center gap-2 text-[13px] font-semibold min-w-0" style={{ color: CLAIR.t1 }}>
-                          <Check size={14} strokeWidth={2.6} style={{ color: CLAIR.tealEncre, flexShrink: 0 }} />
-                          <span className="truncate">{libelleEnregistre(setIdx + 1, m.reps, m.charge ?? null, t)}</span>
-                        </span>
-                        <button onClick={ouvrirCorrection} className="text-[13px] font-semibold cursor-pointer flex-shrink-0" style={{ color: CLAIR.exp }}>
-                          Corriger
-                        </button>
+                      <div className="mt-4 flex items-center gap-2 text-[13px] font-semibold min-w-0 flex-wrap" style={{ color: CLAIR.t1 }}>
+                        <Check size={14} strokeWidth={2.6} style={{ color: CLAIR.tealEncre, flexShrink: 0 }} />
+                        <span>Série {setIdx + 1}&nbsp;:</span>
+                        <ChiffreGlissant label={`Répétitions de la série ${setIdx + 1}`} valeur={String(m.reps)} onCran={(sens) => corrigerSerie("reps", sens)}
+                          className="items-baseline gap-1 px-2 py-1 rounded-full" style={{ background: CLAIR.rond, border: `1px solid ${CLAIR.ligne}` }}>
+                          <span className="vy-nombre" style={{ fontWeight: 700 }}>{m.reps}</span>
+                          <span>{m.reps > 1 ? "répétitions" : "répétition"}</span>
+                        </ChiffreGlissant>
+                        {chargeReglable(t) && (
+                          <ChiffreGlissant label={`Charge de la série ${setIdx + 1}`} valeur={m.charge == null ? "inconnue" : libelleCharge(m.charge, t)}
+                            onCran={(sens) => corrigerSerie("charge", sens)}
+                            className="items-baseline px-2 py-1 rounded-full" style={{ background: CLAIR.rond, border: `1px solid ${CLAIR.ligne}` }}>
+                            <span className={m.charge == null ? "" : "vy-nombre"} style={{ fontWeight: 700 }}>
+                              {m.charge == null ? "Charge ?" : libelleCharge(m.charge, t)}
+                            </span>
+                          </ChiffreGlissant>
+                        )}
                       </div>
                     );
                   })()}
@@ -1802,70 +1840,41 @@ export default function WorkoutGuideModal({
                       : cleRepos(exerciseIdx, setIdx, cur?.sets ?? 1, exercises.length);
                     const etat = cle === "seance.repos.fin" ? "encourage" : "explain";
                     return (
-                      <div className="flex gap-3 items-center mt-4">
+                      <button type="button" onClick={() => openAssistant()} className="flex gap-3 items-center mt-4 text-left cursor-pointer">
                         <span className="flex-shrink-0">
                           {guide ? <VisageGuide guide={guide} etat={etat} size={30} /> : <AssistantSpark px={16} />}
                         </span>
                         <p className="text-[13px] leading-relaxed" style={{ color: CLAIR.t2 }}>{voix(guide, cle)}</p>
-                      </div>
+                      </button>
                     );
                   })()}
                 </div>
               )}
             </div>
 
-            {/* ══ LE PIED : le bouton d'action, toujours violet, toujours au
-                même endroit. Au repos, les deux gestes du repos prennent sa
-                place ; en pause, « Reprendre ». ══ */}
+            {/* ══ LE PIED (le tunnel sans boutons). Un seul bouton reste,
+                pendant une série comptée en répétitions : l’app ne peut pas
+                deviner quand elle est finie (décision 2). Au chrono et au
+                repos, rien : tout part et s’arrête seul, et l’on avance en
+                glissant l’image à gauche. En pause, « Terminer la séance »,
+                comme sur l’Apple Watch : c’est là qu’arrive en premier
+                quelqu’un qui cherche la sortie. La hauteur du pied ne change
+                pas d’un état à l’autre : la scène ne saute pas. ══ */}
             <div className="flex-shrink-0 px-5 pt-3" style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}>
-              {paused ? (
-                <motion.button whileTap={{ scale: 0.97 }} onClick={togglePause}
-                  className="w-full h-[58px] rounded-[22px] flex items-center justify-center gap-2 font-extrabold text-[16px] cursor-pointer text-white"
-                  style={{ background: "#8B5CF6", boxShadow: "none" }}>
-                  <Play size={16} fill="#fff" aria-hidden="true" /> Reprendre
-                </motion.button>
-              ) : phase === "resting" ? (
-                <div className="flex gap-2.5 h-[58px]">
-                  <button onClick={add15} className="flex-1 rounded-[22px] text-[16px] font-bold cursor-pointer"
-                    style={{ color: CLAIR.t1, background: CLAIR.rond, border: `1px solid ${CLAIR.ligne}` }}>
-                    + 15&nbsp;s
+              <div className="h-[58px] flex items-center justify-center">
+                {paused ? (
+                  <button type="button" onClick={terminer} className="text-[16px] font-bold cursor-pointer px-4 py-3" style={{ color: CLAIR.t1 }}>
+                    {seriesConfirmees(doneMap) > 0 ? "Terminer la séance" : "Quitter la séance"}
                   </button>
-                  <button onClick={() => setRestCountdown(0)} className="flex-[2] rounded-[22px] text-[16px] font-bold cursor-pointer"
-                    style={{ color: CLAIR.t1, background: CLAIR.rond, border: `1px solid ${CLAIR.ligne}` }}>
-                    Passer le repos
-                  </button>
-                </div>
-              ) : phase === "exercising" && !isTimered ? (
-                <motion.button whileTap={{ scale: 0.97 }} onClick={() => completeSet("bouton")}
-                  className="w-full h-[58px] rounded-[22px] flex items-center justify-center gap-2 font-extrabold text-[16px] cursor-pointer text-white"
-                  style={{ background: "#8B5CF6", boxShadow: "none" }}
-                >
-                  {/* R3 · le bouton dit ce qui sera enregistré. */}
-                  {declare && repsCur !== null ? libelleFait(repsCur, chargeCur, typeCharge) : "Série terminée ✓"}
-                </motion.button>
-              ) : (
-                <motion.button whileTap={{ scale: 0.97 }} onClick={() => {
-                    /* Abréger n'est pas finir : on note la durée réellement tenue.
-                       En HIIT, la marque posée sur l'effort survit au repos qui suit. */
-                    const effort = isHiit ? (hiitSub === "work" ? HIIT_WORK - autoCountdown : null) : (cur?.auto ?? 0) - autoCountdown;
-                    if (!isHiit || hiitSub === "work") validationRef.current = { validation: "minuteur_abrege", dureeS: effort };
-                    setAutoCountdown(0);
-                  }}
-                  className="w-full h-[58px] rounded-[22px] flex items-center justify-center gap-2 font-extrabold text-[16px] cursor-pointer text-white"
-                  style={{ background: "#8B5CF6", boxShadow: "none" }}
-                >
-                  {isHiit && hiitSub === "work" ? "Passer l’effort" : "Valider ✓"}
-                </motion.button>
-              )}
-              {/* Les deux gestes de navigation, sous le bouton ; leur ligne garde
-                  sa place au repos, pour que rien ne saute d'un état à l'autre. */}
-              <div className="min-h-[40px] mt-1">
-                {phase === "exercising" && !paused && (
-                  <NavExercice
-                    precedent={pasPrecedent(exercises, doneMap as MarquesTours, exerciseIdx, setIdx) ? revenirExercice : null}
-                    suivant={resteApres(exercises, exerciseIdx, setIdx) ? passerExercice : null}
-                  />
-                )}
+                ) : phase === "exercising" && !isTimered ? (
+                  <motion.button whileTap={{ scale: 0.97 }} onClick={() => completeSet("bouton")}
+                    className="w-full h-[58px] rounded-[22px] flex items-center justify-center gap-2 font-extrabold text-[16px] cursor-pointer text-white"
+                    style={{ background: "#8B5CF6", boxShadow: "none" }}
+                  >
+                    {/* R3 · le bouton dit ce qui sera enregistré. */}
+                    {declare && repsCur !== null ? libelleFait(repsCur, chargeCur, typeCharge) : "Série terminée ✓"}
+                  </motion.button>
+                ) : null}
               </div>
             </div>
 
@@ -1933,7 +1942,7 @@ export default function WorkoutGuideModal({
                   })(),
                   document.body,
                 )}
-          </>
+          </div>
         ) : (
           <>
         {/* ══ Contenu ══ */}
@@ -2346,11 +2355,29 @@ export default function WorkoutGuideModal({
         <AnimatePresence>
           {fiche && (
             <ExerciseDetailSheet exo={fiche} onClose={fermerFiche} action={
-              <motion.button whileTap={{ scale: 0.97 }} onClick={fermerFiche}
-                className="w-full py-3.5 rounded-2xl text-[16px] font-bold cursor-pointer text-white"
-                style={{ background: "#8B5CF6", boxShadow: "none" }}>
-                {phase === "intro" ? "Fermer" : "Revenir à la séance"}
-              </motion.button>
+              <div className="flex flex-col items-stretch">
+                <motion.button whileTap={{ scale: 0.97 }} onClick={fermerFiche}
+                  className="w-full py-3.5 rounded-2xl text-[16px] font-bold cursor-pointer text-white"
+                  style={{ background: "#8B5CF6", boxShadow: "none" }}>
+                  {phase === "intro" ? "Fermer" : "Revenir à la séance"}
+                </motion.button>
+                {/* Le tunnel sans boutons : changer ou passer le mouvement en
+                    cours se fait ici, dans sa fiche, jamais sur l'écran de
+                    l'effort. R3 · « Changer » seulement sur un exercice
+                    prescrit, tant qu'une série reste à faire (`peutChanger`). */}
+                {ficheCourante && phase === "exercising" && !(isTimered && prep > 0) && peutChanger(curPrescrit, setIdx) && (
+                  <button type="button" className="py-3 text-[16px] font-semibold cursor-pointer" style={{ color: "#6D4BD6" }}
+                    onClick={() => { fermerFiche(); setChanger({ emplacement: exerciseIdx, serie: setIdx, choisi: null }); }}>
+                    Changer de mouvement
+                  </button>
+                )}
+                {ficheCourante && phase === "exercising" && resteApres(exercises, exerciseIdx, setIdx) && (
+                  <button type="button" className="py-3 text-[16px] font-semibold cursor-pointer" style={{ color: "#6B6580" }}
+                    onClick={() => { fermerFiche(); passerExercice(); }}>
+                    Passer ce mouvement
+                  </button>
+                )}
+              </div>
             } />
           )}
         </AnimatePresence>,

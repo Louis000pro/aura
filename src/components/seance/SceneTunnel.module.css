@@ -56,18 +56,25 @@
   background: radial-gradient(circle, rgba(139, 92, 246, 0.16), transparent 62%);
 }
 
-/* Toute la scène s'ouvre sur la fiche ; l'invitation du haut le dit. */
-.ouvrir {
+/* La scène entière se touche : un toucher met en pause, un appui long
+   ouvre la fiche, un glissement avance, revient ou sort. Rien ne
+   l’annonce (Louis, 2026-12-03). Le doigt ne sélectionne rien et ne
+   déclenche pas le menu du téléphone. */
+.toucher {
   position: absolute;
   inset: 0;
   z-index: 1;
-  cursor: pointer;
   border-radius: 26px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
 }
-.ouvrir:focus-visible { outline: 2px solid #8B5CF6; outline-offset: 2px; }
+.toucher:focus-visible { outline: 2px solid #8B5CF6; outline-offset: 2px; }
 
-/* La rangée du haut laisse passer le doigt jusqu'à la scène, sauf sur
-   les pastilles (« Changer » est un bouton). */
+/* La rangée du haut laisse passer le doigt jusqu’à la scène. */
 .haut {
   position: absolute;
   top: 2px;
@@ -83,19 +90,6 @@
   display: flex;
   gap: 6px;
   min-width: 0;
-  pointer-events: auto;
-}
-/* Une action secondaire : de l'encre, sans surface à elle. */
-.agrandir {
-  margin-left: auto;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 8px 4px;
-  color: #6D4BD6;
-  font-size: 13px;
-  font-weight: 700;
 }
 
 .pastille {
@@ -148,8 +142,16 @@ button.pastille { cursor: pointer; }
   background: rgba(26, 20, 48, 0.2);
   display: flex;
   align-items: center;
+  flex-direction: column;
   justify-content: center;
+  gap: 12px;
   pointer-events: none;
+}
+.reprendre {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 1px 8px rgba(11, 7, 20, 0.45);
 }
 .rondPause {
   width: 76px;

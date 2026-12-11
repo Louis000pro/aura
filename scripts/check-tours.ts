@@ -300,9 +300,21 @@ function jouee(exos: readonly ExoTour[]): number {
   verdict("une nouvelle séance repart à zéro", /elapsedRef\.current = 0; debutPasRef\.current = 0;/.test(modal));
   verdict("l’effort affiche les répétitions de la série (pyramides)", /const repsTexte = cur \? repsDeLaSerie\(cur, setIdx\)/.test(modal));
   verdict("« Au programme » annonce les blocs et leurs doses", modal.includes("enTeteDuBloc(exercises, bloc)") && modal.includes("doseDe(ex, !!bloc || emomSeul)"));
-  verdict("les flèches de navigation suivent l’ordre du jeu",
-    modal.includes("precedent={pasPrecedent(exercises, doneMap as MarquesTours, exerciseIdx, setIdx) ? revenirExercice : null}")
-    && modal.includes("suivant={resteApres(exercises, exerciseIdx, setIdx) ? passerExercice : null}"));
+  /* Le tunnel sans boutons (2026-12-12) : glisser à droite revient, et
+     « Passer ce mouvement » vit dans la fiche du mouvement en cours. */
+  verdict("revenir et passer suivent l’ordre du jeu",
+    /const revenir = \(\) => \{[\s\S]{0,900}if \(pasPrecedent\(exercises, doneMap as MarquesTours, exerciseIdx, setIdx\)\) revenirExercice\(\);/.test(modal)
+    && /resteApres\(exercises, exerciseIdx, setIdx\) && \([\s\S]{0,300}passerExercice\(\)/.test(modal));
+  const scene = lire("src/components/seance/SceneTunnel.tsx").replace(/\/\*[\s\S]*?\*\//g, "");
+  verdict("tunnel sans boutons · toucher l’image = pause, appui long = fiche",
+    modal.includes("onToucher: toucherScene") && /onAppuiLong: exoScene \? \(\) => \{[^}]*ouvrirFiche\(exoScene/.test(modal)
+    && !scene.includes("onOuvrir") && !scene.includes("Voir en grand"));
+  verdict("tunnel sans boutons · glisser à gauche vaut « série faite »", /const avancer = \(\) => \{[\s\S]{0,900}completeSet\("bouton"\);\s*\};/.test(modal));
+  verdict("tunnel sans boutons · plus de pause, de croix ni de Guide en haut, plus de crayons ni de « + 15 s »",
+    !modal.includes("NavExercice") && !modal.includes("Pencil") && !modal.includes("add15")
+    && !modal.includes("Passer le repos") && !modal.includes("Poser une question au coach IA") && !modal.includes("MarqueAssistant"));
+  verdict("tunnel sans boutons · « Terminer la séance » vit dans la pause", /paused \? \(\s*<button type="button" onClick=\{terminer\}/.test(modal));
+  verdict("tunnel sans boutons · la phrase des gestes une seule fois", modal.includes("gestesADire(user?.id)") && lire("src/lib/guides.ts").includes(`"seance.gestes": {`));
   verdict("la règle d’ordre ne vit plus dans le lecteur", !/function premiereOuverte|const premiereOuverte/.test(modal));
   verdict("la fin d’un tour a sa phrase du Guide", /prochain\.s > setIdx\) return "seance\.repos\.tour"/.test(modal)
     && lire("src/lib/guides.ts").includes(`"seance.repos.tour": {`));

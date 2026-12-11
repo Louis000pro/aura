@@ -182,22 +182,33 @@ propriété non accélérée dans les mêmes images clés. Restent à trancher a
 Louis : les pastilles floutées des cartes du catalogue, et le compilateur
 React (coupé). Aucun SQL. Pas vu sur un vrai téléphone.
 
-## Le tunnel sans boutons, EN MAQUETTE — 2026-12-03
+## Le tunnel sans boutons, codé le 2026-12-12
 
-Louis : toucher l'image du tunnel ouvrait la fiche au lieu de mettre en pause
-(toute la scène est un bouton, `SceneTunnel.tsx`), puis « le moins de boutons
-possible », « par la découverte et l'intuition », comme Apple. Diaporama guidé
-avec un téléphone qui marche (https://claude.ai/artifact/URndSbMrzvtHVC3Y8yY7Mu).
-**Tranché par Louis** : un toucher sur l'image = pause ou reprise, un appui long
-= la fiche ; pas de bouton parasite, pas d'aide visible, on découvre en
-tâtonnant. **Proposé** : glisser à gauche = avancer (série faite, chrono arrêté,
-repos passé), à droite = revenir, glisser un chiffre pour le régler (répétitions,
-charge, repos, correction), glisser vers le bas = sortir (brouillon gardé),
-toucher la phrase du Guide = la conversation ; « Terminer la séance » seulement
-en pause ; « Changer » et « Passer ce mouvement » dans la fiche. Un seul bouton
-reste, pendant une série comptée. 9 cibles aujourd'hui pendant une série, 1
-après, 0 au chrono et au repos. Cinq décisions à la dernière diapositive.
-**Rien n'est codé, GO attendu.**
+Louis : toucher l'image du tunnel ouvrait la fiche au lieu de mettre en pause,
+puis « le moins de boutons possible », « par la découverte et l'intuition »,
+comme Apple. Maquette guidée (https://claude.ai/artifact/URndSbMrzvtHVC3Y8yY7Mu),
+GO le 2026-12-12 avec les cinq recommandations. **Les gestes** (`SceneTunnel.tsx`,
+seuils dans `lib/gestesTunnel.ts`) : toucher l'image = pause ou reprise, appui
+long (450 ms) = la fiche, glisser à gauche = avancer (série faite, chrono arrêté,
+3-2-1 sauté, repos passé), à droite = revenir (au repos, la série tout juste
+marquée redevient à faire), vers le bas = sortir sans confirmation (brouillon
+gardé). Au clavier : espace, flèches. **Les chiffres se règlent au doigt**
+(`ChiffreGlissant`, un cran tous les 16 px, flèches haut et bas) : répétitions,
+charge, repos (5 s par cran, jamais en EMOM), et la série enregistrée pendant le
+repos. ⚠️ **Plus aucun bouton** en haut (pause, croix, Guide), ni « Voir en
+grand », « Changer » sur la scène, crayons, « + 15 s », « Passer le repos »,
+« Valider », « Exercice précédent / Passer l'exercice » ; le panneau
+« Corriger » n'existe plus (`correction` reste à `null`, une reprise n'en
+restaure aucune). Un seul bouton reste, pendant une série comptée. La pause
+montre « Touche pour reprendre » et « Terminer la séance » (« Quitter » sans
+série faite). « Changer de mouvement » et « Passer ce mouvement » vivent dans la
+fiche du mouvement en cours. La phrase du Guide ouvre la conversation. À la
+toute première séance, une fois, le Guide dit les deux gestes de l'image
+(`seance.gestes`, repère sur l'appareil) ; aucune autre aide. `check:tours`
+tient ces règles. Aucun SQL. Vu sur une page d'essai (supprimée) à 375 px :
+pause, glisser, repos réglé, retour, fiche, sortie, terminer, clavier. **Pas vu
+sur un vrai téléphone**, ni le réglage d'une séance prescrite (charge,
+répétitions déclarées).
 
 ## Vaiiya sans ombres, EN MAQUETTE — 2026-11-29
 
