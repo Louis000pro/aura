@@ -1,4 +1,5 @@
-import { resolveGuide, pickGenre, frameSrc, type Genre } from "@/lib/exerciseGuides";
+import { animationDe, resolveGuide } from "@/lib/exerciseGuides";
+import type { GuideId } from "@/lib/guides";
 
 /* ════════════════════════════════════════════════════════════════════
    L'ANIMATION D'UN EXERCICE SUR UNE PAGE PUBLIQUE
@@ -28,9 +29,8 @@ import { resolveGuide, pickGenre, frameSrc, type Genre } from "@/lib/exerciseGui
       d'une fiche doit se charger avant tout le reste.
 
    Le composant interne n'est donc pas modifié : ces deux-là ne font pas
-   le même travail. Ce qu'ils partagent, ils le partagent vraiment, à la
-   source : `resolveGuide` (la règle nom → sprite) et `frameSrc` (la
-   forme du chemin). Aucun chemin d'image n'est réécrit ici.
+   le même travail. `animationDe` fournit les mêmes images, dans le même
+   ordre et au même rythme, quel que soit le composant qui les affiche.
 
    Sans règle d'animation, on ne rend RIEN plutôt qu'une image hors
    sujet. C'est la règle verrouillée du tunnel, et elle vaut d'autant
@@ -42,6 +42,7 @@ export default function AnimationExercice({
   nom,
   taille,
   label,
+  guideId,
   priorite = false,
   className = "",
 }: {
@@ -53,28 +54,30 @@ export default function AnimationExercice({
   taille: number | string;
   /** Ce que l'animation montre, pour qui ne la voit pas. */
   label: string;
+  /** Le Guide choisi explicitement pour cette démonstration publique. */
+  guideId?: GuideId;
   /** Le héros de la fiche, et lui seul. */
   priorite?: boolean;
   className?: string;
 }) {
-  const guide = resolveGuide(nom);
-  if (!guide) return null;
-
-  const g: Genre = pickGenre(guide);
+  const animation = animationDe(nom, guideId);
+  if (!animation) return null;
+  const { poses, ordre, tempo } = animation;
+  const duree = ordre.length * tempo;
 
   return (
     <div
       className={`vy-anim ${className}`}
-      data-poses={guide.frames}
+      data-poses={ordre.length}
       role="img"
       aria-label={label}
       style={{ width: taille, height: taille }}
     >
-      {Array.from({ length: guide.frames }).map((_, i) => (
+      {ordre.map((pose, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={i}
-          src={frameSrc(guide, g, i)}
+          src={poses[pose]}
           alt=""
           width={1024}
           height={1024}
@@ -93,25 +96,25 @@ export default function AnimationExercice({
              navigateur, pas déduits.
 
              1. L'ORDRE. Un délai négatif AVANCE l'animation, il ne la
-                retarde pas. Décaler la pose i de -i × 0,9 s la place donc
+                retarde pas. Décaler la pose i de -i × tempo la place donc
                 plus loin dans son cycle que la pose précédente, et un
                 mouvement à trois poses se joue 1, 3, 2 : sur un développé
                 couché, la poussée passe avant la descente. Pour que la
-                pose i prenne la main à i × 0,9 s, il faut au contraire la
-                RETARDER de i × 0,9 s.
+                pose i prenne la main à i × tempo, il faut au contraire la
+                RETARDER de i × tempo.
 
              2. LE PREMIER TOUR. Un délai franchement positif laisse la
                 pose suivante à l'arrêt pendant que la précédente s'efface :
                 au tout premier passage, le personnage s'estompe dans le
                 vide avant que la suite n'apparaisse d'un coup.
 
-             D'où `(i - poses) × 0,9` : le même décalage que le retard
+             D'où `i × tempo - durée` : le même décalage que le retard
              voulu, moins un cycle entier. Comme l'animation boucle, une
              période complète ne change rien au régime établi, mais le
              délai devient négatif, donc toutes les poses tournent déjà à
              la première image et les fondus se croisent dès la première
              transition. */
-          style={{ animationDelay: `${(i - guide.frames) * 0.9}s` }}
+          style={{ animationDelay: `${i * tempo - duree}ms`, animationDuration: `${duree}ms` }}
         />
       ))}
     </div>

@@ -42,7 +42,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import AnimationExercice from "@/components/exercices/AnimationExercice";
-import { frameSrc, pickGenre, resolveGuide } from "@/lib/exerciseGuides";
+import { animationDe } from "@/lib/exerciseGuides";
 import { RANGS } from "@/lib/aura";
 import { PRENOM_GUIDE, roleGuide, voix, type GuideId } from "@/lib/guides";
 import { PLANS, formatPrice } from "@/lib/plans";
@@ -233,6 +233,10 @@ const FRISE = [
   "Soulevé de terre classique", "Hip thrust", "Rowing barre", "Mountain climbers", "Élévations latérales",
 ];
 
+function guideDeVitrine(index: number): GuideId {
+  return index % 2 === 0 ? "sasha" : "nora";
+}
+
 /* ⚠️ Les consignes sont celles de `EXERCISE_LIBRARY`, mot pour mot : elles sont
    recopiées ici pour ne pas envoyer toute la bibliothèque à chaque visiteur, et
    `check:vitrine` refuse la moindre différence. */
@@ -252,25 +256,25 @@ const VEDETTES = [
 ];
 
 /** Une silhouette de la frise : la pose du milieu, celle où le geste se lit. */
-function Silhouette({ nom }: { nom: string }) {
-  const guide = resolveGuide(nom);
-  if (!guide) return null;
+function Silhouette({ nom, guideId }: { nom: string; guideId: GuideId }) {
+  const animation = animationDe(nom, guideId);
+  if (!animation) return null;
+  const pose = animation.poses[Math.floor(animation.poses.length / 2)];
   return (
-    <i className={s.silhouette} style={{ "--img": `url(${frameSrc(guide, pickGenre(guide), Math.floor(guide.frames / 2))})` } as CSSProperties} />
+    <i className={s.silhouette} style={{ "--img": `url(${pose})` } as CSSProperties} />
   );
 }
 
-/** Les poses en grand. Chacune s'allume d'un coup puis laisse une trace qui
-    s'éteint : le geste se lit comme une chronophotographie. */
-function Poses({ nom, label }: { nom: string; label: string }) {
-  const guide = resolveGuide(nom);
-  if (!guide) return null;
-  const genre = pickGenre(guide);
+/** Les poses en grand, jouées en aller-retour comme pendant la séance. */
+function Poses({ nom, label, guideId }: { nom: string; label: string; guideId: GuideId }) {
+  const animation = animationDe(nom, guideId);
+  if (!animation) return null;
+  const { poses, ordre } = animation;
   return (
-    <div className={s.poses} data-n={guide.frames} style={{ "--n": guide.frames } as CSSProperties} role="img" aria-label={label}>
-      {Array.from({ length: guide.frames }).map((_, i) => (
+    <div className={s.poses} data-n={ordre.length} style={{ "--n": ordre.length } as CSSProperties} role="img" aria-label={label}>
+      {ordre.map((pose, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={i} src={frameSrc(guide, genre, i)} alt="" width={1024} height={1024} loading="lazy" decoding="async"
+        <img key={i} src={poses[pose]} alt="" width={1024} height={1024} loading="lazy" decoding="async"
           style={{ "--i": i } as CSSProperties} />
       ))}
     </div>
@@ -284,7 +288,7 @@ function Mouvements({ chiffres }: { chiffres: ChiffresPublics }) {
         <div className={s.friseRail} style={{ "--n": FRISE.length } as CSSProperties}>
           {[0, 1].map((copie) => (
             <div key={copie} className={s.friseMoitie}>
-              {FRISE.map((n) => <Silhouette key={n} nom={n} />)}
+              {FRISE.map((n, i) => <Silhouette key={n} nom={n} guideId={guideDeVitrine(i)} />)}
             </div>
           ))}
         </div>
@@ -303,7 +307,7 @@ function Mouvements({ chiffres }: { chiffres: ChiffresPublics }) {
             {VEDETTES.map((v, i) => (
               <figure key={v.nom} className={`${s.vedette} ${i === 0 ? s.on : ""}`} data-vedette>
                 <span className={s.motFond} style={{ "--l": v.l } as CSSProperties} aria-hidden>{v.mot}</span>
-                <Poses nom={v.nom} label={`${v.nom}, pose après pose`} />
+                <Poses nom={v.nom} label={`${v.nom}, pose après pose`} guideId={guideDeVitrine(i)} />
                 <i className={s.sol} aria-hidden />
                 <figcaption>
                   <b>{v.nom}</b>
@@ -354,7 +358,9 @@ function PieceSeance() {
   return (
     <div className={s.piece} data-piece="seance">
       <div className={s.piecePoses}>
-        {MOUVEMENTS_PROPOSES.map((n) => <div key={n}><AnimationExercice nom={n} taille="100%" label={n} /></div>)}
+        {MOUVEMENTS_PROPOSES.map((n, i) => (
+          <div key={n}><AnimationExercice nom={n} taille="100%" label={n} guideId={guideDeVitrine(i)} /></div>
+        ))}
       </div>
       <div className={s.pieceLigne}><b>Haut du corps</b><span className="vy-nombre">30 min</span></div>
       <div className={s.pieceBouton} data-bouton>On y va</div>
@@ -740,7 +746,7 @@ function ToutRelie() {
           <div className={`${s.objet} ${s.oSeance}`} data-objet="seance">
             <b>Ta séance</b>
             <small>Terminée</small>
-            <div className={s.oImage}><AnimationExercice nom="Kettlebell swing" taille="100%" label="Une séance en cours" /></div>
+            <div className={s.oImage}><AnimationExercice nom="Kettlebell swing" taille="100%" label="Une séance en cours" guideId="sasha" /></div>
           </div>
           <div className={`${s.objet} ${s.oRepas}`} data-objet="repas">
             <b>Ton repas</b>
