@@ -64,7 +64,8 @@ verifie("le lendemain : numéro suivant", numeroJour(new Date(2026, 11, 12, 1)) 
 const modal = fs.readFileSync("src/components/WorkoutGuideModal.tsx", "utf8");
 const scene = fs.readFileSync("src/components/seance/SceneTunnel.tsx", "utf8");
 verifie("le lecteur choisit le décor une fois, au lancement", /useState\(\(\) => new Date\(\)\)/.test(modal) && /decorDeSeance\(/.test(modal) && /decor=\{decorSeance\}/.test(modal));
-verifie("jamais de décor derrière l'ancien démonstrateur", /decor && anim\?\.ombre/.test(scene));
+verifie("jamais de décor derrière l'ancien démonstrateur", /avecDecor = !!decor && !!anim\?\.ombre/.test(scene) && /\{avecDecor && decor &&/.test(scene));
+verifie("le décor part du haut du tunnel, au-dessus de la scène", /--dessus/.test(scene) && /relative flex-1 min-h-0 flex flex-col/.test(modal) && /relative z-\[2\] flex-shrink-0/.test(modal));
 
 console.log(`\n${ok} contrôles passent, ${ko} échouent.`);
 if (ko) process.exit(1);

@@ -6,10 +6,18 @@
    veux le tout clair »).
 
    Le personnage-guide joue le geste en grand, sur le fond clair du tunnel.
-   Il passait de 158 px de haut dans une boîte de 176 px, sur un fond noir
-   qui mangeait le legging bleu nuit et les cheveux : il prend désormais
-   toute la hauteur de la scène. Toucher la scène ouvre la fiche du
-   mouvement, qui remplace la démo YouTube.
+
+   ⭐ LA SCÈNE EST UNE TÉLÉCOMMANDE, SANS BOUTON (Louis, 2026-12-03,
+   maquette « Le tunnel sans boutons », GO le 2026-12-12). Avant, toute la
+   scène était un bouton qui ouvrait la fiche : on ne pouvait pas mettre en
+   pause en touchant l'écran. Désormais :
+   - un toucher = pause, puis reprise ;
+   - un appui long (450 ms, sans bouger) = la fiche du mouvement ;
+   - glisser vers la gauche = avancer, vers la droite = revenir ;
+   - glisser vers le bas = sortir (le brouillon est gardé).
+   ⚠️ Aucune aide visible (Louis : « pas de boutons parasites », on
+   découvre en tâtonnant) : ni « Voir en grand », ni anneau qui se remplit.
+   Une petite vibration confirme l'appui long là où le téléphone le permet.
 
    ⚠️ LA SCÈNE NE CHANGE PAS DE PLACE d'un état à l'autre : l'effort, le
    3-2-1, le repos et la pause montrent leur contenu dans le même cadre.
@@ -20,13 +28,31 @@
    l'animation repart de la première pose à chaque changement.
    ───────────────────────────────────────────────────────────────────── */
 
-import { useEffect, useState } from "react";
-import { Maximize2, Pause } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Pause } from "lucide-react";
 import { useAnimationGuide } from "@/hooks/useAnimationGuide";
 import { cheminDecor, type DecorBase } from "@/lib/decorsTunnel";
+import { DUREE_APPUI_LONG, SEUIL_GLISSER, SEUIL_MOUVEMENT } from "@/lib/gestesTunnel";
 import styles from "./SceneTunnel.module.css";
 
-export default function SceneTunnel({ nom, fige = false, enPause = false, barre = null, encreBarre = "feu", coin, onOuvrir, decor = null }: {
+export type GestesScene = {
+  /** Un toucher : la pause, ou la reprise. */
+  onToucher?: () => void;
+  /** Un appui long : la fiche du mouvement. Absent : rien ne s'ouvre. */
+  onAppuiLong?: () => void;
+  /** Un glissement de côté : « gauche » avance, « droite » revient. */
+  onGlisser?: (sens: "gauche" | "droite") => void;
+  /** Le glissement vers le bas, suivi au doigt (`fin` au lâcher). */
+  onTirerBas?: (dy: number, fin: boolean) => void;
+};
+
+function vibrer(ms: number) {
+  if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+    try { navigator.vibrate(ms); } catch { /* ignore */ }
+  }
+}
+
+export default function SceneTunnel({ nom, fige = false, enPause = false, barre = null, encreBarre = "feu", coin, gestes, decor = null }: {
   nom: string;
   /** La première pose, immobile : la position de départ. */
   fige?: boolean;
@@ -35,10 +61,9 @@ export default function SceneTunnel({ nom, fige = false, enPause = false, barre 
   /** Ce qui reste du chrono, de 0 à 1, au pied du personnage. `null` : pas de chrono. */
   barre?: number | null;
   encreBarre?: "feu" | "teal";
-  /** La pastille du coin haut gauche (« En position », « Ensuite », « Changer »). */
+  /** La pastille du coin haut gauche (« En position », « Ensuite »). Elle informe, elle ne se touche pas. */
   coin?: React.ReactNode;
-  /** Ouvre la fiche du mouvement. Absent : la scène ne s'ouvre pas. */
-  onOuvrir?: () => void;
+  gestes?: GestesScene;
   /** Le décor de la séance (decorsTunnel.ts) : seulement derrière les poses de Nora et Sasha. */
   decor?: DecorBase | null;
 }) {
@@ -53,19 +78,53 @@ export default function SceneTunnel({ nom, fige = false, enPause = false, barre 
   }, [anime, anim?.tempo]);
   const pose = anim && anime ? anim.ordre[tic % anim.ordre.length] : 0;
 
+  /* ── Les gestes. Un seul doigt suivi à la fois ; l'axe se décide au
+     premier déplacement franc, et ne change plus jusqu'au lâcher. ── */
+  const persoRef = useRef<HTMLDivElement>(null);
+  const geste = useRef<{
+    id: number; x0: number; y0: number; t0: number;
+    axe: "h" | "bas" | "haut" | null; long: boolean; minuteur: ReturnType<typeof setTimeout> | null;
+  } | null>(null);
+  useEffect(() => () => { if (geste.current?.minuteur) clearTimeout(geste.current.minuteur); }, []);
+
+  /** Le personnage suit le doigt de côté, un peu, puis revient. */
+  const suivre = (dx: number | null) => {
+    const el = persoRef.current;
+    if (!el) return;
+    el.style.transition = dx === null ? "transform 220ms ease-out" : "none";
+    el.style.translate = dx === null ? "" : `${Math.max(-60, Math.min(60, dx * 0.35))}px 0`;
+  };
+
+  /* Le décor part du haut du tunnel, derrière le temps et les segments : on mesure
+     la place au-dessus de la scène (son parent est positionné). */
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const [dessus, setDessus] = useState(0);
+  const avecDecor = !!decor && !!anim?.ombre;
+  useEffect(() => {
+    const el = sceneRef.current;
+    if (!avecDecor || !el) return;
+    const mesurer = () => setDessus(el.offsetTop);
+    mesurer();
+    const ro = new ResizeObserver(mesurer);
+    ro.observe(el);
+    if (el.offsetParent) ro.observe(el.offsetParent);
+    return () => ro.disconnect();
+  }, [avecDecor]);
+
   return (
-    <div className={styles.scene}>
-      {/* Le décor, en hauteur : le tunnel est une colonne, sur ordinateur aussi (448 px).
-          Son sol se pose sur la ligne des pieds et il s'efface dans le blanc juste dessous
-          (decorsTunnel.ts). Jamais derrière l'ancien démonstrateur, dessiné pour le fond clair. */}
-      {decor && anim?.ombre && (
+    <div ref={sceneRef} className={styles.scene} style={avecDecor ? ({ "--dessus": `${dessus}px` } as React.CSSProperties) : undefined}>
+      {/* Le décor, en hauteur (le tunnel est une colonne, sur ordinateur aussi) : il prend
+          tout le haut du tunnel, bord à bord, pose son sol sur la ligne des pieds et
+          s’efface dans le blanc juste dessous (maquette des décors, écran 1). Jamais
+          derrière l’ancien démonstrateur, dessiné pour le fond clair. */}
+      {avecDecor && decor && (
         <div className={styles.decor} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cheminDecor(decor)} alt="" decoding="async" className={styles.decorImage} />
+          <img src={cheminDecor(decor)} alt="" decoding="async" draggable={false} className={styles.decorImage} />
         </div>
       )}
-      <div className={styles.perso} aria-hidden="true">
-        {/* Les poses de Nora et Sasha portent leur ombre de contact : on n'en ajoute pas une seconde. */}
+      <div ref={persoRef} className={styles.perso} aria-hidden="true">
+        {/* Les poses de Nora et Sasha portent leur ombre de contact : on n’en ajoute pas une seconde. */}
         {!anim?.ombre && <span className={styles.ombre} />}
         {anim ? anim.poses.map((src, i) => (
           // eslint-disable-next-line @next/next/no-img-element
@@ -74,27 +133,79 @@ export default function SceneTunnel({ nom, fige = false, enPause = false, barre 
             src={src}
             alt=""
             decoding="async"
+            draggable={false}
             className={styles.pose}
             style={{ opacity: i === pose ? 1 : 0 }}
           />
         )) : <span className={styles.halo} />}
       </div>
 
-      {onOuvrir && (
-        <button type="button" className={styles.ouvrir} onClick={onOuvrir} aria-label={`Voir la fiche : ${nom}`} />
+      {gestes && (
+        <div
+          role="button"
+          tabIndex={0}
+          className={styles.toucher}
+          aria-label={enPause ? `Reprendre la séance. Appui long : la fiche de ${nom}` : `Mettre en pause. Appui long : la fiche de ${nom}`}
+          onContextMenu={(e) => e.preventDefault()}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); gestes.onToucher?.(); }
+          }}
+          onPointerDown={(e) => {
+            if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+            try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* pointeur déjà relâché */ }
+            const g = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: Date.now(), axe: null, long: false, minuteur: null } as NonNullable<typeof geste.current>;
+            if (gestes.onAppuiLong) {
+              g.minuteur = setTimeout(() => {
+                if (geste.current !== g || g.axe) return;
+                g.long = true;
+                vibrer(15);
+                gestes.onAppuiLong?.();
+              }, DUREE_APPUI_LONG);
+            }
+            geste.current = g;
+          }}
+          onPointerMove={(e) => {
+            const g = geste.current;
+            if (!g || g.id !== e.pointerId || g.long) return;
+            const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+            if (!g.axe) {
+              if (Math.hypot(dx, dy) < SEUIL_MOUVEMENT) return;
+              if (g.minuteur) { clearTimeout(g.minuteur); g.minuteur = null; }
+              g.axe = Math.abs(dx) > Math.abs(dy) ? "h" : dy > 0 ? "bas" : "haut";
+            }
+            if (g.axe === "h" && gestes.onGlisser) suivre(dx);
+            else if (g.axe === "bas") gestes.onTirerBas?.(Math.max(0, dy), false);
+          }}
+          onPointerUp={(e) => {
+            const g = geste.current;
+            if (!g || g.id !== e.pointerId) return;
+            geste.current = null;
+            if (g.minuteur) clearTimeout(g.minuteur);
+            if (g.long) return;
+            const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+            if (!g.axe) { gestes.onToucher?.(); return; }
+            if (g.axe === "h") {
+              suivre(null);
+              /* Un geste vif compte aussi, même court. */
+              const vif = Date.now() - g.t0 < 250 && Math.abs(dx) > SEUIL_GLISSER / 2;
+              if (Math.abs(dx) >= SEUIL_GLISSER || vif) gestes.onGlisser?.(dx < 0 ? "gauche" : "droite");
+            } else if (g.axe === "bas") gestes.onTirerBas?.(Math.max(0, dy), true);
+          }}
+          onPointerCancel={() => {
+            const g = geste.current;
+            geste.current = null;
+            if (g?.minuteur) clearTimeout(g.minuteur);
+            if (g?.axe === "h") suivre(null);
+            if (g?.axe === "bas") gestes.onTirerBas?.(0, true);
+          }}
+        />
       )}
 
-      {/* La rangée du haut : l'état à gauche, l'invitation à droite. ⚠️ Pas
-          dans un coin du bas : un mouvement au sol (pompes, gainage) touche
-          les deux bords du canevas, et l'icône lui mangeait les pieds. */}
-      {(coin || onOuvrir) && (
+      {/* La rangée du haut : l'état, à gauche. Elle ne se touche pas : le
+          doigt passe au travers jusqu'à la scène. */}
+      {coin && (
         <div className={styles.haut}>
-          {coin && <div className={styles.coin}>{coin}</div>}
-          {onOuvrir && (
-            <span className={styles.agrandir} aria-hidden="true">
-              <Maximize2 size={13} strokeWidth={2.4} />Voir en grand
-            </span>
-          )}
+          <div className={styles.coin}>{coin}</div>
         </div>
       )}
 
@@ -107,17 +218,14 @@ export default function SceneTunnel({ nom, fige = false, enPause = false, barre 
       {enPause && (
         <div className={styles.voile} aria-hidden="true">
           <span className={styles.rondPause}><Pause size={28} strokeWidth={2} /></span>
+          <span className={styles.reprendre}>Touche pour reprendre</span>
         </div>
       )}
     </div>
   );
 }
 
-/** Une pastille de verre posée sur la scène. */
-export function PastilleScene({ children, onClick, label }: { children: React.ReactNode; onClick?: () => void; label?: string }) {
-  return onClick ? (
-    <button type="button" className={styles.pastille} onClick={onClick} aria-label={label}>{children}</button>
-  ) : (
-    <span className={styles.pastille}>{children}</span>
-  );
+/** Une pastille de verre posée sur la scène. Elle informe : elle ne se touche pas. */
+export function PastilleScene({ children }: { children: React.ReactNode }) {
+  return <span className={styles.pastille}>{children}</span>;
 }

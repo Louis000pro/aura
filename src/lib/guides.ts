@@ -898,6 +898,12 @@ const REPLIQUES = {
   },
   /* Le tunnel est en pause : le Guide attend, et c'est le seul moment de la
      séance où il n'a rien à demander ni à expliquer. */
+  /* Le tunnel sans boutons (Louis, 2026-12-03) : à la toute première
+     séance, une seule fois, le Guide dit les deux gestes de l'image. On
+     découvre le reste en tâtonnant. */
+  "seance.gestes": {
+    commun: "Touche l’image pour faire une pause. Reste appuyé dessus pour voir le mouvement en détail.",
+  },
   "seance.pause": {
     commun: "En pause. Reprends quand tu veux.",
     nora:   "En pause. Reprends quand tu le sens, rien ne presse.",
