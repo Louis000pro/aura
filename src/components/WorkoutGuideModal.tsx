@@ -1600,10 +1600,9 @@ export default function WorkoutGuideModal({
                   <span className="flex-1 text-center vy-nombre text-white" style={{ fontSize: 34, lineHeight: 1, fontWeight: 800, textShadow: "0 1px 10px rgba(28,20,48,.35)" }}>
                     {fmt(elapsed)}
                   </span>
-                  <button type="button" onClick={toucherScene} aria-pressed={paused}
-                    className="h-11 pl-3 pr-4 rounded-full inline-flex items-center gap-2 text-[16px] font-bold cursor-pointer" style={VERRE}>
+                  <button type="button" onClick={toucherScene} aria-label={paused ? "Reprendre" : "Pause"}
+                    className="w-11 h-11 rounded-full flex items-center justify-center cursor-pointer" style={VERRE}>
                     {paused ? <Play size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" /> : <Pause size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" />}
-                    {paused ? "Reprendre" : "Pause"}
                   </button>
                 </div>
               </div>
