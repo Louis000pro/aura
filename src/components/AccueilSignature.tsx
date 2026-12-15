@@ -1,9 +1,12 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
-import { VisageGuide } from "@/components/AssistantMark";
+import NotificationBell from "@/components/NotificationBell";
+import { AvatarRang, PhotoRonde } from "@/components/rang/IdentiteRang";
+import { useRangMemorise } from "@/lib/celebrationRang";
+import { cosmetiquesDuRang } from "@/lib/aura";
 import BoosterQuotidien from "@/components/accueil/BoosterQuotidien";
 import MaJournee from "@/components/accueil/MaJournee";
 import { useAuth } from "@/context/AuthContext";
@@ -163,7 +166,7 @@ export default function AccueilSignature({
 
   return (
     <div className={styles.home}>
-      <Entree guide={guide} greeting={greeting} pseudo={pseudo} moment={moment} motNonLu={motNonLu} onOuvrirMot={ouvrirMot} reduce={!!reduce} />
+      <EnteteAccueil guide={guide} greeting={greeting} pseudo={pseudo} onNavigate={onNavigate} motNonLu={motNonLu} onOuvrirMot={ouvrirMot} />
 
       {heros}
 
@@ -232,90 +235,55 @@ export default function AccueilSignature({
   );
 }
 
-/* ── ① L'ENTRÉE ───────────────────────────────────────────────────────
-   Le visage de Nora ou de Sasha, et « Bonsoir, Louis » sur une ligne.
-
-   ⚠️ LE VISAGE EST TOUJOURS LÀ, MÊME QUAND LE GUIDE SE TAIT. Il a existé
-   une version où il n'apparaissait qu'avec une phrase : le Guide
-   disparaissait alors de l'écran le plus ouvert de l'app la plupart des
-   jours, ce qui est exactement l'inverse de « quelqu'un t'accompagne ».
-   C'est la PHRASE qui est conditionnelle, pas la présence.
-
-   ⚠️ LES DEUX LIGNES DE TITRE DE 33 px SONT PARTIES, PAS LE PSEUDO. Le
-   bonjour occupait 88 px en tête d'écran et faisait concurrence au héros,
-   qui est ce que la page doit commander. Le pseudo garde son dégradé.
-
-   ⚠️ TOUTE LA ZONE OUVRE LE VRAI ASSISTANT, et jamais un second chat.
-   `useAssistant().open()` est la feuille globale, celle de l'étincelle ✦ :
-   il n'y a qu'une conversation dans Vaiiya. Aucun prefill n'est envoyé,
-   parce qu'un prefill est un message que l'UTILISATEUR est censé avoir
-   écrit : en poser un ici ferait dire à quelqu'un une phrase qu'il n'a
-   pas choisie. */
-function Entree({
-  guide,
-  greeting,
-  pseudo,
-  moment,
-  motNonLu,
-  onOuvrirMot,
-  reduce,
-}: {
+/** Les trois cibles restent indépendantes pendant le défilement. */
+export function EnteteAccueil({guide, greeting, pseudo, onNavigate, motNonLu, onOuvrirMot}: {
   guide: GuideRef;
   greeting: string;
   pseudo: string;
-  moment: MomentAccueil | null;
-  /** Le mot du jour attend d'être lu : la pastille, et le geste l'ouvre. */
-  motNonLu: boolean;
-  onOuvrirMot: () => void;
-  reduce: boolean;
+  onNavigate: (path: string) => void;
+  motNonLu?: boolean;
+  onOuvrirMot?: () => void;
 }) {
+  const { user } = useAuth();
   const { open } = useGestesAssistant();
-
-  /* ⭐ LE MOT DU JOUR (Louis, 2026-10-17) : tant qu'il n'est pas lu, une
-     pastille sur le visage et « Sasha t'a laissé un mot » sous le bonjour,
-     comme un message qui attend. La phrase du Guide pour l'accueil n'est
-     plus écrite ici : elle ouvre le mot. Une fois lu, l'entrée redevient
-     la porte de la conversation. */
+  const monRang = useRangMemorise(user?.id);
+  const cadreAccueil = monRang ? cosmetiquesDuRang(monRang.id) : null;
   return (
-    <motion.button
-      type="button"
-      className={styles.entree}
-      data-parle={motNonLu ? "" : undefined}
-      onClick={() => (motNonLu ? onOuvrirMot() : open())}
-      aria-label={motNonLu ? "Lire le mot du jour de ton Guide" : "Parler à ton Guide"}
-      initial={reduce ? false : { opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: "easeOut" }}
-    >
-      {/* Sans Guide résolu (choix pas fait, SQL pas collé, hors ligne),
-          `VisageGuide` rend l'étincelle ✦ : la zone reste, et elle ouvre
-          la même conversation. */}
-      <span className={styles.visage}>
-        <VisageGuide guide={guide} etat={moment?.etat ?? "welcome"} size={motNonLu ? 40 : 34} />
-        {motNonLu && (
-          <motion.span
-            className={styles.pastille}
-            aria-hidden="true"
-            initial={reduce ? false : { scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.4, type: "spring", stiffness: 420, damping: 18 }}
-          >
-            1
-          </motion.span>
-        )}
-      </span>
-      <span className={styles.entreeTxt}>
-        <span className={styles.salut}>
-          {greeting}, <b className={styles.pseudo}>{pseudo}</b>
-        </span>
+    <header className={styles.entete}>
+      {user && (
+        <button type="button" onClick={() => onNavigate("/profil")} aria-label="Mon profil"
+          data-tour-anchor="nav-profil"
+          className={`${cadreAccueil?.cadre ? "p-[4px]" : "vy-verre p-[4px]"} relative shrink-0 rounded-full active:opacity-80 transition-opacity`}>
+          {/* Dès l'Argent, le cadre du rang remplace le rond de verre : deux
+              anneaux autour d'une photo de 38 px, c'en serait un de trop. */}
+          {cadreAccueil?.cadre ? (
+            <AvatarRang cosmetiques={cadreAccueil} size={36}>
+              <PhotoRonde avatarUrl={user.avatar} pseudo={user.pseudo ?? ""} />
+            </AvatarRang>
+          ) : user.avatar ? (
+            <Image src={user.avatar} alt="" width={36} height={36}
+              className="h-9 w-9 rounded-full object-cover" unoptimized />
+          ) : (
+            <div className="flex h-9 w-9 items-center justify-center rounded-full text-[13px] font-bold text-white"
+              style={{ background: "#8B5CF6" }}>
+              {(user.pseudo ?? "?").charAt(0).toUpperCase()}
+            </div>
+          )}
+        </button>
+      )}
+      <button type="button" className={styles.entree}
+        onClick={() => motNonLu && onOuvrirMot ? onOuvrirMot() : open()}
+        aria-label={greeting + ", " + pseudo + (motNonLu ? " — Lire le mot du jour" : " — Parler à ton Guide")}>
+        <span className={styles.salut}>{greeting}, <b className={styles.pseudo}>{pseudo}</b></span>
         {motNonLu && (
           <span className={styles.motNonLu}>
-            {guide ? `${PRENOM_GUIDE[guide]} t’a laissé un mot` : "Ton mot du jour est arrivé"}
+            {guide ? PRENOM_GUIDE[guide] + " t’a laissé un mot" : "Ton mot du jour est arrivé"}
             <ChevronRight size={14} strokeWidth={2.6} aria-hidden="true" />
           </span>
         )}
-      </span>
-    </motion.button>
+      </button>
+      {user && <div className="vy-verre rounded-full shrink-0"><NotificationBell side="top" /></div>}
+    </header>
   );
 }
 

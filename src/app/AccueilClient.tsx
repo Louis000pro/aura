@@ -11,7 +11,7 @@ import type { ResumeAvis } from "@/lib/avisTypes";
 import type { QuestionAccueil } from "@/lib/questionsAccueil";
 import { useAuth } from "@/context/AuthContext";
 import { createClient } from "@/lib/supabase";
-import AccueilSignature from "@/components/AccueilSignature";
+import AccueilSignature, { EnteteAccueil } from "@/components/AccueilSignature";
 import HeroJournee from "@/components/entrainement/HeroJournee";
 import { SeanceInterrompueAccueil } from "@/components/entrainement/SeanceInterrompue";
 import { calculerAura, etatDepuisExp, type EtatAura } from "@/lib/aura";
@@ -339,7 +339,6 @@ function Dashboard() {
       <div
         className="mx-auto w-full max-w-2xl px-4 flex flex-col gap-4"
         style={{
-          paddingTop: "calc(env(safe-area-inset-top) + 62px)",
           paddingBottom: "calc(96px + env(safe-area-inset-bottom))",
         }}
       >
@@ -347,12 +346,15 @@ function Dashboard() {
             sait pas encore (`null`), on ne montre rien plutôt que de faire
             clignoter l'accueil habituel puis le bienvenue. */}
         {premierAccueil.afficher === true && user ? (
+          <>
+          <EnteteAccueil greeting={greeting} pseudo={user.pseudo ?? user.name ?? ""} guide={guide} onNavigate={path => router.push(path)} />
           <PremierAccueil
             userId={user.id}
             pseudo={user.pseudo ?? user.name ?? ""}
             guide={guide}
             onFermer={premierAccueil.fermer}
           />
+          </>
         ) : premierAccueil.afficher !== true && (
         <RevelationAccueil
           pret={heroPret && missionsLues && relaisLu && etatGuide !== "chargement" && premierAccueil.afficher === false}
@@ -446,7 +448,7 @@ export default function AccueilClient({ chiffres, avis, questions }: { chiffres:
       {isLoading && (
         <div className="accueil-attente">
           <div className="fixed inset-0 md:left-[88px] overflow-hidden" style={{ background: "var(--page-bg)" }}>
-            <div className="mx-auto w-full max-w-2xl px-4" style={{ paddingTop: "calc(env(safe-area-inset-top) + 62px)" }}>
+            <div className="mx-auto w-full max-w-2xl px-4" style={{ paddingTop: "calc(env(safe-area-inset-top) + 10px)" }}>
               <SqueletteAccueil />
             </div>
           </div>
