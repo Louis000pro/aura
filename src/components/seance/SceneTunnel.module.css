@@ -196,13 +196,13 @@
 }
 
 /* Le salon et la salle au format carré placent le tapis à 83 % de la hauteur. */
-.scene:is([data-decor="salon"], [data-decor="salle"]) .decorImage {
+.scene:is([data-decor="salon"], [data-decor="salonsoir"], [data-decor="salle"]) .decorImage {
   --h: max(calc(var(--pieds) / 0.83), calc(100cqw + 20px));
   width: var(--h);
   top: calc(var(--pieds) - var(--h) * 0.83);
 }
 
-.scene:is([data-decor="salon"], [data-decor="salle"]) .perso {
+.scene:is([data-decor="salon"], [data-decor="salonsoir"], [data-decor="salle"]) .perso {
   transform-origin: 50% 94.9%;
   transform: translateX(-50%) scale(1.1);
 }

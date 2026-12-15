@@ -10,8 +10,7 @@
      En salle : la salle avant 11 h, la salle ou le loft (en alternance) dans
        la journée, la salle le soir après 18 h.
      Haltères à la maison : le garage, à toute heure.
-     À la maison : la chambre avant 11 h, le salon dans la journée, le salon
-       le soir après 18 h.
+     À la maison : la chambre avant 11 h, le même appartement LED ensuite.
 
    Le lieu vient des réglages d'entraînement, l'heure du téléphone au
    lancement. Les 14 décors à gagner attendent leur règle de déblocage.
@@ -78,6 +77,8 @@ export function decorDeSeance(c: ContexteDecor): DecorBase {
 /** Le chemin d'un décor, version en hauteur (2:3). Le tunnel est une colonne, sur
     ordinateur aussi (448 px) : la version en largeur y perdrait ce qui dit le lieu. */
 export function cheminDecor(id: DecorBase): string {
+  // Les deux créneaux partagent le même fichier, y compris dans le cache de la PWA.
+  if (id === "salon" || id === "salonsoir") return "/entrainement/decors/v1/salon.webp?v=led";
   return `/entrainement/decors/v1/${id}.webp`;
 }
 

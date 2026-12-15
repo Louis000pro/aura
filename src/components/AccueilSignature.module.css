@@ -21,16 +21,26 @@
 }
 
 .entete {
-  position: sticky;
+  position: fixed;
+  left: 0;
+  right: 0;
+  max-width: 42rem;
   top: 0;
   z-index: 40;
   display: flex;
   align-items: center;
   gap: 11px;
-  margin: 0 -1rem;
+  margin: 0 auto;
   padding: calc(env(safe-area-inset-top, 0px) + 10px) 1rem 10px;
   background: var(--page-bg);
   background-size: 100% 100dvh;
+}
+@media (min-width: 768px) {
+  .entete { left: 88px; }
+}
+.reserveEntete {
+  flex: none;
+  height: calc(env(safe-area-inset-top, 0px) + 66px);
 }
 .entree {
   flex: 1;

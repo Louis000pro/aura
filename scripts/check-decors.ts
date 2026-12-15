@@ -1,7 +1,7 @@
 // Banc des décors du tunnel (2026-12-11).
 // node --experimental-strip-types --disable-warning=ExperimentalWarning --import ./scripts/check-ia-alias.mjs scripts/check-decors.ts
 import fs from "node:fs";
-import { DECORS_BASE, SEANCES_DEHORS, SEANCES_VOYAGE, decorDeSeance, numeroJour, type ContexteDecor } from "@/lib/decorsTunnel";
+import { cheminDecor, DECORS_BASE, SEANCES_DEHORS, SEANCES_VOYAGE, decorDeSeance, numeroJour, type ContexteDecor } from "@/lib/decorsTunnel";
 import { workoutSessions } from "@/lib/catalogueSeances";
 
 let ok = 0, ko = 0;
@@ -15,6 +15,7 @@ verifie("maison à 10 h 59 : la chambre", d({ heure: 10 }) === "chambre");
 verifie("maison à 11 h : le salon", d({ heure: 11 }) === "salon");
 verifie("maison à 17 h : le salon", d({ heure: 17 }) === "salon");
 verifie("maison à 18 h : le salon le soir", d({ heure: 18 }) === "salonsoir");
+verifie("Le salon LED reste identique de 11 h à minuit", Array.from({length: 13}, (_, i) => cheminDecor(d({heure: i + 11}))).every(url => url === cheminDecor("salon") && url.includes("/salon.webp")));
 verifie("maison sans lieu connu : la maison", d({ lieu: null }) === "salon");
 verifie("haltères à la maison : le garage, matin", d({ equip: "halteres", heure: 7 }) === "garage");
 verifie("haltères à la maison : le garage, soir", d({ equip: "halteres", heure: 21 }) === "garage");

@@ -249,6 +249,8 @@ export function EnteteAccueil({guide, greeting, pseudo, onNavigate, motNonLu, on
   const monRang = useRangMemorise(user?.id);
   const cadreAccueil = monRang ? cosmetiquesDuRang(monRang.id) : null;
   return (
+    <>
+    <div aria-hidden="true" className={styles.reserveEntete} />
     <header className={styles.entete}>
       {user && (
         <button type="button" onClick={() => onNavigate("/profil")} aria-label="Mon profil"
@@ -284,6 +286,7 @@ export function EnteteAccueil({guide, greeting, pseudo, onNavigate, motNonLu, on
       </button>
       {user && <div className="vy-verre rounded-full shrink-0"><NotificationBell side="top" /></div>}
     </header>
+    </>
   );
 }
 
