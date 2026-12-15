@@ -31,7 +31,7 @@ function Carte({ def, photo, premium, enCours, onOuvrir }: { def: DefParcours; p
       className="relative flex-shrink-0 block text-left p-0 border-none cursor-pointer overflow-hidden"
       aria-label={`Le programme ${def.titre}${enCours ? ", en cours" : ""}`}
       style={{ width: "min(292px, 76vw)", aspectRatio: "292 / 368", borderRadius: "var(--r-affiche)", background: "#2A2438", scrollSnapAlign: "start", boxShadow: "none" }}>
-      <Photo img={photo} pos="50% 18%" style={{ position: "absolute", inset: 0 }} />
+      <Photo img={photo} sizes="(max-width: 384px) 200vw, 768px" pos="50% 18%" style={{ position: "absolute", inset: 0 }} />
       <span aria-hidden className="absolute inset-x-0 bottom-0" style={{ height: "62%", background: "linear-gradient(180deg, rgba(14,10,24,0) 0%, rgba(14,10,24,0.55) 45%, rgba(14,10,24,0.9) 100%)" }} />
       <span className="absolute flex gap-1.5" style={{ left: 14, top: 14 }}>
         {enCours && (

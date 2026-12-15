@@ -108,6 +108,9 @@ function CoinPhoto({ verrou, titre, onGerer }: { verrou: boolean; titre: string;
 
 const ariaDe = (s: SeanceCarte, verrou: boolean) => (verrou ? `${s.title}, réservé à Vaiiya+` : `Lancer : ${s.title}`);
 
+/* Les illustrations paysage atteignent 2,1:1. En mode cover, la largeur
+   utile avant recadrage vaut la hauteur de la carte multipliée par ce ratio.
+   sizes indique cette largeur au navigateur, qui applique la densité écran. */
 /** La carte d'une grille de deux : photo, nom, durée. */
 export function CarteGrille<S extends SeanceCarte>({ seance, img, verrou, onOuvrir, onGerer }: Commun<S> & { onGerer?: (s: S) => void }) {
   const premium = seance.access === "premium";
@@ -116,7 +119,7 @@ export function CarteGrille<S extends SeanceCarte>({ seance, img, verrou, onOuvr
       <motion.button whileTap={{ scale: 0.97 }} onClick={() => onOuvrir(seance)}
         className="block w-full text-left p-0 border-none bg-transparent cursor-pointer" aria-label={ariaDe(seance, verrou)}>
         <CadrePhoto premium={premium} rayon="var(--r-bloc)" style={{ aspectRatio: "4 / 5" }}>
-          <Photo img={img} pos="center 22%" style={{ position: "absolute", inset: 0 }} />
+          <Photo img={img} pos="center 22%" sizes="(max-width: 640px) 128vw, 820px" style={{ position: "absolute", inset: 0 }} />
         </CadrePhoto>
         <p className="text-[16px] font-semibold leading-[1.25] mt-2" style={{
           color: "var(--text-0)", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
@@ -142,7 +145,7 @@ export function GrandeCarte<S extends SeanceCarte>({ seance, img, verrou, onOuvr
       <motion.button whileTap={{ scale: 0.98 }} onClick={() => onOuvrir(seance)}
         className="block w-full text-left p-0 border-none bg-transparent cursor-pointer" aria-label={ariaDe(seance, verrou)}>
         <CadrePhoto premium={premium} rayon="var(--r-affiche)" bande={30} style={{ aspectRatio: "15 / 19" }}>
-          <Photo img={img} pos="center 22%" style={{ position: "absolute", inset: 0 }} />
+          <Photo img={img} pos="center 22%" sizes="(max-width: 384px) 205vw, 790px" style={{ position: "absolute", inset: 0 }} />
           <div className="absolute inset-x-0 bottom-0 px-4 pb-4 pt-20" style={{ background: "var(--voile-affiche)", forcedColorAdjust: "none" }}>
             <p className="text-[26px] font-bold leading-[1.1] text-white" style={{ fontVariationSettings: "'wdth' 108", textShadow: "none" }}>
               {seance.title}
@@ -180,7 +183,7 @@ export function CarteRail<S extends SeanceCarte>({ seance, img, verrou, onOuvrir
       className="relative flex-shrink-0 block text-left p-0 border-none bg-transparent cursor-pointer"
       style={{ width: 128, scrollSnapAlign: "start" }} aria-label={ariaDe(seance, verrou)}>
       <CadrePhoto premium={premium} rayon="var(--r-bloc)" bande={24} style={{ height: 164 }}>
-        <Photo img={img} pos="center 22%" style={{ position: "absolute", inset: 0 }} />
+        <Photo img={img} pos="center 22%" sizes="344px" style={{ position: "absolute", inset: 0 }} />
         {verrou && <Cadenas />}
       </CadrePhoto>
       <p className="text-[13px] font-semibold leading-[1.3] mt-2" style={{
@@ -207,7 +210,7 @@ export function LigneSeance<S extends SeanceCarte>({ seance, img, verrou, onOuvr
       <span className="relative flex-shrink-0 block" style={{
         width: w, height: h, borderRadius: 12, padding: premium ? 2 : 0, background: premium ? PREMIUM_CADRE : undefined,
       }}>
-        <Photo img={img} pos="center 22%" style={{ position: "absolute", inset: premium ? 2 : 0, borderRadius: premium ? 10 : 12 }} />
+        <Photo img={img} pos="center 22%" sizes="168px" style={{ position: "absolute", inset: premium ? 2 : 0, borderRadius: premium ? 10 : 12 }} />
       </span>
       <span className="flex-1 min-w-0">
         <span className="block text-[16px] font-semibold leading-[1.25] truncate" style={{ color: "var(--text-0)" }}>{seance.title}</span>

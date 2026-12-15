@@ -525,7 +525,7 @@ function GrilleCollections({ collections, onCollection }: { collections: Collect
                   className="relative overflow-hidden block p-0 border-none cursor-pointer"
                   style={{ aspectRatio: "5 / 6", borderRadius: "var(--r-bloc)", boxShadow: "none" }}
                   aria-label={`Collection : ${c.name}`}>
-                  <Photo img={c.img} pos={c.pos} style={{ position: "absolute", inset: 0 }} />
+                  <Photo img={c.img} sizes="(max-width: 640px) 82vw, 540px" pos={c.pos} style={{ position: "absolute", inset: 0 }} />
                   <span className="absolute inset-x-0 bottom-0 px-2.5 pb-2.5 pt-10 text-left" style={{ background: "var(--voile-affiche)" }}>
                     <span className="block text-[13px] font-semibold leading-tight text-white" style={{ textShadow: "none" }}>{c.name}</span>
                   </span>

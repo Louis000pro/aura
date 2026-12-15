@@ -186,7 +186,7 @@ function ForkCard({ kind, count, onClick }: {
         background: isIA ? undefined : "linear-gradient(#8B5CF6, #8B5CF6)" }}
     >
       {isIA ? (
-        <Photo img={WIDGET.improvise.img} pos={WIDGET.improvise.pos}
+        <Photo img={WIDGET.improvise.img} sizes="(max-width: 767px) 280px, 356px" pos={WIDGET.improvise.pos}
           style={{ position: "absolute", inset: 0 }} />
       ) : (
         /* Le personnage joue un geste : on écrit sa séance à partir des mouvements. */
@@ -405,7 +405,7 @@ function SessionTile({ session, onStart, onManage, onPremium, canAccessPremium, 
           ? `${session.title}, réservé à Vaiiya+`
           : advice ? `Lire : ${session.title}` : `Lancer : ${session.title}`}
       >
-        <Photo img={img} pos={advice?.imagePosition ?? "center 20%"} style={{ position: "absolute", inset: 0 }} />
+        <Photo img={img} pos={advice?.imagePosition ?? "center 20%"} sizes="(max-width: 640px) 135vw, 860px" style={{ position: "absolute", inset: 0 }} />
 
         {/* Difficulté — pastilles (orange = énergie/intensité, système D).
             forcedColorAdjust:none → l'orange survit au mode « couleurs forcées »
@@ -553,7 +553,7 @@ function PremiumPreviewSheet({ session, premiumCount, onClose, onUpgrade }: {
         </div>
 
         <div className="relative" style={{ aspectRatio: "16 / 9" }}>
-          <Photo img={advice?.image ?? art.img} pos={advice?.imagePosition ?? "center 24%"} style={{ position: "absolute", inset: 0 }} />
+          <Photo img={advice?.image ?? art.img} sizes="(max-width: 640px) 115vw, 768px" pos={advice?.imagePosition ?? "center 24%"} style={{ position: "absolute", inset: 0 }} />
           <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-16"
             style={{ background: "var(--voile-affiche)" }}>
             <p className="text-[20px] font-semibold leading-[1.05] text-white"
