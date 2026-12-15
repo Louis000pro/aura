@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -14,8 +13,6 @@ import { estSurfacePublique, estVitrinePure, estVitrineSiAnonyme } from "@/lib/s
 import NotificationBell from "@/components/NotificationBell";
 import NavOrb from "@/components/NavOrb";
 import { AvatarRang, PhotoRonde } from "@/components/rang/IdentiteRang";
-import { useRangMemorise } from "@/lib/celebrationRang";
-import { cosmetiquesDuRang } from "@/lib/aura";
 import { useBadgesCommunaute, libellePastille } from "@/lib/badgesCommunaute";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
@@ -351,37 +348,6 @@ export default function Navigation() {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  /* ── La photo de profil et la cloche restent EN HAUT de la page (Louis,
-        2026-10-11) : on les voit tant qu'on est en haut, elles s'effacent en
-        fondu dès qu'on descend, et reviennent quand on remonte tout en haut. Elles ne
-        flottent plus au-dessus du contenu.
-        On écoute le défilement en CAPTURE sur tout le document, parce que
-        l'accueil défile dans son propre conteneur et pas dans la fenêtre.
-        Seul un défilement de PAGE décide (la fenêtre, ou un conteneur marqué
-        `data-defile-page`) : jamais un panneau, une feuille ou un rail.
-        L'état porte le chemin où il a été lu : changer de page repart d'un
-        haut visible sans effet de remise à zéro. ── */
-  const connecte = !!user;
-  const [defile, setDefile] = useState<{ chemin: string; bas: boolean }>({ chemin: "", bas: false });
-  useEffect(() => {
-    if (!connecte || pathname !== "/") return;
-    const surDefilement = (e: Event) => {
-      const cible = e.target;
-      let y: number;
-      if (cible === document || cible === document.documentElement || cible === document.body) {
-        y = window.scrollY;
-      } else if (cible instanceof HTMLElement && cible.hasAttribute("data-defile-page")) {
-        // Seul le défilement de la PAGE compte : la fenêtre, ou un conteneur
-        // qui tient lieu de page (l'accueil). Faire défiler le panneau des
-        // notifications ou une feuille ne doit rien effacer.
-        y = cible.scrollTop;
-      } else return;
-      const bas = y > 12;
-      setDefile((p) => (p.bas === bas && p.chemin === pathname ? p : { chemin: pathname, bas }));
-    };
-    document.addEventListener("scroll", surDefilement, { capture: true, passive: true });
-    return () => document.removeEventListener("scroll", surDefilement, { capture: true });
-  }, [pathname, connecte]);
   /* Changer d'onglet repart du HAUT de la page (Louis, 2026-10-12). Sans ça,
      la nouvelle page héritait de la position de défilement de l'ancienne :
      le titre arrivait remonté de quelques dizaines de pixels, pile sous la
@@ -400,22 +366,6 @@ export default function Navigation() {
     if (window.location.hash) return;
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
-  const enteteCache = defile.chemin === pathname && defile.bas;
-  const styleEntete: React.CSSProperties = {
-    paddingTop: "calc(env(safe-area-inset-top) + 8px)",
-    /* Un FONDU sur place, jamais une glissade vers le haut (Louis,
-       2026-10-11 : « ils partent vers le haut et c'est dégueulasse »). */
-    opacity: enteteCache ? 0 : 1,
-    pointerEvents: enteteCache ? "none" : undefined,
-    transition: "opacity .25s ease",
-  };
-
-  /* Le cadre du rang sur la photo de l'accueil, tous les jours (refonte du
-     2026-10-24). Le rang est celui que cet appareil a vu en dernier : la
-     barre n'a pas l'aura sous la main, et elle ne la relit pas pour ça. */
-  const monRang = useRangMemorise(user?.id);
-  const cadreAccueil = monRang ? cosmetiquesDuRang(monRang.id) : null;
-
   /* ── Préchargement des routes principales → navigation instantanée ──
      `/profil` en fait partie : on y entre par la photo de l'accueil, un
      bouton (`router.push`) et pas un lien, donc rien ne le préchargeait. */
@@ -455,84 +405,12 @@ export default function Navigation() {
   const railAbsent = estVitrinePure(pathname);
   const railSelonSession = estVitrineSiAnonyme(pathname);
 
-  /* Pages qui portent DÉJÀ leur propre barre du haut. Y superposer le voile
-     et la cloche flottante ferait deux barres l'une sur l'autre : sur /admin,
-     la cloche venait se poser exactement sur le bouton « Actualiser ». */
-
   const avatarLetter = (user?.pseudo ?? user?.name ?? "?")[0]?.toUpperCase() ?? "?";
   const isAdmin = !!user?.is_admin;
 
 
   return (
     <>
-      {/* ══ Cloche mobile, flottante en haut à droite.
-            L'avatar qui l'accompagnait a été retiré : mon profil s'ouvre
-            depuis l'avatar en haut à gauche de Communauté, et deux
-            raccourcis vers le même écran n'en font pas un meilleur. Le
-            reste du menu (Premium, Paramètres, Admin, Déconnexion) vit
-            sur /profil et /parametres.
-
-            Les pages qui possèdent leur propre barre du haut portent la
-            cloche elles-mêmes : sinon celle-ci vient se poser dessus. ══ */}
-      {/* ══ Voile du haut (mobile) : donne un « toit » aux boutons flottants
-            (avatar + cloche) pour que le contenu scrolle proprement dessous au
-            lieu de « tomber » dessus. Fondu vers le transparent = pas de barre
-            lourde. ══ */}
-      {/* Essai verre (2026-10-10, retour de Louis) : PLUS AUCUN VOILE en haut.
-          Ni le fondu blanc d'avant, ni une bande floutée : les deux faisaient
-          un brouillard blanc sur les cartes. La photo de profil et la cloche
-          sont deux ronds de verre en haut de page, qui s'effacent dès qu'on
-          descend (voir `enteteCache`). */}
-
-      {/* La cloche et la photo de profil ne vivent QUE sur l'accueil (Louis,
-          2026-10-12) : sur les autres onglets elles se posaient sur les titres. */}
-      {user && !surfacePublique && pathname === "/" && (
-        <div className="global-mobile-header vy-fixe md:hidden fixed top-0 right-0 z-40 flex items-center px-3"
-          style={styleEntete}>
-          <div className="vy-verre rounded-full">
-            <NotificationBell side="top" />
-          </div>
-        </div>
-      )}
-
-      {/* ══ Avatar profil global (haut-gauche, mobile) — mon profil s'ouvre depuis
-            là sur les onglets principaux (façon Snapchat), plus seulement
-            Communauté (qui garde le sien dans sa propre barre). Limité aux onglets
-            pour ne pas se poser sur les titres à gauche des pages secondaires. ══ */}
-      {user && pathname === "/" && (
-        <div className="global-mobile-header vy-fixe md:hidden fixed top-0 left-0 z-40 flex items-center px-3"
-          style={styleEntete}>
-          {/* ⚠️ UN CARRÉ TRÈS ARRONDI A ÉTÉ ESSAYÉ ICI PUIS RETIRÉ LE MÊME JOUR
-                (Louis, 2026-09-07). L'idée était de séparer les deux portraits
-                ronds désormais empilés en haut à gauche (le compte, et le
-                visage du Guide dans l'entrée de l'accueil) en donnant une
-                forme à chacun : cercle au Guide, squircle au compte. À
-                l'écran, le squircle ne passe pas. NE PAS REFAIRE
-                L'ALLER-RETOUR. Le faux doublon des deux identités reste un
-                problème ouvert, et il se réglera par la composition, pas par
-                le rayon de ce bouton. */}
-          <button onClick={() => router.push("/profil")} aria-label="Mon profil"
-            data-tour-anchor="nav-profil"
-            className={`${cadreAccueil?.cadre ? "p-[4px]" : "vy-verre p-[3px]"} relative shrink-0 rounded-full active:opacity-80 transition-opacity`}>
-            {/* Dès l'Argent, le cadre du rang remplace le rond de verre : deux
-                anneaux autour d'une photo de 38 px, c'en serait un de trop. */}
-            {cadreAccueil?.cadre ? (
-              <AvatarRang cosmetiques={cadreAccueil} size={36}>
-                <PhotoRonde avatarUrl={user.avatar} pseudo={user.pseudo ?? ""} />
-              </AvatarRang>
-            ) : user.avatar ? (
-              <Image src={user.avatar} alt="" width={36} height={36}
-                className="h-9 w-9 rounded-full object-cover" unoptimized />
-            ) : (
-              <div className="flex h-9 w-9 items-center justify-center rounded-full text-[13px] font-bold text-white"
-                style={{ background: "#8B5CF6" }}>
-                {(user.pseudo ?? "?").charAt(0).toUpperCase()}
-              </div>
-            )}
-          </button>
-        </div>
-      )}
-
       {/* ══ Mobile Bottom Bar — capsule Liquid Glass validée par Louis.
             Absente des surfaces publiques : elle donnait à un visiteur venu
             d'un moteur de recherche l'impression d'être déjà dans l'app. ══ */}
@@ -597,11 +475,11 @@ export default function Navigation() {
           <div className="flex-1" />
 
           {/* Cloche notifications */}
-          {user && <div className="flex justify-center mb-1"><NotificationBell side="right" /></div>}
+          {user && pathname !== "/" && <div className="flex justify-center mb-1"><NotificationBell side="right" /></div>}
 
           {/* Avatar utilisateur — ouvre le menu */}
           {user ? (
-            <div ref={userMenuRef} className="relative flex justify-center" data-tour-anchor="nav-profil">
+            <div ref={userMenuRef} className="relative flex justify-center" data-tour-anchor={pathname === "/" ? undefined : "nav-profil"}>
               <AnimatePresence>
                 {userMenu && (
                   <motion.div

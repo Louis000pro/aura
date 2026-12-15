@@ -20,65 +20,25 @@
      diverger. Rien ne change pour cet écran, qui en hérite. */
 }
 
-/* ── ① L'ENTRÉE ──────────────────────────────────────────────────────
-   Ni carte, ni cadre, ni pastille : la ligne se pose sur la page comme le
-   reste du texte. Lui donner une surface en ferait une notification,
-   c'est-à-dire quelque chose à traiter, alors que c'est quelqu'un qui
-   accompagne.
-
-   ⚠️ C'EST UN BOUTON EN ENTIER, et il ouvre la conversation globale. Le
-   visage seul aurait été une cible de 34 px, sous le minimum tactile
-   confortable, et il n'y a rien d'autre à faire dans cette zone. */
-.entree {
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   display: flex;
-  width: 100%;
-  min-height: 50px;
   align-items: center;
   gap: 11px;
-  padding: 4px 0 0;
-  border: 0;
-  background: transparent;
-  text-align: left;
+  margin: 0 -1rem;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 1rem 10px;
+  background: var(--page-bg);
+  background-size: 100% 100dvh;
 }
-
-.entree[data-parle] {
-  align-items: flex-start;
-  padding-top: 0;
-}
-
-.entreeTxt {
+.entree {
+  flex: 1;
   min-width: 0;
+  min-height: 46px;
+  text-align: left;
+  cursor: pointer;
 }
-
-/* Le mot du jour qui attend (Louis, 2026-10-17) : une pastille sur le
-   visage du Guide, comme un message pas encore lu. */
-.visage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex: none;
-}
-
-.pastille {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  display: flex;
-  width: 18px;
-  height: 18px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: #8B5CF6;
-  box-shadow: 0 0 0 2px var(--html-bg, #fff);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1;
-}
-
 .motNonLu {
   display: flex;
   align-items: center;
@@ -95,14 +55,12 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
-
-.entree[data-parle] .salut {
-  font-size: 16px;
-}
-
 .pseudo {
-  display: inline-block;
+  display: inline;
   padding-right: 0.08em;
   background: var(--degrade-titre);
   background-clip: text;
