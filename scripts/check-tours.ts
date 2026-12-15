@@ -306,14 +306,26 @@ function jouee(exos: readonly ExoTour[]): number {
     /const revenir = \(\) => \{[\s\S]{0,900}if \(pasPrecedent\(exercises, doneMap as MarquesTours, exerciseIdx, setIdx\)\) revenirExercice\(\);/.test(modal)
     && /resteApres\(exercises, exerciseIdx, setIdx\) && \([\s\S]{0,300}passerExercice\(\)/.test(modal));
   const scene = lire("src/components/seance/SceneTunnel.tsx").replace(/\/\*[\s\S]*?\*\//g, "");
-  verdict("tunnel sans boutons · toucher l’image = pause, appui long = fiche",
-    modal.includes("onToucher: toucherScene") && /onAppuiLong: exoScene \? \(\) => \{[^}]*ouvrirFiche\(exoScene/.test(modal)
+  /* La séance, direction C « La scène » (choisie par Louis le 2026-12-15) :
+     les commandes sont de nouveau visibles, et les gestes de l’image
+     restent en raccourci. */
+  const carte = lire("src/components/seance/CarteTunnel.tsx").replace(/\/\*[\s\S]*?\*\//g, "");
+  verdict("direction C · les gestes restent : toucher l’image = pause, appui long = fiche",
+    modal.includes("onToucher: toucherScene") && modal.includes("onAppuiLong: ouvrirFicheScene")
+    && /const ouvrirFicheScene = exoScene \? \(\) => \{[^}]*ouvrirFiche\(exoScene/.test(modal)
     && !scene.includes("onOuvrir") && !scene.includes("Voir en grand"));
-  verdict("tunnel sans boutons · glisser à gauche vaut « série faite »", /const avancer = \(\) => \{[\s\S]{0,900}completeSet\("bouton"\);\s*\};/.test(modal));
-  verdict("tunnel sans boutons · plus de pause, de croix ni de Guide en haut, plus de crayons ni de « + 15 s »",
-    !modal.includes("NavExercice") && !modal.includes("Pencil") && !modal.includes("add15")
-    && !modal.includes("Passer le repos") && !modal.includes("Poser une question au coach IA") && !modal.includes("MarqueAssistant"));
-  verdict("tunnel sans boutons · « Terminer la séance » vit dans la pause", /paused \? \(\s*<button type="button" onClick=\{terminer\}/.test(modal));
+  verdict("direction C · glisser à gauche vaut « série faite », comme le bouton", /const avancer = \(\) => \{[\s\S]{0,900}completeSet\("bouton"\);\s*\};/.test(modal)
+    && /onClick: \(\) => completeSet\("bouton"\)/.test(modal));
+  verdict("direction C · la croix et la pause se voient en haut, sans crayon ni chiffre à glisser",
+    /<button type="button" onClick=\{quitter\}/.test(modal) && /<button type="button" onClick=\{toucherScene\} aria-pressed=\{paused\}/.test(modal)
+    && !modal.includes("ChiffreGlissant") && !modal.includes("Pencil") && !modal.includes("NavExercice") && !modal.includes("MarqueAssistant"));
+  verdict("direction C · le cadran règle les répétitions, l’anneau règle le repos par 15 s",
+    /<CadranReps valeur=\{repsCur\}\s*onChoisir=\{\(n\) => setRepsSaisie\(\{ emplacement: exerciseIdx, serie: setIdx, reps: n \}\)\}/.test(modal)
+    && /<AnneauRepos [\s\S]{0,200}ajustable=\{\(cur\?\.emom \?\? 0\) <= 0/.test(modal)
+    && carte.includes("export function CadranReps") && carte.includes("export function AnneauRepos"));
+  verdict("direction C · revenir, l’action et passer dans la carte", /<Commandes onRevenir=\{revenir\}[\s\S]{0,200}onPasser=\{passer\}/.test(modal)
+    && /const passer = \(\) => \{ if \(phase === "resting"\) avancer\(\); else if \(resteApres\(exercises, exerciseIdx, setIdx\) && !paused\) passerExercice\(\); \};/.test(modal));
+  verdict("direction C · « Terminer la séance » vit dans la pause", /\{paused \? \([\s\S]{0,2200}<button type="button" onClick=\{terminer\}/.test(modal));
   verdict("tunnel sans boutons · la phrase des gestes une seule fois", modal.includes("gestesADire(user?.id)") && lire("src/lib/guides.ts").includes(`"seance.gestes": {`));
   verdict("la règle d’ordre ne vit plus dans le lecteur", !/function premiereOuverte|const premiereOuverte/.test(modal));
   verdict("la fin d’un tour a sa phrase du Guide", /prochain\.s > setIdx\) return "seance\.repos\.tour"/.test(modal)

@@ -7,7 +7,12 @@
 
    Le personnage-guide joue le geste en grand, sur le fond clair du tunnel.
 
-   ⭐ LA SCÈNE EST UNE TÉLÉCOMMANDE, SANS BOUTON (Louis, 2026-12-03,
+   ⭐ DEPUIS LE 2026-12-15 (direction C « La scène », choisie par Louis),
+   les commandes sont de nouveau visibles : la croix et la pause en haut,
+   la carte des répétitions et la rangée revenir · action · passer en bas
+   (CarteTunnel.tsx). Les gestes ci-dessous restent, EN RACCOURCI.
+
+   ⭐ LA SCÈNE EST UNE TÉLÉCOMMANDE (Louis, 2026-12-03,
    maquette « Le tunnel sans boutons », GO le 2026-12-12). Avant, toute la
    scène était un bouton qui ouvrait la fiche : on ne pouvait pas mettre en
    pause en touchant l'écran. Désormais :
@@ -29,7 +34,6 @@
    ───────────────────────────────────────────────────────────────────── */
 
 import { useEffect, useRef, useState } from "react";
-import { Pause } from "lucide-react";
 import { useAnimationGuide } from "@/hooks/useAnimationGuide";
 import { cheminDecor, type DecorBase } from "@/lib/decorsTunnel";
 import { DUREE_APPUI_LONG, SEUIL_GLISSER, SEUIL_MOUVEMENT } from "@/lib/gestesTunnel";
@@ -52,17 +56,17 @@ function vibrer(ms: number) {
   }
 }
 
-export default function SceneTunnel({ nom, fige = false, enPause = false, barre = null, encreBarre = "feu", coin, gestes, decor = null }: {
+export default function SceneTunnel({ nom, fige = false, enPause = false, legendePause, barre = null, encreBarre = "feu", gestes, decor = null }: {
   nom: string;
   /** La première pose, immobile : la position de départ. */
   fige?: boolean;
   /** La pause : la scène se fige et s'assombrit. */
   enPause?: boolean;
+  /** Sous « En pause » : le mouvement et la série (« Squat · Série 1 sur 3 »). */
+  legendePause?: string;
   /** Ce qui reste du chrono, de 0 à 1, au pied du personnage. `null` : pas de chrono. */
   barre?: number | null;
   encreBarre?: "feu" | "teal";
-  /** La pastille du coin haut gauche (« En position », « Ensuite »). Elle informe, elle ne se touche pas. */
-  coin?: React.ReactNode;
   gestes?: GestesScene;
   /** Le décor de la séance (decorsTunnel.ts) : seulement derrière les poses de Nora et Sasha. */
   decor?: DecorBase | null;
@@ -201,31 +205,21 @@ export default function SceneTunnel({ nom, fige = false, enPause = false, barre 
         />
       )}
 
-      {/* La rangée du haut : l'état, à gauche. Elle ne se touche pas : le
-          doigt passe au travers jusqu'à la scène. */}
-      {coin && (
-        <div className={styles.haut}>
-          <div className={styles.coin}>{coin}</div>
-        </div>
-      )}
-
       {barre !== null && (
         <div className={styles.piste} aria-hidden="true">
           <div className={styles.barre} data-encre={encreBarre} style={{ transform: `scaleX(${Math.max(0, Math.min(1, barre))})` }} />
         </div>
       )}
 
+      {/* La pause, direction C (2026-12-15) : la scène s'assombrit, « En pause »
+          en grand. Reprendre est le bouton violet de la carte, et le toucher
+          de l'image reste un raccourci. */}
       {enPause && (
         <div className={styles.voile} aria-hidden="true">
-          <span className={styles.rondPause}><Pause size={28} strokeWidth={2} /></span>
-          <span className={styles.reprendre}>Touche pour reprendre</span>
+          <span className={styles.titrePause}>En pause</span>
+          {legendePause && <span className={styles.reprendre}>{legendePause}</span>}
         </div>
       )}
     </div>
   );
-}
-
-/** Une pastille de verre posée sur la scène. Elle informe : elle ne se touche pas. */
-export function PastilleScene({ children }: { children: React.ReactNode }) {
-  return <span className={styles.pastille}>{children}</span>;
 }

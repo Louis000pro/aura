@@ -23,7 +23,7 @@ export function noterGestesDits(userId: string | null | undefined): void {
   try { localStorage.setItem(CLE(userId), "1"); } catch { /* sans gravité */ }
 }
 
-/* Les seuils des gestes, partagés par la scène et les chiffres. */
+/* Les seuils des gestes de la scène. */
 /** Au-delà de ce déplacement (px), ce n'est plus un toucher. */
 export const SEUIL_MOUVEMENT = 10;
 /** Un appui plus long que ça (ms), sans bouger, ouvre la fiche. */
@@ -32,5 +32,3 @@ export const DUREE_APPUI_LONG = 450;
 export const SEUIL_GLISSER = 60;
 /** Un glissement vers le bas plus long que ça (px) sort de la séance. */
 export const SEUIL_SORTIR = 110;
-/** Un cran de chiffre tous les N px de glissement vertical. */
-export const PAS_CHIFFRE = 16;

@@ -98,21 +98,35 @@ Le 2026-12-10 (idée de Louis) : les 28 décors existent aussi en hauteur (2:3, 
 Le 2026-12-10 aussi : les logos de la tenue restés droits sur un membre couché sont remis dans l’axe (37 logos chez Sasha, 39 chez Nora le 2026-12-11) ; poses retouchées dans `mouvements-src/<guide>-logos/`, originaux intacts dans `mouvements-src/<guide>/` (Louis : toujours garder l’original), à préférer à l’intégration.
 **Le 2026-12-11, les mouvements entrent dans l'app, essayés sur la branche `mouvements-guides`, puis fusionnés sur `main` le 2026-12-12 avec les décors (GO de Louis)** : `scripts/mouvements/exporter-tunnel.mjs` exporte les 250 poses de chaque Guide vers `public/entrainement/mouvements/v1/<guide>/` (logos retouchés compris, canevas des anciens guides), `animationDe` (`exerciseGuides.ts`) et le hook `useAnimationGuide` jouent celles du Guide choisi, en aller-retour à 0,6 s, dans le tunnel, les vignettes, la fiche et le mot du jour. ⚠️ Sans Guide résolu (pages publiques, compte sans Guide), l'ancien démonstrateur anonyme reste : on ne devine jamais le Guide. Pas encore branchés : les cartes des mouvements, les affiches partagées (record, classique), la vitrine et les fiches publiques. **Les 14 décors de base sont branchés aussi (GO de Louis, même jour)** : `lib/decorsTunnel.ts` (`decorDeSeance`, pur) choisit un décor pour toute la séance, au lancement, selon le lieu des réglages et l'heure (règle de la maquette : studio pour la mobilité, hôtel en voyage, toits, quai, parc ou piste, balcon dehors, salle, loft ou salle le soir, garage pour les haltères à la maison, chambre, salon, salon le soir). Version en hauteur seulement : le tunnel est une colonne de 448 px, sur ordinateur aussi. ⚠️ Le décor prend tout le haut du tunnel, bord à bord, derrière le temps et les segments (Louis, 2026-12-12 : pas un carré dans la scène) : `SceneTunnel` mesure la place au-dessus d'elle (`--dessus`), l'en-tête du tunnel passe au-dessus (`relative z-[2]`). Il s'efface dans le fond clair sous les pieds et ne passe jamais derrière l'ancien démonstrateur. Adapté au tunnel sans boutons. Banc : `node --experimental-strip-types --import ./scripts/check-ia-alias.mjs scripts/check-decors.ts` (31 contrôles). Pas encore : « Changer » de décor dans la fiche d'avant séance, les 14 décors à gagner.
 
-## La séance retrouve ses commandes, EN MAQUETTE — 2026-12-15
+## La séance retrouve ses commandes, direction C « La scène », CODÉE — 2026-12-15
 
-Louis : depuis le tunnel sans boutons (2026-12-12), on ne trouve plus comment
-mettre en pause ni changer les répétitions ; il veut reprendre l'interface des
-séances, « un design de fou ». Canevas jouable (https://claude.ai/artifact/DafBH8tzVUeiA117kvgWCj) :
-trois directions, chacune un téléphone jouable avec repères numérotés et sa
-page d'explications, puis six décisions. **A la console** (décor en haut,
-lecteur en bas : revenir, pause, passer, compteur −/+), **B le chiffre**
-(répétitions en géant 150 px, poignées −/+ collées au chiffre qui règlent le
-repos par 15 s au repos, Sasha dans une fenêtre de décor, Pause écrite en haut
-à droite), **C la scène** (décor plein écran, une carte blanche : cadran de
-répétitions, anneau orange au repos). Recommandation : B. Proposé dans toutes :
-pause, répétitions, série faite, revenir et passer visibles ; les gestes restent
-en raccourci ; toucher le nom ouvre la fiche. Lève la règle « plus aucun
-bouton » si c'est gardé. **Rien n'est codé, GO attendu.**
+Louis : depuis le tunnel sans boutons (2026-12-12), on ne trouvait plus comment
+mettre en pause ni changer les répétitions. Maquette de trois directions
+(https://claude.ai/artifact/DafBH8tzVUeiA117kvgWCj), **Louis a choisi la C**
+(« la C »), et les autres décisions ont pris leur recommandation. **Ça lève la
+règle « plus aucun bouton » du 2026-12-12.**
+- **L'écran** : le décor et le Guide en haut ; en verre sur le décor, la croix
+  (sortir, brouillon gardé), le temps et « Pause » / « Reprendre ». En bas, une
+  **carte blanche** (`components/seance/CarteTunnel.tsx`) : surtitre, nom du
+  mouvement (le toucher ouvre sa fiche), série, muscles ; puis selon l'état
+  le **cadran des répétitions** (10 · 11 · **12** · 13 · 14, toucher un voisin
+  le prend : `setRepsSaisie`), le bloc du chrono ou du 3-2-1, la charge avec
+  − et +, la phrase du Guide ; au repos l'**anneau orange** avec − 15 s et
+  + 15 s (pas en EMOM) et la série enregistrée corrigeable par − et + ; en pause
+  « En pause » en grand sur la scène, « Voir la fiche », « Changer de
+  mouvement », « Terminer la séance ». La rangée du bas : ‹ revenir · l'action
+  (« Fait · 10 × 60 kg », « Je suis prêt », « Je suis en place », « J'ai fini »,
+  « Reprendre ») · › passer (le repos, ou le mouvement : `passerExercice`).
+- ⚠️ Le cadran ne vaut que pour une série **prescrite** (`declare`) : une
+  séance du catalogue montre sa cible sans la régler, comme avant (R1 : le
+  journal n'affirme que ce qui est déclaré).
+- **Les gestes restent, en raccourci** : toucher l'image = pause, appui long =
+  fiche, glisser à gauche / droite / vers le bas, clavier. `ChiffreGlissant`
+  est supprimé, `PastilleScene` aussi. `check:tours` tient la direction C
+  (témoins vérifiés).
+- Vu sur une page d'essai (supprimée) à 390 × 844 et 360 × 640, avec Nora et
+  Sasha : effort, cadran, charge, repos ± 15 s, pause, fiche, passer, chrono.
+  **Pas vu sur un vrai téléphone.** Aucun SQL.
 
 ## La semaine qui varie, EN MAQUETTE — 2026-12-05
 
@@ -197,7 +211,7 @@ propriété non accélérée dans les mêmes images clés. Restent à trancher a
 Louis : les pastilles floutées des cartes du catalogue, et le compilateur
 React (coupé). Aucun SQL. Pas vu sur un vrai téléphone.
 
-## Le tunnel sans boutons, codé le 2026-12-12
+## Le tunnel sans boutons, codé le 2026-12-12 (⚠️ LEVÉ le 2026-12-15 : direction C, voir « La séance retrouve ses commandes »)
 
 Louis : toucher l'image du tunnel ouvrait la fiche au lieu de mettre en pause,
 puis « le moins de boutons possible », « par la découverte et l'intuition »,
