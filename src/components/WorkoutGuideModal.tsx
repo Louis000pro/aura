@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Pause, Play, ChevronRight, Check, Minus, Plus, ArrowUpRight } from "lucide-react";
 import { createPortal } from "react-dom";
-import { Commandes, Compteur, ENCRE, FOND_CARTE, LigneGuide, Pas, RondCote, TeteCompteur, VERRE } from "@/components/seance/CarteTunnel";
+import { Commandes, Compteur, DEGRADE_LED, ENCRE, FOND_CARTE, LigneGuide, Pas, RondCote, TeteCompteur, VERRE } from "@/components/seance/CarteTunnel";
 import { gestesADire, noterGestesDits, SEUIL_SORTIR } from "@/lib/gestesTunnel";
 import { AssistantSpark, VisageGuide, CelebrationGuide } from "@/components/AssistantMark";
 import { voix, nomGuide, type CleVoix } from "@/lib/guides";
@@ -1644,7 +1644,7 @@ export default function WorkoutGuideModal({
                       <span className="block font-black uppercase leading-[0.95] tracking-tight"
                         style={{ fontSize: tailleNom, fontVariationSettings: "var(--w-affiche)", color: ENCRE.t0, textWrap: "balance" }}>{nomCarte}</span>
                     </button>
-                    {ligneCarte && <span className="text-[20px] font-extrabold mt-1" style={{ color: ENCRE.violetEncre, fontVariationSettings: "var(--w-voix)" }}>{ligneCarte}</span>}
+                    {ligneCarte && <span className="text-[20px] font-extrabold mt-1" style={{ backgroundImage: DEGRADE_LED, backgroundClip: "text", WebkitBackgroundClip: "text", color: "transparent", fontVariationSettings: "var(--w-voix)" }}>{ligneCarte}</span>}
                   </div>
 
                   {/* ─── LA PAUSE ─── */}

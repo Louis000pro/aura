@@ -19,6 +19,8 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
+export const DEGRADE_LED = "linear-gradient(105deg, #7833D9, #A126BF 56%, #BD247F)";
+
 export const ENCRE = {
   t0: "#1C1830",
   t1: "#3E3954",
@@ -145,7 +147,7 @@ export function Commandes({ onRevenir, peutRevenir, principal, onPasser, peutPas
       </button>
       <button type="button" onClick={principal.onClick} aria-label={principal.aria}
         className="flex-1 mx-3 h-[62px] min-w-0 px-3 rounded-full flex items-center justify-center gap-3 text-[20px] font-black uppercase tracking-tight text-white cursor-pointer active:scale-[0.98] transition-transform"
-        style={{ background: ENCRE.violet, fontVariationSettings: "var(--w-voix)" }}>
+        style={{ background: DEGRADE_LED, boxShadow: "0 4px 14px #BD36B72B", fontVariationSettings: "var(--w-voix)" }}>
         {principal.icone}
         <span className="truncate">{principal.libelle}</span>
       </button>

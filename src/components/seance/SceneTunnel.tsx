@@ -116,7 +116,7 @@ export default function SceneTunnel({ nom, fige = false, enPause = false, legend
   }, [avecDecor]);
 
   return (
-    <div ref={sceneRef} className={styles.scene} style={avecDecor ? ({ "--dessus": `${dessus}px` } as React.CSSProperties) : undefined}>
+    <div ref={sceneRef} data-decor={avecDecor ? decor : undefined} className={styles.scene} style={avecDecor ? ({ "--dessus": `${dessus}px` } as React.CSSProperties) : undefined}>
       {/* Le décor, en hauteur (le tunnel est une colonne, sur ordinateur aussi) : il prend
           tout le haut du tunnel, bord à bord, pose son sol sur la ligne des pieds et
           s’efface dans le blanc juste dessous (maquette des décors, écran 1). Jamais
