@@ -319,10 +319,11 @@ function jouee(exos: readonly ExoTour[]): number {
   verdict("direction C · la croix et la pause se voient en haut, sans crayon ni chiffre à glisser",
     /<button type="button" onClick=\{quitter\}/.test(modal) && /<button type="button" onClick=\{toucherScene\} aria-pressed=\{paused\}/.test(modal)
     && !modal.includes("ChiffreGlissant") && !modal.includes("Pencil") && !modal.includes("NavExercice") && !modal.includes("MarqueAssistant"));
-  verdict("direction C · le cadran règle les répétitions, l’anneau règle le repos par 15 s",
-    /<CadranReps valeur=\{repsCur\}\s*onChoisir=\{\(n\) => setRepsSaisie\(\{ emplacement: exerciseIdx, serie: setIdx, reps: n \}\)\}/.test(modal)
-    && /<AnneauRepos [\s\S]{0,200}ajustable=\{\(cur\?\.emom \?\? 0\) <= 0/.test(modal)
-    && carte.includes("export function CadranReps") && carte.includes("export function AnneauRepos"));
+  verdict("direction C · le compteur : − et + règlent les répétitions, le repos se règle par 15 s",
+    (modal.match(/setRepsSaisie\(\{ emplacement: exerciseIdx, serie: setIdx, reps: crancherReps\(repsCur, (-1|1)\) \}\)/g) ?? []).length === 2
+    && /<Compteur chiffre=\{repsCur\} regle/.test(modal)
+    && /<Compteur chiffre=\{fmt\(Math\.max\(0, restCountdown\)\)\}[\s\S]{0,200}gauche=\{\(cur\?\.emom \?\? 0\) <= 0/.test(modal)
+    && carte.includes("export function Compteur") && carte.includes("export function RondCote"));
   verdict("direction C · revenir, l’action et passer dans la carte", /<Commandes onRevenir=\{revenir\}[\s\S]{0,200}onPasser=\{passer\}/.test(modal)
     && /const passer = \(\) => \{ if \(phase === "resting"\) avancer\(\); else if \(resteApres\(exercises, exerciseIdx, setIdx\) && !paused\) passerExercice\(\); \};/.test(modal));
   verdict("direction C · « Terminer la séance » vit dans la pause", /\{paused \? \([\s\S]{0,2200}<button type="button" onClick=\{terminer\}/.test(modal));

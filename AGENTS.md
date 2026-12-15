@@ -127,6 +127,19 @@ règle « plus aucun bouton » du 2026-12-12.**
 - Vu sur une page d'essai (supprimée) à 390 × 844 et 360 × 640, avec Nora et
   Sasha : effort, cadran, charge, repos ± 15 s, pause, fiche, passer, chrono.
   **Pas vu sur un vrai téléphone.** Aucun SQL.
+- **⭐ LA CARTE REFAITE SUR LA MAQUETTE DE LOUIS (2026-12-15, le soir : « voilà
+  à quoi ça doit ressembler, c'est parti »)**. Elle remplace le cadran et
+  l'anneau décrits plus haut. En haut, la croix et « Pause » en verre SOMBRE,
+  le temps en grand au centre, sans pastille. La carte va bord à bord, fond
+  blanc → lavande : le nom en très grand (« POMPES »), « Exercice 1 sur 5 »
+  en violet, puis « Répétitions · Série 1 sur 3 » et « Objectif 6 à 8 »,
+  le **compteur** (`Compteur`, `RondCote` dans `CarteTunnel.tsx` : le chiffre
+  en grand, un rond blanc − et + de chaque côté, une règle dessous), le Guide
+  avec son visage, son prénom et sa phrase, et la rangée ‹ **SÉRIE FAITE** ›
+  (en capitales ; l'aria dit « Fait · 7 × 60 kg »). Le repos prend le même
+  compteur, avec − 15 s et + 15 s ; la pause, la liste puis « REPRENDRE ».
+  ⚠️ Un essai d'un gros bouton ROND au milieu a été fait puis écarté par
+  Louis au profit de sa maquette : ne pas le refaire.
 
 ## La semaine qui varie, EN MAQUETTE — 2026-12-05
 
