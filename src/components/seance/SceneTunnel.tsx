@@ -56,6 +56,32 @@ function vibrer(ms: number) {
   }
 }
 
+// Quelques poses contiennent du gris opaque dans l’ombre détourée.
+// On ne recalcule que la bande du sol (48 lignes sur 1024), une fois au
+// chargement. Le fondu reste celui de la pose, sans traitement à chaque tic.
+function adapterContact(image: HTMLImageElement) {
+  const bande = image.nextElementSibling;
+  if (!(bande instanceof HTMLCanvasElement) || image.naturalWidth !== 1024 || image.naturalHeight !== 1024) return;
+  const ctx = bande.getContext("2d");
+  if (!ctx) return;
+  ctx.clearRect(0, 0, 1024, 48);
+  ctx.drawImage(image, 0, 932, 1024, 48, 0, 0, 1024, 48);
+  const pixels = ctx.getImageData(0, 0, 1024, 48);
+  const p = pixels.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const max = Math.max(p[i], p[i+1], p[i+2]);
+    const ecart = max - Math.min(p[i], p[i+1], p[i+2]);
+    if (p[i+3] === 0 || max > 113 || ecart > 12) continue;
+    const poids = Math.min(1, (114 - max) / 18, (13 - ecart) / 8);
+    p[i+3] = Math.round(p[i+3] * (1 - .72 * poids));
+    p[i] = Math.round(p[i] * (1 - poids) + 32 * poids);
+    p[i+1] = Math.round(p[i+1] * (1 - poids) + 12 * poids);
+    p[i+2] = Math.round(p[i+2] * (1 - poids) + 45 * poids);
+  }
+  ctx.putImageData(pixels, 0, 0);
+  image.style.clipPath = "inset(0 0 8.984375% 0)";
+}
+
 export default function SceneTunnel({ nom, fige = false, enPause = false, legendePause, barre = null, encreBarre = "feu", gestes, decor = null }: {
   nom: string;
   /** La première pose, immobile : la position de départ. */
@@ -128,19 +154,23 @@ export default function SceneTunnel({ nom, fige = false, enPause = false, legend
         </div>
       )}
       <div ref={persoRef} className={styles.perso} aria-hidden="true">
-        {/* Les poses de Nora et Sasha portent leur ombre de contact : on n’en ajoute pas une seconde. */}
+        {/* L’ombre de contact est dans la pose. Sa projection sur le sol
+            reprend le même masque et le même fondu, uniquement sur les décors. */}
+        {avecDecor && anim?.poses.map((src, i) => (
+          <span key={src} className={styles.projection} style={{ opacity: i === pose ? 1 : 0 }}>
+            <span style={{ WebkitMaskImage: `url("${src}")`, maskImage: `url("${src}")` }} />
+          </span>
+        ))}
         {!anim?.ombre && <span className={styles.ombre} />}
         {anim ? anim.poses.map((src, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={src}
-            src={src}
-            alt=""
-            decoding="async"
-            draggable={false}
-            className={styles.pose}
-            style={{ opacity: i === pose ? 1 : 0 }}
-          />
+          <div key={src + (avecDecor ? "-sol" : "")} className={styles.pose} style={{ opacity: i === pose ? 1 : 0 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt="" decoding="async" draggable={false}
+              onLoad={avecDecor ? event => adapterContact(event.currentTarget) : undefined}
+              style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+            {avecDecor && <canvas width={1024} height={48}
+              style={{ position: "absolute", left: 0, top: "91.015625%", width: "100%", height: "4.6875%" }} />}
+          </div>
         )) : <span className={styles.halo} />}
       </div>
 

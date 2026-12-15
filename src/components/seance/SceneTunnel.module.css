@@ -71,6 +71,31 @@
   max-width: none;
 }
 
+/* Le masque est aplati AVANT le flou. Sa base reste à 972 / 1024,
+   même quand la scène est agrandie. Seule l’opacité est animée. */
+.projection {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 80ms linear;
+  filter: blur(clamp(2px, 1.15cqh, 5px));
+  --teinte-sol: 49, 26, 51;
+}
+.scene:is([data-decor="salon"], [data-decor="salonsoir"], [data-decor="sallesoir"]) .projection {
+  --teinte-sol: 30, 8, 63;
+}
+.projection > span {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 94.92%;
+  transform: matrix(1, 0, -0.105, 0.058, 0, 0);
+  background: linear-gradient(to top, rgba(var(--teinte-sol), .48) 5%, rgba(var(--teinte-sol), .22) 50%, rgba(var(--teinte-sol), .06));
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+
 /* L'ombre tombe sur la ligne de sol du canevas (972 / 1024). */
 .ombre {
   position: absolute;
@@ -167,7 +192,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pose, .barre { transition: none; }
+  .pose, .projection, .barre { transition: none; }
 }
 
 /* Le salon carré place le tapis à 83 % de la hauteur. */
