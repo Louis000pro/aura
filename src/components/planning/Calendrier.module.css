@@ -1,0 +1,26 @@
+.planning{margin:18px auto 24px;max-width:660px;color:var(--text-0);--led:linear-gradient(112deg,#7134d9,#b52ba7 76%,#c32c84)}
+.planning button{cursor:pointer}
+.semaine,.semaine button,.action,.liste,.suite{display:flex;align-items:center;justify-content:center;gap:8px}
+.semaine h2{flex:1;text-align:center;font-size:18px;font-weight:800;letter-spacing:-.4px}
+.semaine button{width:42px;height:42px;border-radius:50%;background:rgba(var(--surface-rgb),.8);color:var(--exp-encre)}
+.semaine button:disabled{opacity:.35;cursor:default}
+.jours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0 16px}
+.jours button{display:grid;justify-items:center;gap:3px;padding:8px 0;border-radius:18px;color:var(--text-2);font-size:12px;font-weight:600}
+.jours strong{color:var(--text-0);font-size:18px}
+.jours i{width:5px;height:5px;border-radius:50%}
+.jours button[aria-current=date]{box-shadow:inset 0 0 0 1px #995cee77}
+.jours button[aria-pressed=true]{background:var(--led);color:white;box-shadow:0 6px 15px #9234de26}
+.jours button[aria-pressed=true] strong{color:white}
+.jours button[aria-pressed=true] i{background:white!important}
+.carte{border-radius:24px;overflow:hidden;background:rgba(var(--surface-rgb),.92);margin-bottom:14px;box-shadow:0 7px 24px #4215780c}
+.badge{position:absolute;top:12px;left:12px;padding:6px 11px;background:#231333db;color:white;font-size:12px;font-weight:700;border-radius:22px}
+.corps{padding:16px}
+.corps h3{font-size:22px;font-weight:800;letter-spacing:-.6px;line-height:1.16;overflow-wrap:anywhere}
+.corps p{margin:5px 0 0;font-size:14px;color:var(--text-2)}
+.action{width:100%;margin-top:14px;min-height:46px;color:white;font-size:15px;font-weight:750;background:var(--led);border-radius:25px}
+.titre{margin:20px 0 10px;font-size:17px;font-weight:800}
+.suite{text-align:left;width:100%;gap:12px;color:var(--text-2);font-size:13px}
+.suite span{flex:1;min-width:0;overflow-wrap:anywhere}
+.suite small{font-size:12px;font-weight:700;color:var(--exp-encre)}
+.suite b{display:block;color:var(--text-0);font-size:15px}
+.liste{color:var(--exp-encre);margin:16px auto 0;min-height:44px;font-weight:700;font-size:14px}

@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import WeeklyProgramme from "@/components/WeeklyProgramme";
 import AdaptationSheet from "@/components/entrainement/AdaptationSheet";
+import Calendrier from "@/components/planning/Calendrier";
 import FilPlanning, { type ALiberer } from "@/components/planning/FilPlanning";
 import { PropositionFinProgramme } from "@/components/planning/PropositionGuide";
 import ChangerQuelqueChose from "@/components/planning/ChangerQuelqueChose";
@@ -91,7 +92,7 @@ import {
 import {
   lireSemaine, saveDay, ajouterIntention, retirerReservationDuJour, hasSeance, seanceNonFaite, readLieu, ctxFromLieu,
   weekDates, weekDatesForOffset, todayYmd, dayTitle, dureeIntention, lieuLabel, normalizeExercises,
-  parDate, principale, seancesDuJour, ordonner,
+  parDate, seancesDuJour, ordonner,
   dayLabelLong, PLANNING_TYPE_BY_CATEGORY,
   type PlanningDay, type CycleSemaine,
 } from "@/lib/planning";
@@ -128,7 +129,6 @@ const VIS_ORDER: Visibility[] = ["private", "friends", "public"];
 // src/lib/workoutArt.ts, partagée avec le lanceur global. Types/valeurs
 // importés en tête de fichier (Family, FAMILY, Art, resolveArt).
 
-const DAY_LETTERS = ["L", "M", "M", "J", "V", "S", "D"];
 const DAY_FULL = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 
 /* ════════════════════════════════════════════════════════════════════
@@ -229,8 +229,7 @@ function BandeClassiques({ onOuvrir }: { onOuvrir: () => void }) {
 }
 
 /* ════════════════════════════════════════════════════════════════════
-   ③ Ma semaine — 7 pastilles + « Organiser ». Une phrase qui raconte,
-   pas un tableau.
+   ③ Calendrier du programme daté. Les actions ouvrent sa semaine.
    ════════════════════════════════════════════════════════════════════ */
 function WeekStrip({ week, dates, today, onOrganise, prevues }: {
   week: PlanningDay[] | null;
@@ -243,131 +242,18 @@ function WeekStrip({ week, dates, today, onOrganise, prevues }: {
   prevues?: { date: string; nom: string }[];
 }) {
   const parJour = useMemo(() => parDate(week), [week]);
-  const doneCount = week?.filter((d) => d.status === "done").length ?? 0;
-  const todayDay = principale(parJour[today]);
-
-  let story: React.ReactNode = null;
-  if (week) {
-    if (todayDay?.status === "done") {
-      story = <><b style={{ color: "var(--exp-encre)", fontWeight: 700 }}>{doneCount} séance{doneCount > 1 ? "s" : ""} faite{doneCount > 1 ? "s" : ""}</b>, dont celle d&apos;aujourd&apos;hui.</>;
-    } else if (hasSeance(todayDay) || prevues?.some((x) => x.date === today)) {
-      story = doneCount > 0
-        ? <><b style={{ color: "var(--exp-encre)", fontWeight: 700 }}>{doneCount} séance{doneCount > 1 ? "s" : ""} faite{doneCount > 1 ? "s" : ""}</b>, la {doneCount + 1}<sup>e</sup> t&apos;attend aujourd&apos;hui.</>
-        : <>Ta semaine commence, <b style={{ color: "var(--text-1)", fontWeight: 700 }}>première séance aujourd&apos;hui</b>.</>;
-    } else {
-      story = doneCount > 0
-        ? <><b style={{ color: "var(--exp-encre)", fontWeight: 700 }}>{doneCount} séance{doneCount > 1 ? "s" : ""} faite{doneCount > 1 ? "s" : ""}</b>, repos aujourd&apos;hui.</>
-        : <>Repos aujourd&apos;hui, ta semaine se construit.</>;
-    }
-  }
-
-  return (
-    <div className="px-4 pt-3.5 pb-3.5">
-      <div className="flex items-center justify-between mb-3">
-        <button onClick={onOrganise} className="flex items-center gap-1 bg-transparent border-none p-0 cursor-pointer">
-          <span className="vy-sous" style={{ color: "var(--text-0)" }}>Ma semaine</span>
-          <ChevronRight size={13} strokeWidth={2.6} style={{ color: "var(--text-3)" }} />
-        </button>
-        <button onClick={onOrganise}
-          className="vy-label flex items-center gap-1 cursor-pointer bg-transparent border-none p-0"
-          style={{ color: "var(--exp-encre)" }}>
-          <CalendarDays size={12} strokeWidth={2.2} />
-          Organiser
-        </button>
-      </div>
-
-      <div className="flex gap-1.5">
-        {DAY_LETTERS.map((letter, i) => {
-          const date = dates[i];
-          const jour = parJour[date] ?? [];
-          const d = principale(jour);
-          /* ⚠️ COMBIEN DE SÉANCES CE JOUR-LÀ (V6b). Une pastille de 60 px
-             ne peut en montrer qu'une : elle montre la principale et DIT
-             qu'il y en a d'autres. Le pire serait qu'une seconde séance
-             existe en base et n'apparaisse nulle part. */
-          const nbSeances = seancesDuJour(jour).length;
-          /* Comparaison de chaînes : en YYYY-MM-DD l'ordre alphabétique EST
-             l'ordre chronologique. Pas de Date à construire pour ça. */
-          const isToday = date === today;
-          const isDone = d?.status === "done";
-          const isSeance = hasSeance(d);
-          /* R9b · une séance PRÉVUE (jamais écrite) se voit, plus pâle. */
-          const prevue = !isSeance ? prevues?.find((x) => x.date === date) ?? null : null;
-          const art = isSeance ? resolveArt({ title: `${d!.title} ${d!.type}` })
-            : prevue ? resolveArt({ title: prevue.nom }) : null;
-
-          return (
-            <button key={date} onClick={onOrganise}
-              aria-label={`${DAY_FULL[i]}, ${isSeance ? dayTitle(d!) : prevue ? `${prevue.nom}, prévue` : "rien de prévu"}${nbSeances > 1 ? `, ${nbSeances} séances` : ""}`}
-              className="relative flex-1 overflow-hidden cursor-pointer border-none p-0 block"
-              style={{
-                height: 60, borderRadius: "var(--r-controle)",
-                /* Le fond sombre n'existe que SOUS une photo (le temps qu'elle
-                   arrive). Un jour libre suit le thème : sombre en clair, ce
-                   n'était qu'une case noire (Louis, 2026-10-20). */
-                background: isSeance || prevue ? "#0f0d17" : "transparent",
-                outline: isToday ? "2px solid #8B5CF6" : undefined,
-                outlineOffset: isToday ? 2 : undefined,
-                /* Une séance passée et jamais faite s'estompe. Le prédicat
-                   vit dans `seanceNonFaite` : ses trois conditions sont
-                   faciles à écrire de travers, et la première (nature) est
-                   celle qui empêchera un jour de repos passé de remonter
-                   comme une séance ratée. */
-                opacity: seanceNonFaite(d, today) ? 0.5 : 1,
-              }}>
-              {prevue && art ? (
-                <>
-                  {/* Photo naturelle (verrou 2026-07-13) : « prévue » se dit
-                      par le chrome, un filet en pointillé, jamais par une
-                      photo atténuée (tour 42). */}
-                  <Photo img={art.img} pos="center 22%" style={{ position: "absolute", inset: 0 }} />
-                  <div className="absolute inset-0" style={{ background: "var(--voile-carte)" }} />
-                  <div className="absolute inset-[3px]" style={{ borderRadius: "calc(var(--r-controle) - 3px)", border: "1.5px dashed rgba(255,255,255,0.75)" }} />
-                </>
-              ) : isSeance && art ? (
-                <>
-                  <Photo img={art.img} pos="center 22%" style={{ position: "absolute", inset: 0 }} />
-                  <div className="absolute inset-0" style={{ background: "var(--voile-carte)" }} />
-                  {isDone && (
-                    <span className="absolute top-1 right-1 rounded-full flex items-center justify-center"
-                      style={{ width: 14, height: 14, background: "#8B5CF6", boxShadow: "none" }}>
-                      <Check size={9} strokeWidth={3.4} style={{ color: "#fff" }} />
-                    </span>
-                  )}
-                  {nbSeances > 1 && (
-                    <span className="absolute top-1 left-1 rounded-full flex items-center justify-center text-[11px] font-extrabold"
-                      style={{ minWidth: 14, height: 14, padding: "0 3px", background: "rgba(12,8,22,0.72)", color: "#fff" }}>
-                      ×{nbSeances}
-                    </span>
-                  )}
-                </>
-              ) : (
-                /* Piste A de « Ma semaine en clair » (Louis, 2026-10-20) : un
-                   jour libre porte sa date, plus une lune. */
-                <div className="absolute inset-0 flex justify-center"
-                  style={{ background: "rgba(var(--accent-rgb),0.07)", border: "1px dashed rgba(var(--accent-rgb),0.3)", borderRadius: "var(--r-controle)" }}>
-                  <span className="vy-nombre text-[13px]" style={{ marginTop: 13, color: "var(--exp-encre)" }}>
-                    {Number(date.slice(8))}
-                  </span>
-                </div>
-              )}
-              <span className="absolute inset-x-0 bottom-[3px] text-center text-[11px] font-extrabold tracking-wide"
-                style={{
-                  color: isSeance || prevue ? "rgba(255,255,255,0.92)" : "var(--text-2)",
-                  textShadow: isSeance || prevue ? "none" : "none",
-                }}>
-                {letter}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {story && (
-        <p className="vy-corps mt-3">{story}</p>
-      )}
-    </div>
-  );
+  const jours = dates.map(date => {
+    const seances = seancesDuJour(parJour[date]);
+    const action = "Organiser ma semaine";
+    const cartes = seances.length ? seances.map(d => ({
+      titre: dayTitle(d), fait: d.status === "done", duree: dureeIntention(d),
+      exercices: d.exerciseList?.length, action, ouvrir: onOrganise,
+    })) : (prevues ?? []).filter(p => p.date === date).map(p => ({
+      titre: p.nom, action, ouvrir: onOrganise,
+    }));
+    return { date, cartes, vide: { titre: "Journée libre", action, ouvrir: onOrganise } };
+  });
+  return <Calendrier key={today} aujourd={today} semaines={[jours]} />;
 }
 
 const fmtDur = (m: number) =>
@@ -3068,32 +2954,6 @@ export default function ProgressionPage() {
 
         {vue === "planning" && (
           <>
-            {/* « Changer quelque chose » : compris sans IA, comme la loupe
-                des recettes. Le Guide n'est appelé que si on le demande. */}
-            <button type="button" onClick={() => setSheet("hub")}
-              className="w-full flex items-center gap-2.5 mt-3.5 pl-3.5 pr-2 rounded-2xl text-left cursor-pointer"
-              style={{ height: 48, background: "rgba(var(--tint-violet-rgb),0.55)", border: "1px solid rgba(var(--accent-rgb),0.16)" }}>
-              <Pencil size={16} style={{ color: "var(--text-3)", flexShrink: 0 }} />
-              <span className="flex-1 text-[16px]" style={{ color: "var(--text-2)" }}>Changer quelque chose…</span>
-              <VisageGuide guide={guideActif} etat="listen" size={32} />
-            </button>
-
-            {/* « En ce moment » : ce que le planning sait de ta vie. */}
-            <BilletsMoment
-              situations={situationsVisibles(journee.situations ?? [], today)}
-              absences={(calendrier?.absences ?? []).filter((a) => a.fin >= today)}
-              aujourdhui={today}
-              nomEtape={(id) => journee.programme?.cycle.find((e) => e.id === id)?.nom ?? null}
-              onOuvrir={(sit) => setSituationOuverte({ genre: sit.reglages.genre, existante: sit })}
-              onAbsence={() => setSheet(calendrier ? "absence" : "jours")}
-              onAjouter={() => setSheet("hub")} />
-
-            {journee.adaptation && journee.programme && (
-              <div className="mt-3 overflow-hidden" style={{ borderRadius: "var(--r-bloc)", background: "rgba(var(--surface-rgb),0.9)", border: "1px solid rgba(var(--text-3-rgb),0.16)" }}>
-                <AdaptationStrip etapes={journee.programme.cycle} adaptation={journee.adaptation} onOpen={() => setSheet("adaptation")} />
-              </div>
-            )}
-
             {journee.parcours ? (
               /* Un programme daté (« Première traction ») : le cycle est en
                  pause, la semaine est celle du programme. */
@@ -3105,7 +2965,7 @@ export default function ProgressionPage() {
                     onDemander={demanderAuGuide} />
                 </div>
               )}
-              <div className="mt-5 overflow-hidden" style={{ borderRadius: "var(--r-bloc)", background: "rgba(var(--surface-rgb),0.9)", border: "1px solid rgba(var(--text-3-rgb),0.16)" }}>
+              <div>
                 <WeekStrip week={week} dates={semaineDates} today={today}
                   onOrganise={() => setVueParcours({ genre: "semaine" })}
                   prevues={journee.parcours.cal.creneaux.filter((c) => !c.fait).map((c) => ({ date: c.date, nom: titreCreneau(c) }))} />
@@ -3153,6 +3013,31 @@ export default function ProgressionPage() {
                   </button>
                 )}
               </>
+            )}
+            {/* « Changer quelque chose » : compris sans IA, comme la loupe
+                des recettes. Le Guide n'est appelé que si on le demande. */}
+            <button type="button" onClick={() => setSheet("hub")}
+              className="w-full flex items-center gap-2.5 mt-3.5 pl-3.5 pr-2 rounded-2xl text-left cursor-pointer"
+              style={{ height: 48, background: "rgba(var(--tint-violet-rgb),0.55)", border: "1px solid rgba(var(--accent-rgb),0.16)" }}>
+              <Pencil size={16} style={{ color: "var(--text-3)", flexShrink: 0 }} />
+              <span className="flex-1 text-[16px]" style={{ color: "var(--text-2)" }}>Changer quelque chose…</span>
+              <VisageGuide guide={guideActif} etat="listen" size={32} />
+            </button>
+
+            {/* « En ce moment » : ce que le planning sait de ta vie. */}
+            <BilletsMoment
+              situations={situationsVisibles(journee.situations ?? [], today)}
+              absences={(calendrier?.absences ?? []).filter((a) => a.fin >= today)}
+              aujourdhui={today}
+              nomEtape={(id) => journee.programme?.cycle.find((e) => e.id === id)?.nom ?? null}
+              onOuvrir={(sit) => setSituationOuverte({ genre: sit.reglages.genre, existante: sit })}
+              onAbsence={() => setSheet(calendrier ? "absence" : "jours")}
+              onAjouter={() => setSheet("hub")} />
+
+            {journee.adaptation && journee.programme && (
+              <div className="mt-3 overflow-hidden" style={{ borderRadius: "var(--r-bloc)", background: "rgba(var(--surface-rgb),0.9)", border: "1px solid rgba(var(--text-3-rgb),0.16)" }}>
+                <AdaptationStrip etapes={journee.programme.cycle} adaptation={journee.adaptation} onOpen={() => setSheet("adaptation")} />
+              </div>
             )}
           </>
         )}

@@ -25,6 +25,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, GripVertical } from "lucide-react";
+import Calendrier from "./Calendrier";
 import { Photo } from "@/components/entrainement/PhotoSeance";
 import { resolveArt } from "@/lib/workoutArt";
 import { dayTitle, fetchRange, type GenInput, type PlanningDay } from "@/lib/planning";
@@ -90,6 +91,7 @@ export default function FilPlanning({
   const [faits, setFaits] = useState<FaitsLus | null>(null);
   const [ecartees, setEcartees] = useState<Set<string>>(() => (typeof window === "undefined" ? new Set() : lireEcartees(userId)));
   const [donnees, setDonnees] = useState<Donnees | null>(null);
+  const [liste, setListe] = useState(false);
   const [illisible, setIllisible] = useState(false);
   const [lecture, setLecture] = useState(0);
   const [cible, setCible] = useState<Cible | null>(null);
@@ -349,8 +351,46 @@ export default function FilPlanning({
         </div>
       ) : !lignes ? (
         <p className="vy-corps py-10 text-center" style={{ color: "var(--text-3)" }}>Je lis ton planning…</p>
-      ) : (
-        lignes.map((semaine, w) => {
+      ) : !liste ? (
+        <Calendrier key={aujourdhui} aujourd={aujourdhui} onListe={() => setListe(true)}
+          semaines={lignes.map(semaine => semaine.map(l => {
+            const relais = !l.passe && !l.elements.length ? relaisParJour.get(l.date) : null;
+            const cartes = l.elements.map(element => {
+              const d = descriptionElement(element, cycle);
+              const note = l.passe || d.fait ? null : noteSituation(situationsDuJour(situations ?? [], l.date), d.duree, element.genre === "prevu" && !element.intention, l.date);
+              return {
+                titre: d.titre, duree: d.duree, exercices: d.nbExos, fait: d.fait,
+                note: [note?.texte, d.raison].filter(Boolean).join(" · "),
+                ouvrir: l.passe || d.fait ? undefined : () => setCible({ ligne: l, element }),
+              };
+            });
+            return {
+              date: l.date,
+              cartes: relais ? [{
+                titre: relais.titre, exercices: relais.exercices.length,
+                note: raisonRelais(relais), action: "Lancer le relais", ouvrir: () => void lancerRelais(relais),
+              }] : cartes,
+              vide: {
+                titre: l.etat === "absence" ? "Absence" : l.etat === "pas_de_seance" ? "Repos" : "Journée libre",
+                action: "Voir la journée", ouvrir: l.passe ? undefined : () => setCible({ ligne: l, element: null }),
+              },
+              supplement: <>
+                {l.aujourdhui && l.etat === "libre" && !cartes.length && !relais && proposeeAilleurs && proposition?.genre !== "manquee" && (
+                  <button className="font-semibold min-h-11" style={{color:"var(--exp-encre)"}} onClick={onLancerTete}>La faire aujourd’hui</button>
+                )}
+                {proposition && proposition.date === l.date && (
+                  <PropositionGuide proposition={proposition} guide={guide} envoi={envoi}
+                    onGeste={() => void agir(proposition)}
+                    onLaisser={() => ecarter(proposition.cle)}
+                    onParler={() => { ecarter(proposition.cle); onDemander(proposition.parler); }} />
+                )}
+              </>,
+            };
+          }))}
+        />
+      ) : <>
+        <button className="mt-4 font-bold min-h-11" style={{color:"var(--exp-encre)"}} onClick={() => setListe(false)}>Retour au calendrier</button>
+        {lignes.map((semaine, w) => {
           const faites = semaine.reduce((n, l) => n + l.elements.filter((e) => e.genre === "fait" || e.genre === "realisee").length, 0);
           const avenir = semaine.filter((l) => !l.passe).reduce((n, l) => n + l.elements.filter((e) => e.genre === "prevu" || e.genre === "pose").length, 0);
           const minutes = semaine.filter((l) => !l.passe).reduce((n, l) => n + l.elements
@@ -395,8 +435,8 @@ export default function FilPlanning({
               ))}
             </section>
           );
-        })
-      )}
+        })}
+      </>}
 
       {/* La copie qui suit le doigt. */}
       {glisse && (
