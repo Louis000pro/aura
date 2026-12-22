@@ -7,7 +7,6 @@ import NotificationBell from "@/components/NotificationBell";
 import { AvatarRang, PhotoRonde } from "@/components/rang/IdentiteRang";
 import { useRangMemorise } from "@/lib/celebrationRang";
 import { cosmetiquesDuRang } from "@/lib/aura";
-import BoosterQuotidien from "@/components/accueil/BoosterQuotidien";
 import MaJournee from "@/components/accueil/MaJournee";
 import { useAuth } from "@/context/AuthContext";
 import { useGestesAssistant } from "@/context/AssistantContext";
@@ -32,7 +31,7 @@ const FeuilleMissions = dynamic(() => import("@/components/accueil/FeuilleMissio
 
      ① l'entrée      qui m'accompagne, et un mot s'il a une raison
      ② le héros     ce que je fais maintenant
-     ③ ma journée   statistiques, booster, puis quêtes
+     ③ ma journée   statistiques, puis quêtes
      ④ le relais    conditionnel, rare, humain
 
    ⚠️ CE QUI A QUITTÉ CET ÉCRAN, ET IL NE FAUT PAS LE RAMENER : la liste
@@ -173,7 +172,6 @@ export default function AccueilSignature({
       {(missionsLues || user?.id) && (
         <MaJournee
           missionsLues={missionsLues}
-          booster={user?.id && <BoosterQuotidien key={user.id} userId={user.id} jour={jour} onGain={onAuraChange} />}
           aura={aura}
           userId={user?.id}
           jour={jour}

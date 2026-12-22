@@ -649,16 +649,14 @@ export default function ParametresPage() {
   async function envoyerNotifTest() {
     const { data: { session } } = await createClient().auth.getSession();
     if (!session?.access_token) { showToast("Reconnecte-toi pour tester"); return; }
-    const envoyer = (genre: string) => fetch("/api/admin/notif-test", {
+    const r = await fetch("/api/admin/notif-test", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
-      body: JSON.stringify({ genre }),
+      body: JSON.stringify({ genre: "rappel" }),
     }).then(r => r.json()).catch(() => null);
-    const r = await envoyer("rappel");
     if (!r?.ok) { showToast("Envoi impossible"); return; }
     if (!r.envoyes) { showToast("Aucun appareil abonné : active d'abord les notifications push"); return; }
-    showToast("Notification envoyée, la suivante dans 5 s");
-    setTimeout(() => { void envoyer("booster"); }, 5000);
+    showToast("Notification envoyée");
   }
 
   const handleLogout = async () => {
@@ -881,7 +879,7 @@ export default function ParametresPage() {
               <Ligne
                 icon={Shield}
                 label="Tester les notifications"
-                sub="Rappel du Guide, puis booster prêt, sur tes appareils"
+                sub="Rappel du Guide sur tes appareils"
                 right={<Pastille texte="Admin" />}
                 onClick={envoyerNotifTest}
               />

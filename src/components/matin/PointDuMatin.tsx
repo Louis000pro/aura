@@ -12,9 +12,6 @@
    change que par les situations existantes (énergie, matériel, gêne),
    déclarées pour aujourd'hui seulement quand on accepte.
 
-   ⚠️ LES BOOSTERS RESTENT POUR L'INSTANT (Louis, 2026-11-29) : le point
-   du matin s'ajoute, il ne remplace encore rien.
-
    La règle vit dans `lib/pointDuMatin.ts`, les phrases dans `guides.ts`
    (`POINT_MATIN`), la base dans `lib/pointDuMatinBase.ts`.
    ════════════════════════════════════════════════════════════════════ */

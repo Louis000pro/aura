@@ -88,8 +88,7 @@ export default function HeroJournee({ onPret }: {
   return (
     <section>
       {/* Le point du matin (GO du 2026-11-29) : trois questions avant la
-          séance, puis le verdict. Il s'ajoute aux boosters, il ne les
-          remplace pas encore. */}
+          séance, puis le verdict. */}
       <PointDuMatin j={j} onCourt={j.aLancer ? () => setCourt(true) : undefined} />
       <TodayHero
         state={j.etat}

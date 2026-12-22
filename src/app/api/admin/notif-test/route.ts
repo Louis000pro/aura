@@ -13,7 +13,6 @@ export async function POST(req: Request) {
   const prenom = guide === "nora" ? "Nora" : guide === "sasha" ? "Sasha" : "Vaiiya";
   const messages: Record<string, MessagePush> = {
     rappel: { title: prenom, body: "Ta séance t’attend ce soir. Une vingtaine de minutes et c’est fait.", url: "/", icon: iconeGuide(guide) },
-    booster: { title: "Ton booster est prêt", body: "Trois nouvelles cartes t’attendent. Viens l’ouvrir.", url: "/", icon: iconeGuide(guide) },
     logo: { title: "Vaiiya", body: "Notification d’essai avec l’icône de Vaiiya.", url: "/" },
   };
   const msg = messages[genre ?? "rappel"] ?? messages.rappel;

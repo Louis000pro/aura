@@ -14,7 +14,6 @@ import {
 import GemmeRang from "@/components/GemmeRang";
 import EtatVideGuide from "@/components/EtatVideGuide";
 import RangsModal from "@/components/rang/RangsModal";
-import { CollectionBoosters } from "@/components/accueil/BoosterQuotidien";
 import EtageCartes from "@/components/cartes/EtageCartes";
 import { EVT_COLLECTION, noterFlamme } from "@/lib/cartes/appareil";
 import { rangsGagnes } from "@/lib/cartes/catalogue";
@@ -1054,7 +1053,6 @@ export default function ProfilPage() {
 
             {/* L'étagère : ce que le relais a donné en plus des cartes.
                 Muette tant qu'on n'a rien gagné. */}
-            {user?.id && <CollectionBoosters key={user.id} userId={user.id} />}
             <EtagereBadges slugs={badgeSlugs} titre="Badges" progres={progresBadges} />
 
             {/* Tes affiches de perf (posts séance) */}
@@ -1179,9 +1177,6 @@ export default function ProfilPage() {
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="px-5 md:px-8 max-w-3xl mx-auto"
           >
-            <Link href="/parrainage" className="block mb-5 rounded-2xl border p-4" style={{ borderColor: "var(--verre-carte-bord)", color: "var(--accent)", background: "var(--verre-carte)" }}>
-              <strong>Inviter un ami · gagner des boosters ↗</strong>
-            </Link>
             {amis === null ? (
               <div className="flex justify-center py-16">
                 <motion.div className="w-6 h-6 rounded-full border-2"

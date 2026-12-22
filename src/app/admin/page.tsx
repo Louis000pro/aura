@@ -32,7 +32,7 @@ import {
 import { createClient } from "@/lib/supabase";
 import { useAuth } from "@/context/AuthContext";
 import s from "./admin.module.css";
-import SuiviBoosters from "@/components/admin/SuiviBoosters";
+import SuiviNotifications from "@/components/admin/SuiviNotifications";
 
 /* ═══════════ Ce que rend /api/admin/stats ═══════════ */
 type Compte = {
@@ -357,7 +357,7 @@ export default function AdminPage() {
           </div>
         )}
 
-        {onglet === "suivi" && <SuiviBoosters />}
+        {onglet === "suivi" && <SuiviNotifications />}
         {!stats && chargement && onglet !== "suivi" && (
           <div className={s.vide}>Lecture des données…</div>
         )}

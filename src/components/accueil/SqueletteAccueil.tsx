@@ -19,7 +19,6 @@ export default function SqueletteAccueil() {
       <div className={bloc("tuile")} />
       <div className={bloc("tuile")} />
     </div>
-    <div className={bloc("booster")} />
     <div className={styles.quetes}>
       <div className={bloc("quete")} />
       <div className={bloc("quete")} />

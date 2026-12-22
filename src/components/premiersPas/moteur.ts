@@ -2117,7 +2117,7 @@ E.installer = () => {
   vue.innerHTML = `<section class="installation" aria-labelledby="installation-titre">
     <img src="/icons/icon-192.png?v=7" alt="" width="54" height="54">
     <h2 id="installation-titre">Ajouter Vaiiya à ton écran d’accueil ?</h2>
-    <p>Retrouve ton coach, tes séances et tes boosters en un seul geste.</p>
+    <p>Retrouve ton coach et tes séances en un seul geste.</p>
     <div class="installation-aide" hidden></div>
     <button type="button" class="cta installation-ajouter">Ajouter Vaiiya</button>
     <button type="button" class="installation-plus-tard">Plus tard</button>

@@ -31,7 +31,6 @@
 .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .rang { grid-row: span 2; min-height: 210px; }
 .tuile { min-height: 100px; }
-.booster { height: 116px; }
 .quetes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .quete { height: 160px; }
 @keyframes refletChargement { to { transform: translateX(100%); } }

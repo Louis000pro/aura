@@ -301,6 +301,14 @@ garde ça en tête » ; « la lueur autour de l’icône est une récompense »)
 - ⚠️ **EN ATTENTE DE LOUIS : le fond des pages** (page blanche ou grise, fin
   du verre et du fond pastel) et les titres en encre. Ne pas les coder sans lui.
 
+## Retrait des boosters — 2026-12-22
+
+Décision de Louis : supprimer l’ouverture des boosters, les collections
+de cartes d’exercices et leur classement, les rappels de boosters et le
+parrainage à récompenses. Les liens d’invitation déjà partagés mènent à
+l’inscription. La migration de retrait arrête la tâche Supabase et révoque
+les accès aux anciens RPC. Les crédits d’EXP restent dans le journal.
+
 ## Le point du matin et les clubs, EN MAQUETTE — 2026-11-29
 
 Louis : le booster sort de l’univers de Vaiiya (« ça marche sur des jeux

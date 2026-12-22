@@ -1,2 +1,5 @@
-import { PageParrainage } from "@/components/parrainage/Parrainage";
-export default function Parrainage() { return <PageParrainage />; }
+import { redirect } from "next/navigation";
+
+export default function Parrainage() {
+  redirect("/profil");
+}

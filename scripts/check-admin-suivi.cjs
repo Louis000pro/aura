@@ -11,12 +11,14 @@ const old = new Date(Date.now() - 31 * 86400_000).toISOString();
 let adminAutorise = true, journalManquant = false;
 const tables = {
   profiles: [{ id: uid, pseudo: "Exemple", guide_id: "nora" }],
-  boosters_illimites: [{ user_id: uid, requete_id: "booster", ouvert_le: now, cadence_3h: true, cartes: [{ exercice: "crunch", rarete: "epique" }] }],
-  boosters_exercices: [{ user_id: uid, jour: now.slice(0, 10), cartes: [] }],
-  boosters_notifies: [{ user_id: uid, dernier_envoi: now }],
   journal_push: [{ id: "ancien-clic", user_id: uid, cree_le: old, touche_le: now, termine_le: old, titre: "Ancien rappel", categorie: "rappel", statut: "accepte", appareils: 1, acceptes: 1, echecs: 0, codes_erreur: [] }],
   push_subscriptions: [{ user_id: uid, endpoint: "bon", p256dh: "secret", auth: "secret" }, { user_id: uid, endpoint: "expire", p256dh: "secret", auth: "secret" }],
 };
+const ancien = tables.journal_push[0];
+tables.journal_push.push(
+  { ...ancien, id: "ancien-booster", cree_le: now, touche_le: now, categorie: "booster" },
+  { ...ancien, id: "ancien-essai", cree_le: now, touche_le: now, categorie: "test", titre: "Ton booster est prêt" },
+);
 const db = { from(table) {
   let rows = [...(tables[table] ?? [])], action = "select", value, counts = false;
   const q = {
@@ -25,6 +27,7 @@ const db = { from(table) {
     update(v) { action = "update"; value = v; return q; },
     delete() { action = "delete"; return q; },
     eq(k, v) { rows = rows.filter(r => r[k] === v); return q; },
+    neq(k, v) { rows = rows.filter(r => r[k] !== v); return q; },
     is(k, v) { rows = rows.filter(r => (r[k] ?? null) === v); return q; },
     gte(k, v) { rows = rows.filter(r => r[k] && r[k] >= v); return q; },
     match(v) { for (const [k, x] of Object.entries(v)) q.eq(k, x); return q; },
@@ -39,7 +42,7 @@ const db = { from(table) {
       return Promise.resolve({ data: action === "select" ? rows : null, error: null, count: counts ? rows.length : null }).then(resolve, reject);
     },
   }; return q;
-}, rpc: async () => ({ data: { stock: 2, prochain: now }, error: null }) };
+} };
 const cache = new Map(); let payload;
 function load(file) {
   if (cache.has(file)) return cache.get(file);
@@ -61,7 +64,7 @@ function load(file) {
 (async () => {
   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY = "test"; process.env.VAPID_PRIVATE_KEY = "test";
   const { pousserA } = load("lib/pushServeur");
-  assert.equal(await pousserA(db, uid, { title: "Ton booster est prêt", body: "Contenu privé NON journalisé", categorie: "booster" }), 1);
+  assert.equal(await pousserA(db, uid, { title: "Ton rappel", body: "Contenu privé NON journalisé", categorie: "rappel" }), 1);
   const ligne = tables.journal_push.at(-1);
   const chargeSuivie = payload.suivi;
   assert.equal(ligne.statut, "partiel"); assert.equal(ligne.acceptes, 1); assert.equal(ligne.echecs, 1);
@@ -77,17 +80,17 @@ function load(file) {
   const { GET } = load("app/api/admin/suivi/route");
   let response = await GET(new Request("https://test/?membre=" + uid)); assert.equal(response.status, 200);
   let result = await response.json(); assert.match(response.headers.get("Cache-Control"), /no-store/);
-  assert(result.journalActif); assert.equal(result.fiche.stock, 2); assert.equal(result.fiche.rappel, false);
+  assert(result.journalActif); assert.deepEqual(result.fiche, { rappel: false, appareils: 1 });
   assert(result.evenements.some(e => e.id === "clic:ancien-clic")); assert(!result.evenements.some(e => e.id === "push:ancien-clic"));
-  assert.equal(result.evenements.filter(e => e.type === "push").length, 1); // dernier rappel dédoublonné
-  assert(result.evenements.some(e => e.type === "booster" && !e.heureConnue));
+  assert.equal(result.evenements.filter(e => e.type === "push").length, 1);
+  assert(!result.evenements.some(e => e.id.endsWith("ancien-booster") || e.id.endsWith("ancien-essai")));
   assert(!JSON.stringify(result).includes(ligne.token_hash)); assert(!JSON.stringify(result).includes(payload.suivi.token));
   assert.equal((await GET(new Request("https://test/?jours=999"))).status, 400);
   response = await GET(new Request("https://test/?limite=1")); result = await response.json(); assert(result.suite); assert.equal(result.evenements.length, 1);
   adminAutorise = false; assert.equal((await GET(new Request("https://test/"))).status, 403); adminAutorise = true;
   journalManquant = true;
   assert.equal(await pousserA(db, uid, { title: "Rappel", body: "Test" }), 1);
-  result = await (await GET(new Request("https://test/"))).json(); assert(!result.journalActif); assert(result.evenements.length > 0);
+  result = await (await GET(new Request("https://test/"))).json(); assert(!result.journalActif); assert.deepEqual(result.evenements, []);
   journalManquant = false;
   tables.push_subscriptions = []; await pousserA(db, uid, { title: "Rappel", body: "Test" }); assert.equal(tables.journal_push.at(-1).statut, "sans_appareil");
   const callbacks = {}, waits = []; let notification, tracking, opened = false;
@@ -99,5 +102,5 @@ function load(file) {
   callbacks.push({ data: { json: () => ({ title: "Test", suivi: chargeSuivie }) }, waitUntil: p => waits.push(p) }); await Promise.all(waits);
   callbacks.notificationclick({ notification: { ...notification, close() {} }, waitUntil: p => waits.push(p) }); await Promise.all(waits);
   assert.deepEqual(JSON.parse(JSON.stringify(tracking)), chargeSuivie); assert(opened);
-  console.log("OK : administration protégée, filtres, heures historiques honnêtes, clics anciens, pagination, dédoublonnage, envois partiels, clés privées absentes, jeton de clic, idempotence, table absente sans perte d’envoi, service worker.");
+  console.log("OK : administration protégée, filtres, clics anciens, pagination, archives des boosters masquées, envois partiels, clés privées absentes, jeton de clic, idempotence, table absente sans perte d’envoi, service worker.");
 })().catch(error => { console.error(error); process.exitCode = 1; });
