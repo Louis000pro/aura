@@ -760,6 +760,26 @@ export const NATURE: Record<string, NatureRecette> = {
   "salade-de-lentilles-cuites-endives-et-poires": "plat",
   "pancakes-de-compote-et-de-sarrasin": "petit-dej",
   "flan-de-semoule-cuite-a-l-orange": "dessert",
+  "endives-gratinees-aux-lentilles-et-a-la-sauce-aux-noix": "plat",
+  "gratin-de-fenouil-aux-haricots-rouges-et-au-citron": "plat",
+  "ravioles-poelees-aux-epinards-et-au-tofu-citronne": "plat",
+  "quiche-sans-pate-au-chou-rouge-et-a-la-pomme": "plat",
+  "macaronis-au-poivron-jaune-et-aux-amandes": "plat",
+  "poulet-et-celeri-rave-sauce-au-jus-de-pomme": "plat",
+  "truite-poelee-creme-d-epinards-et-capres": "plat",
+  "navets-poeles-et-mousseline-de-pois-casses-au-citron": "plat",
+  "tartinade-d-oignon-roti-et-d-amandes": "entree",
+  "carottes-rapees-aux-raisins-secs-et-au-yaourt-de-soja": "entree",
+  "rubans-de-courgette-a-la-creme-de-petits-pois-et-a-l-aneth": "entree",
+  "veloute-de-poivrons-et-de-lentilles-corail": "entree",
+  "petits-pains-feuilletes-aux-epinards-et-au-sesame": "petit-dej",
+  "brioches-a-l-huile-d-olive-et-a-l-orange": "petit-dej",
+  "bol-de-millet-aux-myrtilles-eclatees": "petit-dej",
+  "carres-moelleux-a-la-chataigne-et-aux-pruneaux": "petit-dej",
+  "clafoutis-de-prunes-rouges-a-la-boisson-de-soja": "dessert",
+  "creme-prise-au-the-noir-et-poire-a-la-cardamome": "dessert",
+  "tartelettes-au-citron-et-pate-a-l-huile-d-olive": "dessert",
+  "petits-souffles-au-cacao-et-au-zeste-d-orange": "dessert",
 };
 
 /** La nature d'une recette. Sans entrée écrite (une recette toute neuve),
@@ -986,6 +1006,15 @@ export const REPOS: Record<string, { min: number; texte?: string }> = {
   "gratin-a-trancher-de-coquillettes-et-d-aubergine": { min: 8 },
   "flan-de-semoule-cuite-a-l-orange": { min: 35 },
   "tuiles-de-pain-rassis-aux-noix-et-au-paprika": { min: 18 },
+  "ravioles-poelees-aux-epinards-et-au-tofu-citronne": { min: 20 },
+  "quiche-sans-pate-au-chou-rouge-et-a-la-pomme": { min: 5 },
+  "tartinade-d-oignon-roti-et-d-amandes": { min: 12 },
+  "carottes-rapees-aux-raisins-secs-et-au-yaourt-de-soja": { min: 10 },
+  "brioches-a-l-huile-d-olive-et-a-l-orange": { min: 110 },
+  "carres-moelleux-a-la-chataigne-et-aux-pruneaux": { min: 10 },
+  "clafoutis-de-prunes-rouges-a-la-boisson-de-soja": { min: 15 },
+  "creme-prise-au-the-noir-et-poire-a-la-cardamome": { min: 130 },
+  "tartelettes-au-citron-et-pate-a-l-huile-d-olive": { min: 55 },
 };
 
 /** Le temps que la recette demande vraiment, repos compris. */
@@ -1094,6 +1123,7 @@ const parmi = (...ids: string[]) => { const s = new Set(ids); return (r: Recipe)
 
 /** Les petits-déjeuners et les encas salés. Tout le reste du matin et des encas est sucré. */
 export const MATINS_SALES = new Set([
+  "petits-pains-feuilletes-aux-epinards-et-au-sesame",
   "petits-pains-plats-a-la-pomme-de-terre-et-a-la-ciboulette",
   "tuiles-de-pain-rassis-aux-noix-et-au-paprika",
   "avocado-toast", "oeufs-cocotte-epinards-jambon", "oeufs-brouilles-au-saumon-fume-et-a-l-avocat",

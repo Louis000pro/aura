@@ -306,7 +306,11 @@ export const INTENTIONS: Intention[] = [
   { id: "sans-gluten", libelle: "Sans gluten", sorte: "envie", regime: true, garde: aLeRegime("sans-gluten"),
     dits: ["sans gluten", "gluten free", "cœliaque", "céliaque"] },
   { id: "sans-lactose", libelle: "Sans lactose", sorte: "envie", regime: true, garde: aLeRegime("sans-lactose"),
-    dits: ["sans lactose", "sans lait", "lactose free", "sans produits laitiers", "sans produit laitier"] },
+    dits: ["sans lactose", "lactose free"] },
+  // Le tag documente la recette. Il décrit ses ingrédients, dont le choix des produits compte.
+  { id: "sans-lait", libelle: "Sans lait", sorte: "envie", regime: true,
+    garde: (r) => r.tags.includes("sans lait"),
+    dits: ["sans lait", "sans produits laitiers", "sans produit laitier"] },
   { id: "vegetarien", libelle: "Végétarien", sorte: "envie", regime: true,
     garde: (r) => r.diet.includes("vegetarien") || r.diet.includes("vegan"),
     dits: ["végétarien", "végétarienne", "végétariens", "végétariennes", "végé", "veggie", "vegetarian", "sans viande", "sans viandes"] },

@@ -160,7 +160,7 @@ const INGREDIENTS: Regle[] = [
   [/saint-jacques/, "saint-jacques"],
   [/noix-de-coco|lait-de-coco|huile-de-coco|creme-de-coco/, "noix-de-coco"],
   [/muscade/, "muscade"],
-  [/lait-de-soja|lait-d-avoine|lait-d-amande|lait-vegetal|boisson-vegetale/, "lait-vegetal"],
+  [/lait-de-soja|lait-d-avoine|lait-d-amande|lait-vegetal|boisson-vegetale|boisson-de-soja/, "lait-vegetal"],
   [/pousses-de-soja/, "pousses-soja"],
   [/sauce-soja/, "sauce-soja"],
   [/nuoc-mam|sauce-poisson/, "sauce-poisson"],

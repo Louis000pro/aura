@@ -112,7 +112,7 @@ const fichierPublic = (chemin: string) => existsSync(new URL("../public" + chemi
 
   /* Sucré, salé : un petit-déjeuner ou un encas salé s'écrit à la main dans
      MATINS_SALES. Un matin qui n'y est pas doit être sucré par ses ingrédients. */
-  const SUCRE = /sucre|miel|sirop|chocolat|cacao|banane|pomme|poire|fruit|fraise|framboise|myrtille|mangue|kiwi|clementine|confiture|cannelle|vanille|datte|erable|raisin|compote|coco|caramel|pepites/;
+  const SUCRE = /sucre|miel|sirop|chocolat|cacao|banane|pomme|poire|fruit|fraise|framboise|myrtille|mangue|kiwi|clementine|confiture|cannelle|vanille|datte|erable|raisin|pruneau|compote|coco|caramel|pepites/;
   const SALE = /jambon|saumon|thon|poulet|feta|avocat|epinard|tomate|lardon|bacon|champignon|poivron|oignon|parmesan|emmental|gruyere|ciboulette/;
   const nom = (v: string) => v.toLowerCase().replace(/œ/g, "oe").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const douteux = RECIPES.filter((r) => (natureDe(r) === "petit-dej" || natureDe(r) === "encas") && !MATINS_SALES.has(r.id))
