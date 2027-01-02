@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import ConversationAvatar, { PersonAvatar } from "@/components/communaute/ConversationAvatar";
+import { Moderation } from "./Moderation";
 import Sheet from "@/components/communaute/Sheet";
 import AvecQui from "@/components/communaute/AvecQui";
 import FriendshipSheets, { type VueAmis } from "@/components/communaute/FriendshipSheets";
@@ -434,7 +435,7 @@ export default function ConversationListPane({
 
       <AnimatePresence>
         {sheet === "actions" && selection && (
-          <Sheet onFermer={() => { setSheet("non"); setSelection(null); }}>
+          <Moderation key={selection.id} fil={selection.id} moi={user!.id} membres={autresMembres(selection, user!.id)} fermer={() => { setSheet("non"); setSelection(null); }}>
             <div className="mb-3 px-1">
               <b className="block truncate text-[16px]" style={{ color: "var(--text-0)" }}>
                 {titreConversation(selection, user!.id)}
@@ -481,7 +482,7 @@ export default function ConversationListPane({
                 {selection.archivee ? "Sortir des archives" : "Archiver"}
               </span>
             </button>
-          </Sheet>
+          </Moderation>
         )}
 
         {sheet === "choix" && (

@@ -31,7 +31,7 @@ export function useContactFerme(id: string, moi: string) {
   return etat.cle === cle && etat.ferme;
 }
 
-export function Moderation({ membres, fil, moi }: { membres?: Personne[]; fil?: string; moi: string }) {
+export function Moderation({ membres, fil, moi, fermer, children }: { fermer?: () => void; children?: React.ReactNode; membres?: Personne[]; fil?: string; moi: string }) {
   const [ouvert, ouvrir] = useState(false);
   const [liste, remplir] = useState<Personne[] | null>(null);
   const [choix, choisir] = useState<Personne | null>(null);
@@ -42,16 +42,27 @@ export function Moderation({ membres, fil, moi }: { membres?: Personne[]; fil?: 
   const cible = choix ?? (membres?.length === 1 ? membres[0] : null);
   const bloque = liste?.some(p => p.id === cible?.id);
 
-  async function afficher() {
+  function fermerMenu() { if (fermer) fermer(); else ouvrir(false); }
+
+  const integre = !!fermer;
+  useEffect(() => {
+    if (integre) void charger(moi);
+  }, [integre, moi]);
+
+  function afficher() {
     choisir(null);
     changer(null);
     saisir("");
     dire("");
     remplir(null);
     ouvrir(true);
+    void charger(moi);
+  }
+
+  async function charger(moi: string) {
     const db = createClient();
     const { data, error } = await db.from("blocages").select("cible").eq("auteur", moi);
-    if (error) return dire(erreur);
+    if (error) return dire(error.code === "PGRST205" ? "Blocage indisponible sur le serveur." : erreur);
     if (!data.length) return remplir([]);
     const ids = data.map(b => b.cible);
     const profils = await db.from("profiles").select("id,pseudo").in("id", ids);
@@ -69,9 +80,9 @@ export function Moderation({ membres, fil, moi }: { membres?: Personne[]; fil?: 
         ? await db.from("blocages").delete().eq("auteur", moi).eq("cible", cible.id)
         : await db.from("blocages").insert({ cible: cible.id });
     patienter(false);
-    if (error) return dire(erreur);
+    if (error) return dire(error.code === "PGRST205" ? "Service indisponible. Aucune action enregistrée." : erreur);
     if (action === "bloc") {
-      remplir(old => bloque ? old!.filter(p => p.id !== cible.id) : [...old!, cible]);
+      remplir(old => bloque ? (old ?? []).filter(p => p.id !== cible.id) : [...(old ?? []), cible]);
       window.dispatchEvent(new Event("blocages"));
     }
     dire(action === "rapport" ? "Signalement enregistré." : bloque ? "Compte débloqué." : "Compte bloqué.");
@@ -81,15 +92,16 @@ export function Moderation({ membres, fil, moi }: { membres?: Personne[]; fil?: 
   }
 
   return <>
-    {fil ? <button aria-label="Bloquer, débloquer ou signaler" onClick={afficher} className="grid size-11 place-items-center"><Ellipsis /></button>
+    {fermer ? null : fil ? <button aria-label="Bloquer, débloquer ou signaler" onClick={afficher} className="grid size-11 place-items-center"><Ellipsis /></button>
       : <button className={bouton} onClick={afficher}><ShieldBan size={19} />Comptes bloqués</button>}
-    {ouvert && <Sheet onFermer={() => ouvrir(false)}>
+    {(fermer || ouvert) && <Sheet onFermer={fermerMenu}>
+      {!action && !choix && children}
       <div className="grid gap-2 pb-2" style={{ color: "var(--text-0)" }}>
-        <h2 className="break-words text-xl font-bold">{cible?.pseudo ?? (fil ? "Choisir un membre" : "Comptes bloqués")}</h2>
+        {(!children || action || choix) && <h2 className="break-words text-xl font-bold">{cible?.pseudo ?? (fil ? "Choisir un membre" : "Comptes bloqués")}</h2>}
         {info && <p role="status">{info}</p>}
-        {!liste ? !info && <p>Chargement…</p> : !cible ? <>
-          {!fil && !liste.length && <p>Aucun compte bloqué.</p>}
-          {(membres ?? liste).map(p => <button key={p.id} className={bouton} onClick={() => {
+        {!liste && !fil ? !info && <p>Chargement…</p> : !cible ? <>
+          {!fil && !liste?.length && <p>Aucun compte bloqué.</p>}
+          {(membres ?? liste ?? []).map(p => <button key={p.id} className={bouton} onClick={() => {
             choisir(p); dire(""); if (!fil) changer("bloc");
           }}><span className="truncate">{p.pseudo}</span>{!fil && <span className="ml-auto text-violet-600">Débloquer</span>}</button>)}
         </> : !action ? <>
@@ -104,7 +116,7 @@ export function Moderation({ membres, fil, moi }: { membres?: Personne[]; fil?: 
             {action === "rapport" ? "Envoyer le signalement" : bloque ? "Débloquer" : "Bloquer"}
           </button>
         </>}
-        <button className={bouton + " justify-center"} disabled={attente} onClick={() => ouvrir(false)}>{action ? "Annuler" : "Fermer"}</button>
+        <button className={bouton + " justify-center"} disabled={attente} onClick={fermerMenu}>{action ? "Annuler" : "Fermer"}</button>
       </div>
     </Sheet>}
   </>;
