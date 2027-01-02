@@ -95,7 +95,7 @@ export default function RangsModal({
             role="dialog"
             aria-modal="true"
             aria-label="Les rangs"
-            className="flex w-full max-h-[92dvh] flex-col overflow-hidden rounded-t-[var(--r-feuille)] sm:max-w-md sm:rounded-[var(--r-feuille)] sm:pt-4"
+            className="flex w-full max-h-[78dvh] flex-col overflow-hidden rounded-t-[var(--r-feuille)] sm:max-w-md sm:rounded-[var(--r-feuille)] sm:pt-4"
             onClick={(e) => e.stopPropagation()}
             style={{ background: "var(--page-bg)", boxShadow: "0 -8px 40px rgba(0,0,0,0.3)" }}
           >
@@ -229,7 +229,7 @@ function Carrousel({
           aria-label="Rang précédent"
           onClick={() => aller(index - 1)}
           disabled={index === 0}
-          className="absolute left-2 top-[150px] grid place-items-center h-11 w-11 rounded-full disabled:opacity-0 transition-opacity"
+          className="absolute left-2 top-[62px] grid place-items-center h-11 w-11 rounded-full disabled:opacity-0 transition-opacity"
           style={{ background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-pose)", color: "var(--text-0)" }}
         >
           <ChevronLeft size={20} />
@@ -239,14 +239,14 @@ function Carrousel({
           aria-label="Rang suivant"
           onClick={() => aller(index + 1)}
           disabled={index === RANGS.length - 1}
-          className="absolute right-2 top-[150px] grid place-items-center h-11 w-11 rounded-full disabled:opacity-0 transition-opacity"
+          className="absolute right-2 top-[62px] grid place-items-center h-11 w-11 rounded-full disabled:opacity-0 transition-opacity"
           style={{ background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-pose)", color: "var(--text-0)" }}
         >
           <ChevronRight size={20} />
         </button>
       </div>
 
-      <div className="mt-4 flex justify-center gap-2">
+      <div className="mt-1 flex justify-center gap-2">
         {RANGS.map((r, i) => (
           <button
             key={r.id}
@@ -321,14 +321,14 @@ function Ecran({
 
   return (
     <section className="snap-center shrink-0 w-full px-5" aria-label={rang.nom}>
-      <div className="flex flex-col items-center pt-3">
+      <div className="flex flex-col items-center pt-1">
         <Anneau part={prog ? prog.part : null} couleurs={rang.neon}>
           <div style={{ filter: atteint ? "none" : "grayscale(0.85) opacity(0.5)" }}>
-            <GemmeRang rang={rang} size={150} />
+            <GemmeRang rang={rang} size={94} />
           </div>
         </Anneau>
 
-        <div className="mt-3 flex h-9 items-baseline gap-2">
+        <div className="mt-1 flex h-8 items-baseline gap-2">
           {valeur !== null && (
             <span className="vy-nombre" style={{ fontSize: 26, fontWeight: 800, color: "var(--text-0)" }}>{valeur}</span>
           )}
@@ -339,7 +339,7 @@ function Ecran({
             rang à l'autre. */}
         {courant || prochain ? (
           <span
-            className="mt-3 inline-flex h-[22px] items-center rounded-full px-2.5 text-[11px] font-bold"
+            className="mt-1 inline-flex h-[22px] items-center rounded-full px-2.5 text-[11px] font-bold"
             style={courant
               ? { background: "rgba(245,177,32,0.18)", color: "var(--or-encre)" }
               : { background: "rgba(139,92,246,0.12)", color: "var(--exp-encre)" }}
@@ -347,11 +347,11 @@ function Ecran({
             {courant ? "Ton rang" : "Le prochain"}
           </span>
         ) : (
-          <span className="mt-3 block h-[22px]" aria-hidden="true" />
+          <span className="mt-1 block h-[22px]" aria-hidden="true" />
         )}
         <h2
           className="mt-1"
-          style={{ fontSize: 52, lineHeight: 0.95, fontWeight: 900, fontVariationSettings: "var(--w-affiche)", color: "var(--text-0)" }}
+          style={{ fontSize: 36, lineHeight: 0.95, fontWeight: 900, fontVariationSettings: "var(--w-affiche)", color: "var(--text-0)" }}
         >
           {rang.nom}
         </h2>
@@ -398,7 +398,7 @@ function CeQueDonne({
 
   return (
     <div
-      className="mt-5 px-4 pt-3 pb-1"
+      className="mt-2 px-4 pt-3 pb-1"
       style={{ borderRadius: "var(--r-bloc)", background: "rgb(var(--surface-rgb))", boxShadow: "var(--ombre-pose)" }}
     >
       <p className="text-[11px] font-bold" style={{ color: atteint ? "var(--teal-encre)" : "var(--text-3)" }}>
@@ -450,8 +450,8 @@ function Anneau({
   couleurs: [string, string];
   children: React.ReactNode;
 }) {
-  const taille = 236;
-  const epaisseur = 10;
+  const taille = 144;
+  const epaisseur = 7;
   const r = (taille - epaisseur) / 2;
   const tour = 2 * Math.PI * r;
   const id = `anneau-${couleurs[0].slice(1)}-${couleurs[1].slice(1)}`;

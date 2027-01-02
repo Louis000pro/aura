@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { createClient } from "@/lib/supabase";
+import { Moderation } from "@/components/communaute/Moderation";
 import { supprimerRepriseDuCompte } from "@/lib/seanceInterrompue";
 import { oublierCompte, effacerDonneesLocales } from "@/lib/comptesConnus";
 import { useTheme, type ThemePreference } from "@/hooks/useTheme";
@@ -834,6 +835,7 @@ export default function ParametresPage() {
           </Groupe>
 
           <Groupe titre="Compte">
+            {user && <Moderation moi={user.id} />}
             <Ligne
               icon={Gem}
               label="Vaiiya+"

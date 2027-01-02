@@ -24,6 +24,7 @@ import {
   ArrowLeft, Loader2, ChevronRight, ChevronUp, Sparkles, Reply, Copy, Trash2, X,
   Mic, Image as ImageIcon, Pencil,
 } from "lucide-react";
+import { Moderation, useContactFerme } from "@/components/communaute/Moderation";
 import { createClient } from "@/lib/supabase";
 import { useAuth } from "@/context/AuthContext";
 import ConversationAvatar from "@/components/communaute/ConversationAvatar";
@@ -140,7 +141,8 @@ export default function FilPage() {
     return () => { vivant = false; };
   }, [idDuo, moiId]);
   const relationAutre = relationDuo && relationDuo.pour === idDuo ? relationDuo.relation : null;
-  const ecritureFermee = !!idDuo && relationAutre !== null && relationAutre !== "ami";
+  const bloque = useContactFerme(idDuo, moiId);
+  const ecritureFermee = bloque || (!!idDuo && relationAutre !== null && relationAutre !== "ami");
   const [amiEnCours, setAmiEnCours] = useState(false);
   const agirAmi = async () => {
     if (!idDuo || amiEnCours || (relationAutre !== "recue" && relationAutre !== "aucune")) return;
@@ -625,6 +627,7 @@ export default function FilPage() {
             </span>
           </span>
         </button>
+        {autres.length > 0 && <div style={{ color: c.t0 }}><Moderation key={convId} fil={convId} membres={autres} moi={moi} /></div>}
       </div>
 
       {/* ─── Le défi épinglé ─── */}
@@ -671,7 +674,7 @@ export default function FilPage() {
           </div>
         )}
 
-        {messages.length === 0 && (
+        {!bloque && messages.length === 0 && (
           <div className="mt-8 flex flex-col items-center px-6 text-center">
             <p className="text-[13px] leading-relaxed" style={{ color: c.t3 }}>
               Rien encore.<br />C&apos;est à toi d&apos;ouvrir.
@@ -781,7 +784,9 @@ export default function FilPage() {
           À deux et sans amitié acceptée, il laisse la place à ce qui
           manque : une demande en attente, une demande à accepter, ou une
           demande à envoyer. Les messages déjà là restent lisibles. */}
-      {ecritureFermee ? (
+      {bloque ? (
+        <p className="relative z-10 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-center" style={{ color: c.t0 }}>Messages privés indisponibles.</p>
+      ) : ecritureFermee ? (
         <div
           className="relative z-10 flex shrink-0 flex-col items-center gap-2.5 px-5 pt-3 text-center"
           style={{ paddingBottom: "calc(1rem + env(safe-area-inset-bottom))", borderTop: `1px solid ${c.trait}` }}

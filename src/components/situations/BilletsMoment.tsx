@@ -54,7 +54,7 @@ export default function BilletsMoment({ situations, absences, aujourdhui, nomEta
         <button type="button" onClick={onAjouter}
           className="flex-none flex items-center px-[13px] py-2 rounded-[14px] text-[13px] font-bold cursor-pointer bg-transparent whitespace-nowrap"
           style={{ border: "1.5px dashed rgba(109,75,214,.5)", color: "var(--exp-encre)", minHeight: 48 }}>
-          + Il se passe quelque chose
+          Un imprévu ?
         </button>
       </div>
     </div>
