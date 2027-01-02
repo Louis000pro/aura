@@ -48,6 +48,8 @@ function MenuFlottant({ point, fermer, children }: { point: Point; fermer: () =>
       const dessous = point.bottom + 14;
       const dessus = point.top - hauteur - 14;
       const y = dessous + hauteur <= bas || bas - point.bottom >= point.top - marge ? dessous : dessus;
+      menu.style.transformOrigin = y === dessous ? "12% top" : "12% bottom";
+      menu.style.setProperty("--vy-depart", y === dessous ? "-10px" : "10px");
       menu.style.top = Math.max(marge, Math.min(y, bas - hauteur)) + "px";
       menu.style.left = Math.max(12, Math.min(point.left, fond.clientWidth - menu.offsetWidth - 12)) + "px";
     };

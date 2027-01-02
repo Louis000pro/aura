@@ -1106,6 +1106,24 @@ dialog.vy-options-fond {
 .vy-options-verre button svg { width: 21px; height: 21px; flex-shrink: 0; }
 .vy-options-verre button:focus:not(:focus-visible) { outline: none; }
 .vy-options-verre button:active { background: rgba(var(--text-3-rgb),.14); }
+@keyframes vy-options-ouverture {
+  0% { opacity: 0; transform: translateY(var(--vy-depart)) scale(.78, .68); }
+  42% { opacity: 1; }
+  72% { transform: translateY(0) scale(1.012, 1.018); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes vy-options-focus {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vy-options-fond[open] .vy-options-focus {
+    animation: vy-options-focus 190ms ease-out;
+  }
+  .vy-options-fond[open] .vy-options-verre {
+    animation: vy-options-ouverture 310ms cubic-bezier(.22,.72,.28,1);
+  }
+}
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .vy-options-verre { background: rgba(var(--surface-rgb), .96); }
 }
