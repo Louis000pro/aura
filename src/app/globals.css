@@ -816,11 +816,15 @@ html:not(.a-session) .mobile-nav { display: none !important; }
   --vy-nav-hauteur: 60px;
   --vy-nav-bas: calc(10px + env(safe-area-inset-bottom));
 }
-.communaute-fil {
-  --vy-hauteur-fil: calc(100dvh - var(--vy-nav-hauteur) - var(--vy-nav-bas) - 10px);
-}
-@media (min-width: 768px) {
-  .communaute-fil { --vy-hauteur-fil: 100dvh; }
+.communaute-fil { --vy-hauteur-fil: 100dvh; }
+@media (max-width: 767px) {
+  .communaute-fil[data-discussion-ouverte="true"] {
+    position: fixed;
+    inset-inline: 0;
+    top: var(--vy-decalage, 0px);
+    --vy-hauteur-fil: var(--vy-visible, 100dvh);
+    --vy-marge-saisie: calc(8px + var(--vy-bas, env(safe-area-inset-bottom)));
+  }
 }
 
 .vy-nav-liquid {
@@ -1126,4 +1130,38 @@ dialog.vy-options-fond {
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .vy-options-verre { background: rgba(var(--surface-rgb), .96); }
+}
+
+dialog.vy-amis {
+  position: fixed;
+  inset: var(--vy-decalage, 0px) 0 auto;
+  width: 100%;
+  max-width: none;
+  height: var(--vy-visible, 100dvh);
+  max-height: none;
+  margin: 0;
+  padding: max(16px, env(safe-area-inset-top)) 6% max(16px, var(--vy-bas, env(safe-area-inset-bottom)));
+  border: none;
+  background: transparent;
+  color: var(--text-0);
+}
+.vy-amis[open] { display: grid; place-items: center; grid-template-rows: minmax(0, 1fr); }
+.vy-amis::backdrop { background: rgba(15, 11, 25, .35); }
+.vy-amis-carte {
+  width: min(100%, 410px);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 25px;
+  padding: 18px;
+  background: linear-gradient(140deg, #ffffff24, transparent 53%), rgba(var(--surface-rgb), .64);
+  border: 1px solid #ffffff80;
+  box-shadow: inset 1px 1px 2px #ffffff90, inset -1px -1px 3px #ffffff42, 0 16px 46px #21153038;
+  -webkit-backdrop-filter: blur(19px) saturate(135%);
+  backdrop-filter: blur(19px) saturate(135%);
+}
+.vy-amis-carte [role="tablist"] { border: 1px solid #ffffff4d; }
+.vy-amis-carte label:focus-within { outline: 2px solid #9460df88; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vy-amis-carte { background: rgb(var(--surface-rgb)); }
 }

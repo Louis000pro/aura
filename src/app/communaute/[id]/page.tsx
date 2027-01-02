@@ -785,11 +785,11 @@ export default function FilPage() {
           manque : une demande en attente, une demande à accepter, ou une
           demande à envoyer. Les messages déjà là restent lisibles. */}
       {bloque ? (
-        <p className="relative z-10 px-4 pt-4 pb-1 text-center" style={{ color: c.t0 }}>Messages privés indisponibles.</p>
+        <p className="relative z-10 px-4 pt-4 text-center" style={{ color: c.t0, paddingBottom: "var(--vy-marge-saisie, 0.25rem)" }}>Messages privés indisponibles.</p>
       ) : ecritureFermee ? (
         <div
           className="relative z-10 flex shrink-0 flex-col items-center gap-2.5 px-5 pt-3 text-center"
-          style={{ paddingBottom: "0.25rem", borderTop: `1px solid ${c.trait}` }}
+          style={{ paddingBottom: "var(--vy-marge-saisie, 0.25rem)", borderTop: `1px solid ${c.trait}` }}
         >
           <p className="max-w-sm text-[13px] leading-relaxed" style={{ color: c.t2 }}>
             {relationAutre === "envoyee"
@@ -814,7 +814,7 @@ export default function FilPage() {
       ) : (
       <div
         className="relative z-10 flex shrink-0 items-end gap-2 px-3 pt-2"
-        style={{ paddingBottom: "0.25rem" }}
+        style={{ paddingBottom: "var(--vy-marge-saisie, 0.25rem)" }}
       >
         {/* Une seule pilule, comme Instagram : l'appareil photo à gauche,
             la saisie, puis le micro, la galerie et l'étincelle du relais.

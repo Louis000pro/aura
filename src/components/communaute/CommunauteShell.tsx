@@ -1,5 +1,6 @@
 "use client";
 
+import { useZoneVisible } from "./useZoneVisible";
 import { usePathname } from "next/navigation";
 import ConversationListPane from "@/components/communaute/ConversationListPane";
 
@@ -13,6 +14,8 @@ export default function CommunauteShell({ children }: { children: React.ReactNod
   const activeId = pathname.match(/^\/communaute\/([^/]+)/)?.[1];
   const pleinEcran = pathname !== "/communaute";
 
+  const zone = useZoneVisible<HTMLDivElement>(pleinEcran);
+
   return (
     <div className="md:flex md:h-[100dvh] md:overflow-hidden">
       <ConversationListPane
@@ -21,7 +24,7 @@ export default function CommunauteShell({ children }: { children: React.ReactNod
           ? "hidden w-[440px] shrink-0 border-r border-[rgba(var(--text-3-rgb),.14)] md:flex"
           : "flex w-full shrink-0 md:w-[440px] md:border-r md:border-[rgba(var(--text-3-rgb),.14)]"}
       />
-      <div className="communaute-fil min-w-0 flex-1">{children}</div>
+      <div ref={zone} data-discussion-ouverte={pleinEcran} className="communaute-fil min-w-0 flex-1">{children}</div>
     </div>
   );
 }

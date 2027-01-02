@@ -418,7 +418,7 @@ export default function Navigation() {
           sur l'écran de connexion). Les onglets mènent tous à des écrans qui
           demandent un compte : les montrer à quelqu'un qui n'en a pas encore,
           c'est lui offrir des portes qui le renvoient à la connexion. */}
-      {user && !isLoading && !surfacePublique && (
+      {user && !isLoading && !surfacePublique && !pathname.startsWith("/communaute/") && (
       <nav
         className="mobile-nav vy-fixe fixed left-2 right-2 z-50 md:hidden"
         style={{ bottom: "var(--vy-nav-bas)" }}

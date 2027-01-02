@@ -1,10 +1,10 @@
 "use client";
 
-import PoigneeFeuille, { PanneauFeuille } from "@/components/PoigneeFeuille";
+import { useZoneVisible } from "./useZoneVisible";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { lockBodyModal } from "@/lib/bodyModal";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Check, Copy, Loader2, Search, Share2, UserPlus, Users, X,
 } from "lucide-react";
@@ -111,33 +111,29 @@ export default function FriendshipSheets({
 }
 
 function Sheet({ children, onFermer }: { children: React.ReactNode; onFermer: () => void }) {
-  // La barre du bas passait par-dessus la feuille (Louis, 2026-10-23).
-  useEffect(() => lockBodyModal(), []);
+  const zone = useZoneVisible<HTMLDialogElement>();
+  const reduit = useReducedMotion();
+  useEffect(() => {
+    const fenetre = zone.current!;
+    const liberer = lockBodyModal();
+    fenetre.showModal();
+    fenetre.focus({ preventScroll: true });
+    return () => { fenetre.close(); liberer(); };
+  }, [zone]);
   return (
-    <>
+    <dialog ref={zone} className="vy-amis" aria-label="Amis"
+      onCancel={e => { e.preventDefault(); onFermer(); }}
+      onClick={e => { if (e.target === e.currentTarget) onFermer(); }}>
       <motion.div
-        className="fixed inset-0 z-[90] bg-black/45"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onFermer}
-      />
-      <PanneauFeuille
-        onFermer={onFermer}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Amis"
-        className="fixed inset-x-0 bottom-0 z-[91] max-h-[86dvh] overflow-y-auto rounded-t-[var(--r-feuille)] px-5 pt-4 md:left-[88px] md:right-auto md:bottom-6 md:w-[440px] md:rounded-[26px]"
-        style={{
-          background: "rgb(var(--surface-rgb))",
-          paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom))",
-          boxShadow: "none",
-        }}
+        className="vy-amis-carte"
+        initial={{ opacity: 0, scale: reduit ? 1 : .94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: reduit ? 1 : .97 }}
+        transition={{ duration: reduit ? 0 : .18 }}
       >
-        <PoigneeFeuille onFermer={onFermer} />
         {children}
-      </PanneauFeuille>
-    </>
+      </motion.div>
+    </dialog>
   );
 }
 
@@ -176,18 +172,18 @@ function NavigationAmis({
     <div
       role="tablist"
       aria-label="Gestion des amis"
-      className="mb-4 grid grid-cols-2 gap-1 rounded-2xl p-1"
-      style={{ background: "rgba(var(--text-3-rgb), .09)" }}
+      className="mb-4 grid grid-cols-2 gap-1 rounded-full p-1"
+      style={{ background: "rgba(var(--surface-rgb), .34)" }}
     >
       <button
         role="tab"
         aria-selected={vue === "ajouter"}
         onClick={() => onVue("ajouter")}
-        className="flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all"
+        className="flex items-center justify-center gap-2 rounded-full px-3 py-2.5 text-[13px] font-semibold transition-all"
         style={{
-          color: vue === "ajouter" ? "var(--text-0)" : "var(--text-3)",
+          color: vue === "ajouter" ? "var(--text-0)" : "var(--text-2)",
           background: vue === "ajouter" ? "rgb(var(--surface-rgb))" : "transparent",
-          boxShadow: vue === "ajouter" ? "none" : "none",
+          boxShadow: vue === "ajouter" ? "0 2px 8px #2b19451c" : "none",
         }}
       >
         <UserPlus className="h-4 w-4" />
@@ -197,11 +193,11 @@ function NavigationAmis({
         role="tab"
         aria-selected={vue === "demandes"}
         onClick={() => onVue("demandes")}
-        className="flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all"
+        className="flex items-center justify-center gap-2 rounded-full px-3 py-2.5 text-[13px] font-semibold transition-all"
         style={{
-          color: vue === "demandes" ? "var(--text-0)" : "var(--text-3)",
+          color: vue === "demandes" ? "var(--text-0)" : "var(--text-2)",
           background: vue === "demandes" ? "rgb(var(--surface-rgb))" : "transparent",
-          boxShadow: vue === "demandes" ? "none" : "none",
+          boxShadow: vue === "demandes" ? "0 2px 8px #2b19451c" : "none",
         }}
       >
         <Users className="h-4 w-4" />
@@ -378,8 +374,8 @@ function AjouterAmi({
   return (
     <>
       <form onSubmit={soumettre} className="flex items-center gap-2">
-        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl border px-3 py-3"
-          style={{ borderColor: "rgba(var(--text-3-rgb), .22)", background: "rgb(var(--bg-rgb))" }}>
+        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full border px-3 py-2.5"
+          style={{ borderColor: "#ffffff66", background: "rgba(var(--surface-rgb), .53)" }}>
           <Search className="h-4 w-4 shrink-0" style={{ color: "var(--text-3)" }} />
           <input
             value={pseudo}
@@ -394,14 +390,14 @@ function AjouterAmi({
         </label>
       </form>
 
-      <p className="mt-2 px-1 text-[13px]" style={{ color: "var(--text-3)" }}>
+      <p className="mt-2 px-1 text-[13px]" style={{ color: "var(--text-2)" }}>
         Saisis au moins 2 caractères : les pseudos les plus proches apparaissent pendant la frappe.
       </p>
 
       <button
         onClick={() => void partager()}
-        className="mt-4 flex w-full items-center gap-3 border-y px-1 py-3.5 text-left"
-        style={{ borderColor: "rgba(var(--text-3-rgb), .14)", color: "var(--text-1)" }}
+        className="mt-4 flex w-full items-center gap-2 rounded-2xl border px-3 py-3 text-left"
+        style={{ borderColor: "#ffffff66", background: "rgba(var(--surface-rgb), .54)", boxShadow: "0 5px 14px #22143112", color: "var(--text-1)" }}
       >
         <span className="flex h-10 w-10 items-center justify-center rounded-full"
           style={{ background: "rgba(var(--tint-violet-rgb), .5)", color: "var(--exp-encre)" }}>
@@ -409,14 +405,14 @@ function AjouterAmi({
         </span>
         <span className="min-w-0 flex-1">
           <b className="block text-[16px]">Partager mon lien</b>
-          <span className="block truncate text-[13px]" style={{ color: "var(--text-3)" }}>
+          <span className="block truncate text-[13px]" style={{ color: "var(--text-2)" }}>
             Ton ami ouvre Vaiiya et te retrouve directement
           </span>
         </span>
         <Copy className="h-4 w-4" style={{ color: "var(--text-3)" }} />
       </button>
 
-      <div className="min-h-[112px]">
+      <div>
         {rechercheFaite && pseudo.trim().replace(/^@/, "").length >= 2 && resultats.length === 0 && !charge && (
           <p className="py-8 text-center text-[16px]" style={{ color: "var(--text-3)" }}>
             Aucun pseudo proche trouvé.
@@ -448,14 +444,14 @@ function AjouterAmi({
                   {personne.pseudo}
                 </b>
               )}
-              <span className="block truncate text-[13px]" style={{ color: "var(--text-3)" }}>
+              <span className="block truncate text-[13px]" style={{ color: "var(--text-2)" }}>
                 @{personne.pseudo}
               </span>
             </span>
             <button
               onClick={() => void agir(personne)}
               disabled={actionId === personne.id || personne.relation === "envoyee"}
-              className="flex min-w-[92px] items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-[13px] font-semibold text-white disabled:opacity-55"
+              className="flex min-w-[92px] items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[13px] font-semibold text-white disabled:opacity-55"
               style={{ background: "#8B5CF6" }}
             >
               {actionId === personne.id ? <Loader2 className="h-4 w-4 animate-spin" />
