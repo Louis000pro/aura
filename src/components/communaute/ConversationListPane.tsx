@@ -346,9 +346,9 @@ export default function ConversationListPane({
       {convs.length > 0 && (
         <div className="px-4 pb-3">
           <label
-            className="flex items-center gap-2 rounded-xl border px-3 py-2.5"
+            className="flex items-center gap-2 rounded-full border px-4 py-2.5"
             style={{
-              borderColor: "rgba(var(--text-3-rgb), .18)",
+              borderColor: "transparent",
               background: "rgb(var(--surface-rgb))",
             }}
           >
