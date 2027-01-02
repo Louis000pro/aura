@@ -58,7 +58,7 @@ export default function ConversationListPane({
   const [erreurChargement, setErreurChargement] = useState<string | null>(null);
   const [recherche, setRecherche] = useState("");
   const [voirArchives, setVoirArchives] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [position, setPosition] = useState<DOMRectReadOnly | undefined>(undefined);
   const [selection, setSelection] = useState<Conversation | null>(null);
   const [vueAmis, setVueAmis] = useState<VueAmis>(null);
   const [nombreDemandes, setNombreDemandes] = useState(0);
@@ -551,7 +551,7 @@ function Liste({ convs, moi, activeId, onPrefetch, onActions }: {
   moi: string;
   activeId?: string;
   onPrefetch: (id: string) => void;
-  onActions: (conversation: Conversation, point: { x: number; y: number }) => void;
+  onActions: (conversation: Conversation, point: DOMRectReadOnly) => void;
 }) {
   // Le rang ne s'affiche qu'en duo : un groupe n'a pas UN rang à montrer.
   const idsDuo = useMemo(
@@ -618,6 +618,7 @@ function Liste({ convs, moi, activeId, onPrefetch, onActions }: {
               href={`/communaute/${c.id}`}
               scroll={false}
               onPointerEnter={() => onPrefetch(c.id)}
+              data-discussion="true"
               draggable={false}
               aria-haspopup="dialog"
               aria-keyshortcuts="Shift+F10"
@@ -627,10 +628,11 @@ function Liste({ convs, moi, activeId, onPrefetch, onActions }: {
                 retenir.current = false;
                 if (!e.isPrimary || e.button !== 0) return;
                 onPrefetch(c.id);
+                const ligne = e.currentTarget;
                 origine.current = { x: e.clientX, y: e.clientY };
                 minuterie.current = setTimeout(() => {
                   retenir.current = true;
-                  onActions(c, origine.current);
+                  onActions(c, ligne.getBoundingClientRect());
                 }, 480);
               }}
               onPointerMove={e => {
@@ -643,13 +645,13 @@ function Liste({ convs, moi, activeId, onPrefetch, onActions }: {
               onContextMenu={e => {
                 e.preventDefault();
                 annuler();
-                if (!retenir.current) onActions(c, { x: e.clientX, y: e.clientY });
+                if (!retenir.current) onActions(c, e.currentTarget.getBoundingClientRect());
               }}
               onKeyDown={e => {
                 if (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) {
                   e.preventDefault();
                   const rect = e.currentTarget.getBoundingClientRect();
-                  onActions(c, { x: rect.left + 20, y: rect.bottom });
+                  onActions(c, rect);
                 }
               }}
               onFocus={() => onPrefetch(c.id)}

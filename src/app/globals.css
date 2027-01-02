@@ -1035,3 +1035,63 @@ html.perf-lite [style*="surface-rgb"] {
    Safari les garde dans la fenêtre pendant le défilement. */
 .vy-fixe { transform: translateZ(0); -webkit-transform: translateZ(0); }
 html { overscroll-behavior: none; }
+
+/* Menu contextuel des discussions. Le fond assombrit tout sauf la ligne visée. */
+[data-discussion], [data-discussion] *, .vy-options-fond, .vy-options-fond * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html:has(.vy-options-fond[open]) { overflow: hidden; }
+dialog.vy-options-fond {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(12px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom));
+  border: none;
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--text-0);
+}
+.vy-options-fond::backdrop { background: transparent; }
+.vy-options-focus {
+  position: absolute;
+  border-radius: 15px;
+  pointer-events: none;
+  box-shadow: 0 0 0 150vmax rgba(19,18,36,.19), 0 8px 32px rgba(20,16,40,.22);
+}
+.vy-options-verre {
+  position: absolute;
+  width: min(252px, 100vw - 24px);
+  max-height: 75dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 31px;
+  padding: 8px;
+  background: linear-gradient(140deg, rgba(255,255,255,.26), transparent 38%, rgba(255,255,255,.09)),
+              rgba(var(--surface-rgb), .58);
+  -webkit-backdrop-filter: blur(13px) saturate(145%) brightness(1.04);
+  backdrop-filter: blur(13px) saturate(145%) brightness(1.04);
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: inset 1px 1px 2px #ffffffac, inset -1px -1px 3px #ffffff70,
+              inset 0 0 10px #ffffff38, 0 12px 36px #16122926, 0 2px 6px #1612290d;
+}
+.vy-options-verre button {
+  min-height: 46px;
+  padding: 8px 12px;
+  gap: 12px;
+  border-radius: 18px;
+  letter-spacing: -.025em;
+}
+.vy-options-verre button svg { width: 21px; height: 21px; flex-shrink: 0; }
+.vy-options-verre button:focus:not(:focus-visible) { outline: none; }
+.vy-options-verre button:active { background: rgba(var(--text-3-rgb),.14); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vy-options-verre { background: rgba(var(--surface-rgb), .96); }
+}

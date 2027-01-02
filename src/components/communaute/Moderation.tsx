@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Ellipsis, ShieldBan, Flag, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase";
 import Sheet from "./Sheet";
@@ -31,28 +31,39 @@ export function useContactFerme(id: string, moi: string) {
   return etat.cle === cle && etat.ferme;
 }
 
-type Point = { x: number; y: number };
+type Point = DOMRectReadOnly;
 
 function MenuFlottant({ point, fermer, children }: { point: Point; fermer: () => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const menu = ref.current!;
-    menu.showModal();
-    return () => menu.close();
-  }, []);
-  return <dialog ref={ref} aria-label="Options de la discussion" onCancel={fermer}
-    onPointerDown={e => {
-      const r = e.currentTarget.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
-        e.preventDefault();
-        fermer();
-      }
-    }}
-    className="fixed m-0 max-h-[65dvh] w-[248px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-[24px] p-2 shadow-xl backdrop-blur-xl backdrop:bg-transparent"
-    style={{ left: "clamp(12px, " + (point.x - 100) + "px, 100vw - 260px)",
-      top: "clamp(max(12px, env(safe-area-inset-top)), " + (point.y + 10) + "px, 100dvh - 322px - env(safe-area-inset-bottom))",
-      background: "rgba(var(--surface-rgb), .9)", color: "var(--text-0)" }}>
-    {children}
+  const panneau = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const fond = ref.current!;
+    const menu = panneau.current!;
+    window.getSelection()?.removeAllRanges();
+    fond.showModal();
+    const placer = () => {
+      const marge = parseFloat(getComputedStyle(fond).paddingTop) || 12;
+      const bas = fond.clientHeight - (parseFloat(getComputedStyle(fond).paddingBottom) || 12);
+      const hauteur = menu.offsetHeight;
+      const dessous = point.bottom + 14;
+      const dessus = point.top - hauteur - 14;
+      const y = dessous + hauteur <= bas || bas - point.bottom >= point.top - marge ? dessous : dessus;
+      menu.style.top = Math.max(marge, Math.min(y, bas - hauteur)) + "px";
+      menu.style.left = Math.max(12, Math.min(point.left, fond.clientWidth - menu.offsetWidth - 12)) + "px";
+    };
+    placer();
+    const taille = new ResizeObserver(placer);
+    taille.observe(menu);
+    taille.observe(fond);
+    return () => { taille.disconnect(); fond.close(); };
+  }, [point]);
+  return <dialog ref={ref} className="vy-options-fond" aria-label="Options de la discussion"
+    onCancel={fermer} onContextMenu={e => e.preventDefault()}
+    onPointerDown={e => { if (e.target === e.currentTarget) { e.preventDefault(); fermer(); } }}>
+    <div aria-hidden="true" className="vy-options-focus" style={{
+      left: point.left, top: point.top, width: point.width, height: point.height,
+    }} />
+    <div ref={panneau} className="vy-options-verre">{children}</div>
   </dialog>;
 }
 
