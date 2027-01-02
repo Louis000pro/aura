@@ -9,14 +9,14 @@
    social vide qu'on a supprimé le 20 juillet.
    ───────────────────────────────────────────────────────────── */
 
-import { useState, useEffect, useCallback, useMemo, useDeferredValue } from "react";
+import { useRef, useState, useEffect, useCallback, useMemo, useDeferredValue } from "react";
 import { ecrireMemoire, lireMemoire } from "@/lib/memoireSession";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence } from "framer-motion";
 import {
-  Plus, Loader2, PenLine, Check, X, Search, MoreHorizontal,
+  Plus, Loader2, PenLine, Check, X, Search,
   Pin, Volume2, VolumeX, Archive, ArchiveRestore, UserPlus,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -58,6 +58,7 @@ export default function ConversationListPane({
   const [erreurChargement, setErreurChargement] = useState<string | null>(null);
   const [recherche, setRecherche] = useState("");
   const [voirArchives, setVoirArchives] = useState(false);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
   const [selection, setSelection] = useState<Conversation | null>(null);
   const [vueAmis, setVueAmis] = useState<VueAmis>(null);
   const [nombreDemandes, setNombreDemandes] = useState(0);
@@ -426,7 +427,8 @@ export default function ConversationListPane({
               router.prefetch(`/communaute/${id}`);
               void prechargerFil(id).catch(() => {});
             }}
-            onActions={(conversation) => {
+            onActions={(conversation, point) => {
+              setPosition(point);
               setSelection(conversation);
               setSheet("actions");
             }}
@@ -435,16 +437,7 @@ export default function ConversationListPane({
 
       <AnimatePresence>
         {sheet === "actions" && selection && (
-          <Moderation key={selection.id} fil={selection.id} moi={user!.id} membres={autresMembres(selection, user!.id)} fermer={() => { setSheet("non"); setSelection(null); }}>
-            <div className="mb-3 px-1">
-              <b className="block truncate text-[16px]" style={{ color: "var(--text-0)" }}>
-                {titreConversation(selection, user!.id)}
-              </b>
-              <span className="text-[11px]" style={{ color: "var(--text-3)" }}>
-                Ces réglages ne concernent que toi.
-              </span>
-            </div>
-
+          <Moderation key={selection.id} position={position} retirer={selection.type === "duo" ? () => agirSurConversation(selection, "archivee", true) : undefined} fil={selection.id} moi={user!.id} membres={autresMembres(selection, user!.id)} fermer={() => { setSheet("non"); setSelection(null); }}>
             <button
               disabled={occupe}
               onClick={() => void agirSurConversation(selection, "epinglee", !selection.epinglee)}
@@ -469,7 +462,7 @@ export default function ConversationListPane({
                 {selection.sourde ? "Réactiver les notifications" : "Mettre en sourdine"}
               </span>
             </button>
-            <button
+            {(selection.archivee || selection.type === "groupe") && <button
               disabled={occupe}
               onClick={() => void agirSurConversation(selection, "archivee", !selection.archivee)}
               className="flex w-full items-center gap-3 rounded-xl px-2 py-3 text-left disabled:opacity-50"
@@ -481,7 +474,7 @@ export default function ConversationListPane({
               <span className="text-[16px] font-medium">
                 {selection.archivee ? "Sortir des archives" : "Archiver"}
               </span>
-            </button>
+            </button>}
           </Moderation>
         )}
 
@@ -558,13 +551,22 @@ function Liste({ convs, moi, activeId, onPrefetch, onActions }: {
   moi: string;
   activeId?: string;
   onPrefetch: (id: string) => void;
-  onActions: (conversation: Conversation) => void;
+  onActions: (conversation: Conversation, point: { x: number; y: number }) => void;
 }) {
   // Le rang ne s'affiche qu'en duo : un groupe n'a pas UN rang à montrer.
   const idsDuo = useMemo(
     () => convs.filter((c) => c.type === "duo").map((c) => autresMembres(c, moi)[0]?.id).filter(Boolean) as string[],
     [convs, moi],
   );
+  const minuterie = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const origine = useRef({ x: 0, y: 0 });
+  const retenir = useRef(false);
+  function annuler() {
+    if (minuterie.current) clearTimeout(minuterie.current);
+    minuterie.current = null;
+  }
+  useEffect(() => annuler, []);
+
   const rangs = useRangs(idsDuo);
 
   // Le relais en cours remonte en haut, dans sa propre carte : c'est la
@@ -616,7 +618,40 @@ function Liste({ convs, moi, activeId, onPrefetch, onActions }: {
               href={`/communaute/${c.id}`}
               scroll={false}
               onPointerEnter={() => onPrefetch(c.id)}
-              onPointerDown={() => onPrefetch(c.id)}
+              draggable={false}
+              aria-haspopup="dialog"
+              aria-keyshortcuts="Shift+F10"
+              style={{ WebkitTouchCallout: "none", userSelect: "none", touchAction: "pan-y pinch-zoom" }}
+              onPointerDown={e => {
+                annuler();
+                retenir.current = false;
+                if (!e.isPrimary || e.button !== 0) return;
+                onPrefetch(c.id);
+                origine.current = { x: e.clientX, y: e.clientY };
+                minuterie.current = setTimeout(() => {
+                  retenir.current = true;
+                  onActions(c, origine.current);
+                }, 480);
+              }}
+              onPointerMove={e => {
+                if (Math.hypot(e.clientX - origine.current.x, e.clientY - origine.current.y) > 10) annuler();
+              }}
+              onPointerLeave={annuler}
+              onPointerUp={annuler}
+              onPointerCancel={annuler}
+              onClick={e => { if (retenir.current && e.detail !== 0) e.preventDefault(); }}
+              onContextMenu={e => {
+                e.preventDefault();
+                annuler();
+                if (!retenir.current) onActions(c, { x: e.clientX, y: e.clientY });
+              }}
+              onKeyDown={e => {
+                if (e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) {
+                  e.preventDefault();
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  onActions(c, { x: rect.left + 20, y: rect.bottom });
+                }
+              }}
               onFocus={() => onPrefetch(c.id)}
               className="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 text-left active:bg-[rgba(var(--tint-violet-rgb),.6)]"
             >
@@ -664,14 +699,6 @@ function Liste({ convs, moi, activeId, onPrefetch, onActions }: {
                 )}
               </div>
             </Link>
-            <button
-              onClick={() => onActions(c)}
-              aria-label={`Options de ${titre}`}
-              className="mr-2 flex h-9 w-8 shrink-0 items-center justify-center rounded-full opacity-60 transition-opacity hover:opacity-100"
-              style={{ color: "var(--text-3)" }}
-            >
-              <MoreHorizontal className="h-4.5 w-4.5" />
-            </button>
           </div>
         );
       })}

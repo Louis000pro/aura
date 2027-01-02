@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Ellipsis, ShieldBan } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Ellipsis, ShieldBan, Flag, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase";
 import Sheet from "./Sheet";
 
@@ -31,11 +31,36 @@ export function useContactFerme(id: string, moi: string) {
   return etat.cle === cle && etat.ferme;
 }
 
-export function Moderation({ membres, fil, moi, fermer, children }: { fermer?: () => void; children?: React.ReactNode; membres?: Personne[]; fil?: string; moi: string }) {
+type Point = { x: number; y: number };
+
+function MenuFlottant({ point, fermer, children }: { point: Point; fermer: () => void; children: React.ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const menu = ref.current!;
+    menu.showModal();
+    return () => menu.close();
+  }, []);
+  return <dialog ref={ref} aria-label="Options de la discussion" onCancel={fermer}
+    onPointerDown={e => {
+      const r = e.currentTarget.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+        e.preventDefault();
+        fermer();
+      }
+    }}
+    className="fixed m-0 max-h-[65dvh] w-[248px] max-w-[calc(100vw-24px)] overflow-y-auto rounded-[24px] p-2 shadow-xl backdrop-blur-xl backdrop:bg-transparent"
+    style={{ left: "clamp(12px, " + (point.x - 100) + "px, 100vw - 260px)",
+      top: "clamp(max(12px, env(safe-area-inset-top)), " + (point.y + 10) + "px, 100dvh - 322px - env(safe-area-inset-bottom))",
+      background: "rgba(var(--surface-rgb), .9)", color: "var(--text-0)" }}>
+    {children}
+  </dialog>;
+}
+
+export function Moderation({ membres, fil, moi, fermer, children, position, retirer }: { position?: Point; retirer?: () => Promise<void>; fermer?: () => void; children?: React.ReactNode; membres?: Personne[]; fil?: string; moi: string }) {
   const [ouvert, ouvrir] = useState(false);
   const [liste, remplir] = useState<Personne[] | null>(null);
   const [choix, choisir] = useState<Personne | null>(null);
-  const [action, changer] = useState<"bloc" | "rapport" | null>(null);
+  const [action, changer] = useState<"bloc" | "rapport" | "retrait" | null>(null);
   const [motif, saisir] = useState("");
   const [info, dire] = useState("");
   const [attente, patienter] = useState(false);
@@ -74,6 +99,13 @@ export function Moderation({ membres, fil, moi, fermer, children }: { fermer?: (
     if (!cible || attente || !action) return;
     patienter(true);
     const db = createClient();
+    if (action === "retrait" && retirer) {
+      const { error } = await db.from("followers").delete().eq("follower_id", moi).eq("following_id", cible.id);
+      if (error) { patienter(false); dire(erreur); return; }
+      await retirer();
+      patienter(false);
+      return;
+    }
     const { error } = action === "rapport"
       ? await db.from("signalements").insert({ cible: cible.id, fil, motif: motif.trim() })
       : bloque
@@ -89,6 +121,16 @@ export function Moderation({ membres, fil, moi, fermer, children }: { fermer?: (
     changer(null);
     choisir(null);
     saisir("");
+  }
+
+  if (position && fermer && !action && !choix && cible && !info) {
+    const ligne = "flex min-h-12 w-full items-center gap-3 rounded-xl px-2 text-left font-medium hover:bg-violet-500/10 active:bg-violet-500/15";
+    return <MenuFlottant point={position} fermer={fermer}>
+      {children}
+      <button className={ligne} disabled={!liste} onClick={() => changer("bloc")}><ShieldBan size={19} />{bloque ? "Débloquer" : "Bloquer"}</button>
+      <button className={ligne} onClick={() => changer("rapport")}><Flag size={19} />Signaler ce compte</button>
+      {retirer && <button className={ligne + " border-t border-current/10 text-red-500"} onClick={() => changer("retrait")}><Trash2 size={19} />Supprimer ce compte</button>}
+    </MenuFlottant>;
   }
 
   return <>
@@ -108,12 +150,12 @@ export function Moderation({ membres, fil, moi, fermer, children }: { fermer?: (
           <button className={bouton} onClick={() => { changer("bloc"); dire(""); }}>{bloque ? "Débloquer" : "Bloquer"}</button>
           {fil && <button className={bouton} onClick={() => { changer("rapport"); dire(""); }}>Signaler ce compte</button>}
         </> : <>
-          {action === "rapport" ? <label>Pourquoi souhaites-tu signaler ce compte ?
+          {action === "retrait" ? <p>Retirer {cible.pseudo} de tes amis et archiver cette discussion ? Son compte et les messages seront conservés.</p> : action === "rapport" ? <label>Pourquoi souhaites-tu signaler ce compte ?
             <textarea className="mt-2 w-full rounded-xl border bg-transparent p-3" rows={4} maxLength={500}
               value={motif} onChange={e => saisir(e.target.value)} placeholder="Décris ce qui s’est passé…" />
           </label> : <p>{bloque ? "Retirer ton blocage de ce compte ?" : "Les messages privés et les nouvelles demandes d’amitié seront bloqués dans les deux sens. L’historique et les groupes communs resteront visibles."}</p>}
           <button className={bouton + " justify-center bg-violet-700 text-white"} disabled={attente || (action === "rapport" && !motif.trim())} onClick={confirmer}>
-            {action === "rapport" ? "Envoyer le signalement" : bloque ? "Débloquer" : "Bloquer"}
+            {action === "retrait" ? "Retirer et archiver" : action === "rapport" ? "Envoyer le signalement" : bloque ? "Débloquer" : "Bloquer"}
           </button>
         </>}
         <button className={bouton + " justify-center"} disabled={attente} onClick={fermerMenu}>{action ? "Annuler" : "Fermer"}</button>
